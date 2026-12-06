@@ -11,7 +11,7 @@ export const profile = {
 }
 
 export const ui = {
-  role: { en: 'IT support and systems', id: 'IT support dan sistem' },
+  role: { en: 'Information Technology Technician', id: 'Information Technology Technician' },
   nav: {
     work: { en: 'Work', id: 'Kasus' },
     skills: { en: 'Skills', id: 'Keahlian' },
