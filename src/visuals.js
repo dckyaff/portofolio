@@ -118,8 +118,8 @@ function network(lang) {
     .map(
       (tier, i) => `
     <li><button type="button" class="net-row" data-i="${i}">
-      <span>${tier.name[lang]}</span>
-      <span class="font-mono text-[12px] leading-4 text-muted">${tier.detail[lang]}</span>
+      <span class="font-medium">${tier.name[lang]}</span>
+      <span class="font-sans text-[13px] leading-[1.55] text-muted">${tier.detail[lang]}</span>
     </button></li>`
     )
     .join('')
@@ -131,7 +131,7 @@ function network(lang) {
         <text class="net-label" x="170" y="14" text-anchor="middle">WAN</text>
         ${nodes}
       </svg>
-      <figcaption class="mt-2 text-center font-mono text-[12px] leading-4 text-muted">${s.caption[lang]}</figcaption>
+      <figcaption class="mt-2 text-center font-sans text-[13px] leading-[1.5] text-muted">${s.caption[lang]}</figcaption>
     </figure>
     <ul class="space-y-1">${rows}</ul>
   </div>`
@@ -142,12 +142,12 @@ function workstations(lang) {
   const cells = Array.from({ length: 102 }, (_, i) => `<span class="ws" data-n="${i + 1}"></span>`).join('')
   return `
   <div data-ws data-idle="${s.caption[lang]}" data-on="${s.on[lang]}">
-    <div class="mb-4 flex items-baseline justify-between gap-4 font-mono text-[12px] leading-4 text-muted">
-      <p class="tnum"><span data-ws-count class="text-[16px] leading-none text-fg">0</span>/102 ${s.active[lang]}</p>
-      <p data-ws-read class="tnum">${s.caption[lang]}</p>
+    <div class="mb-4 flex items-baseline justify-between gap-4 text-[13px] leading-5 text-muted">
+      <p class="tnum font-mono"><span data-ws-count class="text-[16px] font-medium leading-none text-fg">0</span>/102 <span class="font-sans">${s.active[lang]}</span></p>
+      <p data-ws-read class="tnum font-mono text-[12px]">${s.caption[lang]}</p>
     </div>
     <div class="ws-grid" role="img" aria-label="${s.label[lang]}">${cells}</div>
-    <p class="mt-4 flex items-center gap-4 font-mono text-[12px] leading-4 text-muted">
+    <p class="mt-4 flex items-center gap-4 font-sans text-[13px] leading-5 text-muted">
       <span class="flex items-center gap-2"><span class="ws on size-3"></span>${s.on[lang]}</span>
       <span class="flex items-center gap-2"><span class="ws size-3"></span>${s.queued[lang]}</span>
     </p>
@@ -169,14 +169,14 @@ function services(lang) {
     .map(
       (m, i) => `
     <div class="svc-panel" role="tabpanel" id="svc-panel-${i}" aria-labelledby="svc-tab-${i}" ${i === 0 ? '' : 'hidden'}>
-      <p class="mb-4 text-[16px] font-medium leading-6">${m.name[lang]}</p>
+      <p class="mb-4 text-[16px] font-semibold leading-6">${m.name[lang]}</p>
       <ol class="grid grid-cols-2 gap-2 lg:grid-cols-4">
         ${m.steps[lang]
           .map(
             (x, j) => `
         <li class="svc-step rounded-lg bg-raised p-3" style="animation-delay:${j * 50}ms">
           <span class="tnum font-mono text-[12px] leading-4 text-muted">${String(j + 1).padStart(2, '0')}</span>
-          <p class="mt-2 text-[14px] leading-5">${x}</p>
+          <p class="mt-2 text-[14px] leading-[1.55]">${x}</p>
         </li>`
           )
           .join('')}

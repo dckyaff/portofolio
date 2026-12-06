@@ -7,8 +7,8 @@
   --raised: #1f2228;
   --line: rgba(238, 240, 245, 0.08);
   --fg: #eef0f5;
-  --fg2: #a3a9b8;
-  --muted: #7a8296;
+  --fg2: #b8bfce;
+  --muted: #939bb0;
   --accent: #3ecf8e;
   --accent-text: #3ecf8e;
   --primary: #eef0f5;
@@ -22,8 +22,8 @@
   --raised: #eceff4;
   --line: rgba(17, 24, 39, 0.08);
   --fg: #111827;
-  --fg2: #4b5565;
-  --muted: #667085;
+  --fg2: #3b4454;
+  --muted: #556075;
   --accent: #0f9f6e;
   --accent-text: #0a7a54;
   --primary: #111827;
@@ -43,8 +43,9 @@
   --color-accent-text: var(--accent-text);
   --color-primary: var(--primary);
   --color-primary-fg: var(--primary-fg);
-  --font-sans: 'Geist Variable', system-ui, sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -57,9 +58,22 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: normal;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+h1 {
+  font-weight: 700;
 }
 
 #fluid-bg {
@@ -138,7 +152,8 @@ body {
   padding: 0 8px;
   border-radius: 8px;
   color: var(--fg2);
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 500;
   transition-property: color, background-color;
   transition-duration: 150ms;
   transition-timing-function: var(--ease-out);
@@ -346,7 +361,7 @@ body {
     transition: fill 150ms var(--ease-out);
   }
   .net-label {
-    font: 13px var(--font-mono);
+    font: 500 12.5px var(--font-sans);
     fill: var(--fg2);
     transition: fill 150ms var(--ease-out);
   }

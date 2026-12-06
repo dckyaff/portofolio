@@ -1,5 +1,3 @@
-import '@fontsource-variable/geist'
-import '@fontsource-variable/geist-mono'
 import './style.css'
 import { profile, ui, cases, skills, experience, education, certs } from './content.js'
 import { visual, bindVisuals } from './visuals.js'
@@ -36,7 +34,7 @@ const navItems = ['work', 'skills', 'experience', 'certs', 'contact']
 
 const sectionHead = (id, title, extra = '') => `
   <div class="reveal mb-8 flex items-baseline justify-between gap-4 sm:mb-12">
-    <h2 id="${id}-title" class="text-[28px] font-medium leading-[1.15] sm:text-[36px]">${title}</h2>
+    <h2 id="${id}-title" class="text-[28px] font-semibold leading-[1.18] sm:text-[34px]">${title}</h2>
     ${extra}
   </div>`
 
@@ -48,14 +46,14 @@ function header() {
   <header class="sticky top-0 z-30 border-b border-line bg-bg">
     <div class="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-4 px-6 sm:px-8">
       <a href="#top" class="flex min-w-0 items-baseline gap-3">
-        <span class="truncate text-[16px] font-medium leading-none">${profile.name}</span>
-        <span class="hidden font-mono text-[12px] leading-4 text-muted lg:inline">${t(ui.role)}</span>
+        <span class="brand-name truncate text-[16px] leading-none">${profile.name}</span>
+        <span class="hidden whitespace-nowrap font-sans text-[13px] font-medium leading-4 text-muted lg:inline">${t(ui.role)}</span>
       </a>
       <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
         ${navItems.map((k) => `<a class="icon-btn" href="#${k}">${t(ui.nav[k])}</a>`).join('')}
       </nav>
       <div class="flex items-center gap-1">
-        <button id="lang-btn" class="icon-btn font-mono" type="button" lang="${lang === 'en' ? 'id' : 'en'}" aria-label="${t(ui.lang)}">${lang === 'en' ? 'ID' : 'EN'}</button>
+        <button id="lang-btn" class="icon-btn font-sans font-medium" type="button" lang="${lang === 'en' ? 'id' : 'en'}" aria-label="${t(ui.lang)}">${lang === 'en' ? 'ID' : 'EN'}</button>
         <button id="theme-btn" class="icon-btn" type="button" aria-label="${t(ui.theme)}">${theme === 'dark' ? I.sun : I.moon}</button>
         <a class="icon-btn hidden gap-2 sm:inline-flex" href="${profile.cv}" download>${I.download}${t(ui.cv)}</a>
         <button id="menu-btn" class="icon-btn md:hidden" type="button" aria-expanded="${menuOpen}" aria-controls="mobile-nav" aria-label="${t(ui.menu)}">${menuOpen ? I.close : I.menu}</button>
@@ -89,11 +87,11 @@ function hero() {
   <section id="top" class="mx-auto max-w-[1120px] px-6 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-20 lg:pt-24">
     <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
       <div class="${rise}">
-        <p class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] leading-4 text-fg2">
-          <span class="flex items-center gap-2"><span class="size-2 rounded-full bg-accent"></span>${t(ui.status)}</span>
+        <p class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[14px] font-medium leading-[1.65] text-fg2">
+          <span class="flex items-center gap-2"><span class="size-2 shrink-0 rounded-full bg-accent"></span>${t(ui.status)}</span>
         </p>
-        <h1 class="max-w-[22ch] text-[36px] font-medium leading-[1.08] tracking-[-0.02em] sm:text-[48px] lg:text-[56px] lg:tracking-[-0.03em]">${t(ui.h1)}</h1>
-        <p class="mt-6 max-w-[36rem] text-[18px] leading-[28px] text-fg2">${t(ui.sub)}</p>
+        <h1 class="max-w-[21ch] text-[34px] font-bold leading-[1.1] sm:text-[48px] lg:text-[54px]">${t(ui.h1)}</h1>
+        <p class="mt-6 max-w-[38rem] text-[16px] leading-[1.65] text-fg2 sm:text-[18px]">${t(ui.sub)}</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <button id="copy-btn" data-copy class="btn btn-primary" type="button">
             <span class="copy-ic">${I.copy}</span>
@@ -106,9 +104,9 @@ function hero() {
           </a>
         </div>
         <p id="copy-status" class="sr-only" aria-live="polite"></p>
-        <p class="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[12px] leading-4 text-muted">
+        <p class="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 font-sans text-[14px] leading-[1.65] text-muted">
           <span class="inline-flex items-center gap-1.5">${I.pin}<span>${t(ui.place)}</span></span><span aria-hidden="true">·</span>
-          <span><span id="clock" class="tnum text-fg2">--:--:--</span> ${t(ui.clock)}</span><span aria-hidden="true">·</span>
+          <span><span id="clock" class="tnum font-mono text-[13px] text-fg2">--:--:--</span> <span class="text-[13px]">${t(ui.clock)}</span></span><span aria-hidden="true">·</span>
           <a class="inline-flex items-center gap-1.5 text-fg2 transition-colors hover:text-fg" href="${profile.linkedin}" target="_blank" rel="noopener noreferrer">${I.linkedin}<span>${t(ui.linkedin)}</span>${I.out}</a>
         </p>
       </div>
@@ -119,21 +117,21 @@ function hero() {
             .map(
               (s, i) => `
           <div class="flex items-baseline gap-4 py-4 ${i === 0 ? 'pt-0' : ''}">
-            <dt data-scramble class="tnum w-[120px] shrink-0 font-mono text-[28px] font-medium leading-none ${i === 0 ? 'text-accent-text' : ''}">${s.value}</dt>
-            <dd class="text-[14px] leading-5 text-fg2">${t(s.label)}</dd>
+            <dt data-scramble class="tnum w-[124px] shrink-0 font-mono text-[26px] font-medium leading-none ${i === 0 ? 'text-accent-text' : ''}">${s.value}</dt>
+            <dd class="text-[15px] leading-[1.6] text-fg2">${t(s.label)}</dd>
           </div>`
             )
             .join('')}
         </dl>
         <div class="border-t border-line pt-4">
-          <p class="mb-3 font-mono text-[12px] leading-4 text-muted">${t(ui.env)}</p>
+          <p class="mb-3 font-sans text-[13px] font-medium text-muted">${t(ui.env)}</p>
           <ul class="flex flex-wrap gap-2">
-            ${ui.envTags.map((x) => `<li class="rounded-md bg-raised px-2 py-1 font-mono text-[12px] leading-4 text-fg2">${x}</li>`).join('')}
+            ${ui.envTags.map((x) => `<li class="rounded-md bg-raised px-2.5 py-1 font-sans text-[13px] font-medium leading-4 text-fg2">${x}</li>`).join('')}
           </ul>
         </div>
         <div class="mt-6 border-t border-line pt-4">
-          <p class="mb-3 font-mono text-[12px] leading-4 text-muted">${t(ui.orgs)}</p>
-          <ul class="space-y-2 text-[14px] leading-5 text-fg2">
+          <p class="mb-3 font-sans text-[13px] font-medium text-muted">${t(ui.orgs)}</p>
+          <ul class="space-y-2 text-[15px] leading-[1.6] text-fg2">
             ${ui.orgList.map((x) => `<li>${x}</li>`).join('')}
           </ul>
         </div>
@@ -152,13 +150,13 @@ function work() {
           (c, i) => `
       <article class="reveal grid gap-6 lg:grid-cols-[1fr_2fr]">
         <div class="flex flex-col">
-          <p data-scramble class="tnum font-mono text-[12px] leading-4 text-muted">${String(i + 1).padStart(2, '0')} · ${t(c.period)}</p>
-          <h3 class="mt-3 text-[24px] font-medium leading-[1.2]">${t(c.title)}</h3>
-          <p class="mt-1 text-[14px] leading-5 text-muted">${c.org}</p>
-          <p class="mt-4 text-fg2">${t(c.summary)}</p>
+          <p class="flex items-center gap-2 text-[13px] text-muted"><span data-scramble class="tnum font-mono">${String(i + 1).padStart(2, '0')}</span><span aria-hidden="true">·</span><span>${t(c.period)}</span></p>
+          <h3 class="mt-3 text-[22px] font-semibold leading-[1.25] sm:text-[24px]">${t(c.title)}</h3>
+          <p class="mt-1 text-[14px] leading-[1.55] text-muted">${c.org}</p>
+          <p class="mt-4 text-[15px] leading-[1.65] text-fg2">${t(c.summary)}</p>
           <div class="mt-6 border-t border-line pt-4 lg:mt-auto">
-            <p data-scramble class="tnum font-mono text-[32px] font-medium leading-none text-accent-text">${c.metric.value}</p>
-            <p class="mt-2 text-[14px] leading-5 text-fg2">${t(c.metric.label)}</p>
+            <p data-scramble class="tnum font-mono text-[30px] font-medium leading-none text-accent-text">${c.metric.value}</p>
+            <p class="mt-2 text-[14px] leading-[1.55] text-fg2">${t(c.metric.label)}</p>
           </div>
         </div>
         <div class="spot overflow-hidden rounded-2xl border border-line bg-card">
@@ -168,8 +166,8 @@ function work() {
               .map(
                 (r) => `
             <div class="p-5">
-              <dt class="font-mono text-[12px] leading-4 text-muted">${t(ui.work[r.k])}</dt>
-              <dd class="mt-2 text-[14px] leading-5">${t(r.v)}</dd>
+              <dt class="font-sans text-[13px] font-semibold leading-5 text-muted">${t(ui.work[r.k])}</dt>
+              <dd class="mt-2 text-[15px] leading-[1.65]">${t(r.v)}</dd>
             </div>`
               )
               .join('')}
@@ -191,8 +189,8 @@ function skillsSection() {
         .map(
           (s, i) => `
       <div class="reveal border-t border-line pt-4" style="--d:${i * 60}ms">
-        <h3 class="mb-4 font-mono text-[12px] leading-4 text-muted">${t(s.title)}</h3>
-        <ul class="space-y-2 text-[15px] leading-[22px]">
+        <h3 class="mb-4 font-sans text-[14px] font-semibold tracking-normal text-muted">${t(s.title)}</h3>
+        <ul class="space-y-2.5 text-[15px] leading-[1.65]">
           ${s.items[lang].map((x) => `<li>${x}</li>`).join('')}
         </ul>
       </div>`
@@ -212,25 +210,25 @@ function experienceSection() {
         .map(
           (e) => `
       <li class="link-row grid gap-1 py-5 sm:grid-cols-[200px_1fr_220px] sm:gap-6">
-        <p class="tnum font-mono text-[13px] leading-5 text-fg2">${localizeMonths(e.period.replace('now', now))}</p>
+        <p class="tnum font-mono text-[13px] leading-6 text-fg2">${localizeMonths(e.period.replace('now', now))}</p>
         <div>
-          <p class="font-medium">${t(e.role)}</p>
-          <p class="text-[14px] leading-5 text-fg2">${e.org}</p>
+          <p class="text-[16px] font-medium leading-[1.5]">${t(e.role)}</p>
+          <p class="text-[15px] leading-[1.6] text-fg2">${e.org}</p>
         </div>
-        <p class="text-[14px] leading-5 text-muted sm:text-right">${e.place}</p>
+        <p class="text-[14px] leading-6 text-muted sm:text-right">${e.place}</p>
       </li>`
         )
         .join('')}
     </ol>
     <div class="reveal mt-12">
-      <h3 class="mb-4 font-mono text-[12px] leading-4 text-muted">${t(ui.experience.education)}</h3>
+      <h3 class="mb-4 font-sans text-[14px] font-semibold tracking-normal text-muted">${t(ui.experience.education)}</h3>
       <ul class="divide-y divide-line border-y border-line">
         ${education
           .map(
             (e) => `
         <li class="grid gap-1 py-4 sm:grid-cols-[200px_1fr] sm:gap-6">
-          <p class="tnum font-mono text-[13px] leading-5 text-fg2">${e.period}</p>
-          <p>${e.name} <span class="text-fg2">· ${t(e.detail)}</span></p>
+          <p class="tnum font-mono text-[13px] leading-6 text-fg2">${e.period}</p>
+          <p class="text-[15px] leading-[1.65]">${e.name} <span class="text-fg2">· ${t(e.detail)}</span></p>
         </li>`
           )
           .join('')}
@@ -248,9 +246,9 @@ function certsSection() {
         .map(
           (c, i) => `
       <li class="spot reveal flex flex-col rounded-xl border border-line bg-card p-5" style="--d:${(i % 2) * 60}ms">
-        <p class="font-medium">${c.name}</p>
-        <p class="mt-1 text-[14px] leading-5 text-fg2">${c.issuer}${c.detail ? ` · ${t(c.detail)}` : ''}</p>
-        <a class="relative z-10 mt-4 inline-flex items-center gap-2 self-start text-[14px] leading-5 text-accent-text hover:underline" href="${c.link}" target="_blank" rel="noopener noreferrer" aria-label="${t(ui.certs.verify)}: ${c.name}">${t(ui.certs.verify)}${I.out}</a>
+        <p class="text-[16px] font-semibold leading-[1.45]">${c.name}</p>
+        <p class="mt-1 text-[14px] leading-[1.6] text-fg2">${c.issuer}${c.detail ? ` · ${t(c.detail)}` : ''}</p>
+        <a class="relative z-10 mt-4 inline-flex items-center gap-2 self-start text-[14px] font-medium leading-5 text-accent-text hover:underline" href="${c.link}" target="_blank" rel="noopener noreferrer" aria-label="${t(ui.certs.verify)}: ${c.name}">${t(ui.certs.verify)}${I.out}</a>
       </li>`
         )
         .join('')}
@@ -262,7 +260,7 @@ function contact() {
   return `
   <footer id="contact" class="border-t border-line">
     <div class="mx-auto max-w-[1120px] px-6 pb-32 pt-16 sm:px-8 sm:pb-36 sm:pt-24">
-      <h2 class="reveal max-w-[24ch] text-[28px] font-medium leading-[1.15] sm:text-[36px]">${t(ui.contact.lead)}</h2>
+      <h2 class="reveal max-w-[24ch] text-[28px] font-semibold leading-[1.18] sm:text-[34px]">${t(ui.contact.lead)}</h2>
       <div class="reveal mt-8 flex flex-wrap items-center gap-3">
         <button data-copy class="btn btn-primary" type="button">
           <span class="copy-ic">${I.copy}</span>
@@ -275,9 +273,9 @@ function contact() {
         <li><a class="link-row flex h-11 items-center justify-between rounded-lg px-3 text-fg2 hover:text-fg" href="mailto:${profile.email}"><span>${profile.email}</span>${I.out}</a></li>
         <li><a class="link-row flex h-11 items-center justify-between rounded-lg px-3 text-fg2 hover:text-fg" href="${profile.phoneHref}" target="_blank" rel="noopener noreferrer"><span><span class="text-muted">${t(ui.contact.phone)}</span> <span class="tnum">${profile.phone}</span></span>${I.out}</a></li>
       </ul>
-      <p class="mt-16 flex flex-wrap items-center gap-x-2 font-mono text-[12px] leading-4 text-muted">
+      <p class="mt-16 flex flex-wrap items-center gap-x-2 font-sans text-[13px] leading-[1.6] text-muted">
         <span>© 2026 ${profile.name}</span><span aria-hidden="true">·</span><span>${t(ui.place)}</span><span aria-hidden="true">·</span>
-        <span class="tnum" data-clock>--:--:--</span><span>${t(ui.clock)}</span>
+        <span class="tnum font-mono text-fg2" data-clock>--:--:--</span><span>${t(ui.clock)}</span>
       </p>
     </div>
   </footer>`
