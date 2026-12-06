@@ -3,6 +3,7 @@ import '@fontsource-variable/geist-mono'
 import './style.css'
 import { profile, ui, cases, skills, experience, education, certs } from './content.js'
 import { visual, bindVisuals } from './visuals.js'
+import { initFluid } from './fluid.js'
 
 const root = document.documentElement
 let lang = root.lang === 'id' ? 'id' : 'en'
@@ -457,3 +458,4 @@ document.addEventListener('keydown', (e) => {
 })
 
 render()
+initFluid(document.getElementById('fluid-bg'))
