@@ -1,19 +1,50 @@
 // Interactive case study visuals: plain HTML, CSS and inline SVG.
 
-const sitePos = [
-  [56, 52],
-  [284, 52],
-  [56, 188],
-  [284, 188],
+// Node positions: 0 core, 1 office, 2 fiber, 3 wireless
+const tierPos = [
+  [170, 72],
+  [64, 140],
+  [170, 140],
+  [276, 140],
 ]
-const siteNames = ['A', 'B', 'C', 'D']
 
 const str = {
   net: {
-    caption: { en: 'Schematic of a multi-site setup', id: 'Skema setup multi-lokasi' },
-    hub: { en: 'Network', id: 'Jaringan' },
-    note: { en: 'Network · devices · users', id: 'Jaringan · perangkat · pengguna' },
-    site: { en: 'Site', id: 'Lokasi' },
+    caption: { en: 'Hybrid fiber (HTB) & PtP wireless topology', id: 'Topologi hybrid fiber (HTB) & wireless PtP' },
+    tiers: [
+      {
+        short: { en: 'Core & WAN', id: 'Core & WAN' },
+        name: { en: 'Core & WAN', id: 'Core & WAN' },
+        detail: {
+          en: 'MikroTik Core · WAN Radio · 4 Segmented Subnets',
+          id: 'MikroTik Core · Radio WAN · 4 Segmen Jaringan',
+        },
+      },
+      {
+        short: { en: 'Office', id: 'Kantor' },
+        name: { en: 'Office & Server', id: 'Kantor & Server' },
+        detail: {
+          en: 'Office Switch · Local Server · PCs & POP Uplink',
+          id: 'Switch Kantor · Server Lokal · PC & Uplink POP',
+        },
+      },
+      {
+        short: { en: 'Fiber HTB', id: 'Fiber HTB' },
+        name: { en: 'Fiber Optic (HTB)', id: 'Fiber Optic (HTB)' },
+        detail: {
+          en: 'HTB Links · Layers 1, 3, 5, 6 & Pullet 2',
+          id: 'Jalur Fiber HTB · Layer 1, 3, 5, 6 & Pullet 2',
+        },
+      },
+      {
+        short: { en: 'Wireless', id: 'Wireless' },
+        name: { en: 'Wireless & Edge', id: 'Wireless & Edge' },
+        detail: {
+          en: 'PtP Radio · Pullet 1, Pullet 3, Egg Warehouse & Attendance',
+          id: 'Radio PtP · Pullet 1, Pullet 3, Gudang Telur & Absensi',
+        },
+      },
+    ],
   },
   ws: {
     caption: { en: 'Maintenance pass', id: 'Putaran perawatan' },
@@ -59,35 +90,45 @@ const str = {
 
 function network(lang) {
   const s = str.net
-  const links = sitePos.map(([x, y], i) => `<line class="net-link" data-i="${i}" x1="170" y1="120" x2="${x}" y2="${y}"/>`).join('')
-  const nodes = sitePos
-    .map(
-      ([x, y], i) => `
-    <g class="net-node" data-i="${i}" tabindex="0" aria-label="${s.site[lang]} ${siteNames[i]}">
-      <circle r="24" cx="${x}" cy="${y}" fill="transparent"/>
-      ${[-12, 0, 12].map((dx) => `<circle class="net-dot" r="2.5" cx="${x + dx}" cy="${y - 18}"/>`).join('')}
-      <circle class="net-core" r="7" cx="${x}" cy="${y}"/>
-      <text class="net-label" x="${x}" y="${y + 26}" text-anchor="middle">${s.site[lang]} ${siteNames[i]}</text>
+  const kinds = ['wireless', '', 'fiber', 'wireless']
+  const links = [
+    `<line class="net-link net-wireless" data-i="0" x1="170" y1="72" x2="170" y2="26"/>`,
+    ...[1, 2, 3].map((i) => {
+      const [x, y] = tierPos[i]
+      return `<line class="net-link ${kinds[i] ? 'net-' + kinds[i] : ''}" data-i="${i}" x1="170" y1="72" x2="${x}" y2="${y}"/>`
+    }),
+  ].join('')
+  const nodes = tierPos
+    .map(([x, y], i) => {
+      const label =
+        i === 0
+          ? `<text class="net-label" x="${x + 16}" y="${y - 10}">${s.tiers[i].short[lang]}</text>`
+          : `<text class="net-label" x="${x}" y="${y + 28}" text-anchor="middle">${s.tiers[i].short[lang]}</text>`
+      const dots =
+        i === 0 ? '' : [-12, 0, 12].map((dx) => `<circle class="net-dot" r="2.5" cx="${x + dx}" cy="${y + 44}"/>`).join('')
+      return `
+    <g class="net-node" data-i="${i}" tabindex="0" aria-label="${s.tiers[i].name[lang]}">
+      <circle r="26" cx="${x}" cy="${y}" fill="transparent"/>
+      <circle class="net-core" r="${i === 0 ? 9 : 7}" cx="${x}" cy="${y}"/>
+      ${label}${dots}
     </g>`
-    )
+    })
     .join('')
-  const rows = siteNames
+  const rows = s.tiers
     .map(
-      (n, i) => `
+      (tier, i) => `
     <li><button type="button" class="net-row" data-i="${i}">
-      <span>${s.site[lang]} ${n}</span>
-      <span class="font-mono text-[12px] leading-4 text-muted">${s.note[lang]}</span>
+      <span>${tier.name[lang]}</span>
+      <span class="font-mono text-[12px] leading-4 text-muted">${tier.detail[lang]}</span>
     </button></li>`
     )
     .join('')
   return `
-  <div data-net class="grid items-center gap-6 sm:grid-cols-[1fr_220px]">
+  <div data-net class="grid items-center gap-6 sm:grid-cols-[1fr_272px]">
     <figure>
-      <svg viewBox="0 0 340 240" class="mx-auto h-auto w-full max-w-[340px]" role="group" aria-label="${s.caption[lang]}">
+      <svg viewBox="0 0 340 204" class="mx-auto h-auto w-full max-w-[340px]" role="group" aria-label="${s.caption[lang]}">
         ${links}
-        <circle class="net-hub" cx="170" cy="120" r="12"/>
-        <circle cx="170" cy="120" r="3.5" fill="var(--accent)"/>
-        <text class="net-label" x="170" y="150" text-anchor="middle">${s.hub[lang]}</text>
+        <text class="net-label" x="170" y="14" text-anchor="middle">WAN</text>
         ${nodes}
       </svg>
       <figcaption class="mt-2 text-center font-mono text-[12px] leading-4 text-muted">${s.caption[lang]}</figcaption>

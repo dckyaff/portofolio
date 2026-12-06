@@ -24,8 +24,8 @@ export const ui = {
   theme: { en: 'Switch theme', id: 'Ganti tema' },
   lang: { en: 'Bahasa Indonesia', id: 'English' },
   status: {
-    en: 'Open to remote, freelance and project work',
-    id: 'Terbuka untuk kerja remote, freelance, dan proyek',
+    en: 'Open to remote, on-site, consulting & project work',
+    id: 'Tersedia untuk kerja remote, on-site, konsultasi & proyek',
   },
   place: { en: 'Boja, Central Java', id: 'Boja, Jawa Tengah' },
   h1: {
@@ -69,8 +69,8 @@ export const ui = {
   contact: {
     title: { en: 'Contact', id: 'Kontak' },
     lead: {
-      en: 'Open to remote IT support, system maintenance contracts and website projects.',
-      id: 'Terbuka untuk posisi remote IT support, kontrak pemeliharaan sistem, dan proyek website.',
+      en: 'Available for remote or on-site IT support, technical consultation, and project work.',
+      id: 'Tersedia untuk dukungan IT remote maupun on-site, konsultasi teknis, dan kerja berbasis proyek.',
     },
     phone: { en: 'WhatsApp', id: 'WhatsApp' },
   },
@@ -100,22 +100,22 @@ export const cases = [
       {
         k: 'problem',
         v: {
-          en: 'Several sites depend on the same network and the same set of work devices.',
-          id: 'Beberapa lokasi bergantung pada jaringan dan perangkat kerja yang sama.',
+          en: 'Multiple operational units, farm layers, and office systems rely on continuous connectivity across segmented networks.',
+          id: 'Beberapa unit operasional, layer kandang, dan sistem kantor bergantung pada konektivitas yang selalu aktif di jaringan tersegmentasi.',
         },
       },
       {
         k: 'action',
         v: {
-          en: 'Maintain the network, keep devices ready, and clear user-side issues before they stop office work.',
-          id: 'Merawat jaringan, menjaga perangkat siap pakai, dan menyelesaikan kendala pengguna sebelum menghentikan pekerjaan kantor.',
+          en: 'Manage MikroTik core routing, HTB fiber links, PtP wireless relays, local server uptime, and end-user devices across sites.',
+          id: 'Mengelola routing inti MikroTik, jalur fiber HTB, relay wireless PtP, uptime server lokal, dan perangkat pengguna di seluruh lokasi.',
         },
       },
       {
         k: 'scope',
         v: {
-          en: 'Network · Work devices · End-user support',
-          id: 'Jaringan · Perangkat kerja · Dukungan pengguna',
+          en: 'MikroTik · HTB Fiber · PtP Radio · Server & Support',
+          id: 'MikroTik · Fiber HTB · Radio PtP · Server & Dukungan',
         },
       },
     ],

@@ -1,4 +1,4 @@
-﻿@import 'tailwindcss';
+@import 'tailwindcss';
 
 :root,
 [data-theme='dark'] {
@@ -433,5 +433,14 @@ body {
   .spot::before,
   .spot::after {
     transition: none;
+  }
+}
+
+@layer components {
+  .net-fiber {
+    stroke-width: 2.5;
+  }
+  .net-wireless {
+    stroke-dasharray: 4 4;
   }
 }
