@@ -1,0 +1,459 @@
+import '@fontsource-variable/geist'
+import '@fontsource-variable/geist-mono'
+import './style.css'
+import { profile, ui, cases, skills, experience, education, certs } from './content.js'
+import { visual, bindVisuals } from './visuals.js'
+
+const root = document.documentElement
+let lang = root.lang === 'id' ? 'id' : 'en'
+let menuOpen = false
+let firstRender = true
+let currentSection = ''
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+const t = (o) => o[lang]
+const MONTHS_ID = { Aug: 'Agu', Oct: 'Okt', May: 'Mei', Dec: 'Des' }
+const localizeMonths = (s) => (lang === 'id' ? s.replace(/\b(Aug|Oct|May|Dec)\b/g, (m) => MONTHS_ID[m]) : s)
+
+const icon = (paths, cls = '') =>
+  `<svg class="shrink-0 ${cls}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`
+
+const I = {
+  copy: icon('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
+  check: icon('<path d="M20 6 9 17l-5-5"/>'),
+  download: icon('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'),
+  sun: icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'),
+  moon: icon('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
+  menu: icon('<path d="M4 6h16M4 12h16M4 18h16"/>'),
+  close: icon('<path d="M18 6 6 18M6 6l12 12"/>'),
+  out: icon('<path d="M7 7h10v10"/><path d="M7 17 17 7"/>'),
+  pin: icon('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'),
+  linkedin: icon('<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>'),
+}
+
+const navItems = ['work', 'skills', 'experience', 'certs', 'contact']
+
+const sectionHead = (id, title, extra = '') => `
+  <div class="reveal mb-8 flex items-baseline justify-between gap-4 sm:mb-12">
+    <h2 id="${id}-title" class="text-[28px] font-medium leading-[1.15] sm:text-[36px]">${title}</h2>
+    ${extra}
+  </div>`
+
+const count = (n) => `<span data-scramble class="tnum font-mono text-[12px] leading-4 text-muted">${String(n).padStart(2, '0')}</span>`
+
+function header() {
+  const theme = root.dataset.theme
+  return `
+  <header class="sticky top-0 z-30 border-b border-line bg-bg">
+    <div class="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-4 px-6 sm:px-8">
+      <a href="#top" class="flex min-w-0 items-baseline gap-3">
+        <span class="truncate text-[16px] font-medium leading-none">${profile.name}</span>
+        <span class="hidden font-mono text-[12px] leading-4 text-muted lg:inline">${t(ui.role)}</span>
+      </a>
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
+        ${navItems.map((k) => `<a class="icon-btn" href="#${k}">${t(ui.nav[k])}</a>`).join('')}
+      </nav>
+      <div class="flex items-center gap-1">
+        <button id="lang-btn" class="icon-btn font-mono" type="button" lang="${lang === 'en' ? 'id' : 'en'}" aria-label="${t(ui.lang)}">${lang === 'en' ? 'ID' : 'EN'}</button>
+        <button id="theme-btn" class="icon-btn" type="button" aria-label="${t(ui.theme)}">${theme === 'dark' ? I.sun : I.moon}</button>
+        <a class="icon-btn hidden gap-2 sm:inline-flex" href="${profile.cv}" download>${I.download}${t(ui.cv)}</a>
+        <button id="menu-btn" class="icon-btn md:hidden" type="button" aria-expanded="${menuOpen}" aria-controls="mobile-nav" aria-label="${t(ui.menu)}">${menuOpen ? I.close : I.menu}</button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="${menuOpen ? '' : 'hidden'} border-t border-line px-6 py-2 md:hidden" aria-label="Mobile">
+      ${navItems.map((k) => `<a class="flex h-11 items-center text-fg2" href="#${k}">${t(ui.nav[k])}</a>`).join('')}
+      <a class="flex h-11 items-center text-fg2" href="${profile.cv}" download>${t(ui.downloadCv)}</a>
+    </nav>
+  </header>`
+}
+
+function dock() {
+  return `
+  <nav class="dock" aria-label="Sections">
+    ${navItems
+      .map(
+        (k) =>
+          `<a class="dock-link ${k === 'contact' ? 'hidden sm:inline-flex' : ''}" data-dock="${k}" href="#${k}" ${currentSection === k ? 'aria-current="true"' : ''}>${t(ui.dock[k])}</a>`
+      )
+      .join('')}
+    <span class="mx-1 h-5 w-px bg-line" aria-hidden="true"></span>
+    <button type="button" class="dock-btn" data-copy aria-label="${t(ui.copyEmail)}" title="${t(ui.copyEmail)} (C)"><span class="copy-ic">${I.copy}</span></button>
+    <a class="dock-btn" href="${profile.cv}" download aria-label="${t(ui.downloadCv)}" title="${t(ui.downloadCv)} (R)">${I.download}</a>
+  </nav>`
+}
+
+function hero() {
+  const rise = firstRender ? 'rise' : ''
+  return `
+  <section id="top" class="mx-auto max-w-[1120px] px-6 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-20 lg:pt-24">
+    <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+      <div class="${rise}">
+        <p class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] leading-4 text-fg2">
+          <span class="flex items-center gap-2"><span class="size-2 rounded-full bg-accent"></span>${t(ui.status)}</span>
+        </p>
+        <h1 class="max-w-[22ch] text-[36px] font-medium leading-[1.08] tracking-[-0.02em] sm:text-[48px] lg:text-[56px] lg:tracking-[-0.03em]">${t(ui.h1)}</h1>
+        <p class="mt-6 max-w-[36rem] text-[18px] leading-[28px] text-fg2">${t(ui.sub)}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button id="copy-btn" data-copy class="btn btn-primary" type="button">
+            <span class="copy-ic">${I.copy}</span>
+            <span class="copy-label">${t(ui.copyEmail)}</span>
+            <span class="keycap hidden sm:inline-flex" aria-hidden="true">C</span>
+          </button>
+          <a class="btn btn-secondary" href="${profile.cv}" download>
+            ${I.download}${t(ui.downloadCv)}
+            <span class="keycap hidden text-muted sm:inline-flex" aria-hidden="true">R</span>
+          </a>
+        </div>
+        <p id="copy-status" class="sr-only" aria-live="polite"></p>
+        <p class="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[12px] leading-4 text-muted">
+          <span class="inline-flex items-center gap-1.5">${I.pin}<span>${t(ui.place)}</span></span><span aria-hidden="true">·</span>
+          <span><span id="clock" class="tnum text-fg2">--:--:--</span> ${t(ui.clock)}</span><span aria-hidden="true">·</span>
+          <a class="inline-flex items-center gap-1.5 text-fg2 transition-colors hover:text-fg" href="${profile.linkedin}" target="_blank" rel="noopener noreferrer">${I.linkedin}<span>${t(ui.linkedin)}</span>${I.out}</a>
+        </p>
+      </div>
+
+      <aside class="spot ${rise} ${firstRender ? 'rise-2' : ''} rounded-2xl border border-line bg-card p-6" aria-label="${t(ui.overview)}">
+        <dl class="divide-y divide-line">
+          ${ui.stats
+            .map(
+              (s, i) => `
+          <div class="flex items-baseline gap-4 py-4 ${i === 0 ? 'pt-0' : ''}">
+            <dt data-scramble class="tnum w-[120px] shrink-0 font-mono text-[28px] font-medium leading-none ${i === 0 ? 'text-accent-text' : ''}">${s.value}</dt>
+            <dd class="text-[14px] leading-5 text-fg2">${t(s.label)}</dd>
+          </div>`
+            )
+            .join('')}
+        </dl>
+        <div class="border-t border-line pt-4">
+          <p class="mb-3 font-mono text-[12px] leading-4 text-muted">${t(ui.env)}</p>
+          <ul class="flex flex-wrap gap-2">
+            ${ui.envTags.map((x) => `<li class="rounded-md bg-raised px-2 py-1 font-mono text-[12px] leading-4 text-fg2">${x}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="mt-6 border-t border-line pt-4">
+          <p class="mb-3 font-mono text-[12px] leading-4 text-muted">${t(ui.orgs)}</p>
+          <ul class="space-y-2 text-[14px] leading-5 text-fg2">
+            ${ui.orgList.map((x) => `<li>${x}</li>`).join('')}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>`
+}
+
+function work() {
+  return `
+  <section id="work" class="mx-auto max-w-[1120px] px-6 py-16 sm:px-8 sm:py-24" aria-labelledby="work-title">
+    ${sectionHead('work', t(ui.work.title), count(cases.length))}
+    <div class="space-y-16 sm:space-y-24">
+      ${cases
+        .map(
+          (c, i) => `
+      <article class="reveal grid gap-6 lg:grid-cols-[1fr_2fr]">
+        <div class="flex flex-col">
+          <p data-scramble class="tnum font-mono text-[12px] leading-4 text-muted">${String(i + 1).padStart(2, '0')} · ${t(c.period)}</p>
+          <h3 class="mt-3 text-[24px] font-medium leading-[1.2]">${t(c.title)}</h3>
+          <p class="mt-1 text-[14px] leading-5 text-muted">${c.org}</p>
+          <p class="mt-4 text-fg2">${t(c.summary)}</p>
+          <div class="mt-6 border-t border-line pt-4 lg:mt-auto">
+            <p data-scramble class="tnum font-mono text-[32px] font-medium leading-none text-accent-text">${c.metric.value}</p>
+            <p class="mt-2 text-[14px] leading-5 text-fg2">${t(c.metric.label)}</p>
+          </div>
+        </div>
+        <div class="spot overflow-hidden rounded-2xl border border-line bg-card">
+          <div class="p-5 sm:p-6">${visual(c.visual, lang)}</div>
+          <dl class="grid divide-y divide-line border-t border-line lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+            ${c.rows
+              .map(
+                (r) => `
+            <div class="p-5">
+              <dt class="font-mono text-[12px] leading-4 text-muted">${t(ui.work[r.k])}</dt>
+              <dd class="mt-2 text-[14px] leading-5">${t(r.v)}</dd>
+            </div>`
+              )
+              .join('')}
+          </dl>
+        </div>
+      </article>`
+        )
+        .join('')}
+    </div>
+  </section>`
+}
+
+function skillsSection() {
+  return `
+  <section id="skills" class="mx-auto max-w-[1120px] px-6 py-16 sm:px-8 sm:py-24" aria-labelledby="skills-title">
+    ${sectionHead('skills', t(ui.skills.title))}
+    <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      ${skills
+        .map(
+          (s, i) => `
+      <div class="reveal border-t border-line pt-4" style="--d:${i * 60}ms">
+        <h3 class="mb-4 font-mono text-[12px] leading-4 text-muted">${t(s.title)}</h3>
+        <ul class="space-y-2 text-[15px] leading-[22px]">
+          ${s.items[lang].map((x) => `<li>${x}</li>`).join('')}
+        </ul>
+      </div>`
+        )
+        .join('')}
+    </div>
+  </section>`
+}
+
+function experienceSection() {
+  const now = t(ui.experience.now)
+  return `
+  <section id="experience" class="mx-auto max-w-[1120px] px-6 py-16 sm:px-8 sm:py-24" aria-labelledby="experience-title">
+    ${sectionHead('experience', t(ui.experience.title))}
+    <ol class="reveal divide-y divide-line border-y border-line">
+      ${experience
+        .map(
+          (e) => `
+      <li class="link-row grid gap-1 py-5 sm:grid-cols-[200px_1fr_220px] sm:gap-6">
+        <p class="tnum font-mono text-[13px] leading-5 text-fg2">${localizeMonths(e.period.replace('now', now))}</p>
+        <div>
+          <p class="font-medium">${t(e.role)}</p>
+          <p class="text-[14px] leading-5 text-fg2">${e.org}</p>
+        </div>
+        <p class="text-[14px] leading-5 text-muted sm:text-right">${e.place}</p>
+      </li>`
+        )
+        .join('')}
+    </ol>
+    <div class="reveal mt-12">
+      <h3 class="mb-4 font-mono text-[12px] leading-4 text-muted">${t(ui.experience.education)}</h3>
+      <ul class="divide-y divide-line border-y border-line">
+        ${education
+          .map(
+            (e) => `
+        <li class="grid gap-1 py-4 sm:grid-cols-[200px_1fr] sm:gap-6">
+          <p class="tnum font-mono text-[13px] leading-5 text-fg2">${e.period}</p>
+          <p>${e.name} <span class="text-fg2">· ${t(e.detail)}</span></p>
+        </li>`
+          )
+          .join('')}
+      </ul>
+    </div>
+  </section>`
+}
+
+function certsSection() {
+  return `
+  <section id="certs" class="mx-auto max-w-[1120px] px-6 py-16 sm:px-8 sm:py-24" aria-labelledby="certs-title">
+    ${sectionHead('certs', t(ui.certs.title), count(certs.length))}
+    <ul class="grid gap-4 sm:grid-cols-2">
+      ${certs
+        .map(
+          (c, i) => `
+      <li class="spot reveal flex flex-col rounded-xl border border-line bg-card p-5" style="--d:${(i % 2) * 60}ms">
+        <p class="font-medium">${c.name}</p>
+        <p class="mt-1 text-[14px] leading-5 text-fg2">${c.issuer}${c.detail ? ` · ${t(c.detail)}` : ''}</p>
+        <a class="relative z-10 mt-4 inline-flex items-center gap-2 self-start text-[14px] leading-5 text-accent-text hover:underline" href="${c.link}" target="_blank" rel="noopener noreferrer" aria-label="${t(ui.certs.verify)}: ${c.name}">${t(ui.certs.verify)}${I.out}</a>
+      </li>`
+        )
+        .join('')}
+    </ul>
+  </section>`
+}
+
+function contact() {
+  return `
+  <footer id="contact" class="border-t border-line">
+    <div class="mx-auto max-w-[1120px] px-6 pb-32 pt-16 sm:px-8 sm:pb-36 sm:pt-24">
+      <h2 class="reveal max-w-[24ch] text-[28px] font-medium leading-[1.15] sm:text-[36px]">${t(ui.contact.lead)}</h2>
+      <div class="reveal mt-8 flex flex-wrap items-center gap-3">
+        <button data-copy class="btn btn-primary" type="button">
+          <span class="copy-ic">${I.copy}</span>
+          <span class="copy-label">${t(ui.copyEmail)}</span>
+        </button>
+        <a class="btn btn-secondary" href="${profile.cv}" download>${I.download}${t(ui.downloadCv)}</a>
+        <a class="btn btn-secondary" href="${profile.linkedin}" target="_blank" rel="noopener noreferrer">${I.linkedin}<span>${t(ui.linkedin)}</span>${I.out}</a>
+      </div>
+      <ul class="reveal mt-6 grid gap-2 sm:max-w-[480px]">
+        <li><a class="link-row flex h-11 items-center justify-between rounded-lg px-3 text-fg2 hover:text-fg" href="mailto:${profile.email}"><span>${profile.email}</span>${I.out}</a></li>
+        <li><a class="link-row flex h-11 items-center justify-between rounded-lg px-3 text-fg2 hover:text-fg" href="${profile.phoneHref}" target="_blank" rel="noopener noreferrer"><span><span class="text-muted">${t(ui.contact.phone)}</span> <span class="tnum">${profile.phone}</span></span>${I.out}</a></li>
+      </ul>
+      <p class="mt-16 flex flex-wrap items-center gap-x-2 font-mono text-[12px] leading-4 text-muted">
+        <span>© 2026 ${profile.name}</span><span aria-hidden="true">·</span><span>${t(ui.place)}</span><span aria-hidden="true">·</span>
+        <span class="tnum" data-clock>--:--:--</span><span>${t(ui.clock)}</span>
+      </p>
+    </div>
+  </footer>`
+}
+
+let revealObs
+let sectionObs
+
+function observe() {
+  revealObs?.disconnect()
+  sectionObs?.disconnect()
+  const items = document.querySelectorAll('.reveal')
+  if (!firstRender || reduceMotion) {
+    items.forEach((el) => el.classList.add('in'))
+  } else {
+    revealObs = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in')
+            revealObs.unobserve(e.target)
+          }
+        }),
+      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }
+    )
+    items.forEach((el) => revealObs.observe(el))
+  }
+
+  const setActive = (id) => {
+    currentSection = id
+    document.querySelectorAll('[data-dock]').forEach((a) => {
+      if (a.dataset.dock === id) a.setAttribute('aria-current', 'true')
+      else a.removeAttribute('aria-current')
+    })
+  }
+  sectionObs = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) setActive(e.target.id === 'top' ? '' : e.target.id)
+      }),
+    { rootMargin: '-45% 0px -50% 0px' }
+  )
+  ;['top', ...navItems].forEach((id) => {
+    const el = document.getElementById(id)
+    if (el) sectionObs.observe(el)
+  })
+}
+
+function render() {
+  const activeId = document.activeElement?.id
+  root.lang = lang
+  document.getElementById('app').innerHTML =
+    header() + `<main>${hero()}${work()}${skillsSection()}${experienceSection()}${certsSection()}</main>` + contact() + dock()
+  bind()
+  bindVisuals(firstRender)
+  observe()
+  tick()
+  firstRender = false
+  if (activeId) document.getElementById(activeId)?.focus({ preventScroll: true })
+}
+
+// Live clock, Western Indonesia Time
+const fmt = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Jakarta',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hour12: false,
+})
+function tick() {
+  const s = fmt.format(new Date())
+  document.querySelectorAll('#clock, [data-clock]').forEach((el) => (el.textContent = s))
+}
+setInterval(tick, 1000)
+
+let copyTimer
+async function copyEmail() {
+  try {
+    await navigator.clipboard.writeText(profile.email)
+  } catch {
+    const ta = document.createElement('textarea')
+    ta.value = profile.email
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.select()
+    document.execCommand('copy')
+    ta.remove()
+  }
+  const labels = document.querySelectorAll('.copy-label')
+  if (!labels.length) return
+  labels.forEach((el) => (el.textContent = t(ui.copied)))
+  document.querySelectorAll('.copy-ic').forEach((el) => (el.innerHTML = I.check))
+  document.getElementById('copy-status').textContent = `${t(ui.copied)}: ${profile.email}`
+  clearTimeout(copyTimer)
+  copyTimer = setTimeout(() => {
+    document.querySelectorAll('.copy-label').forEach((el) => (el.textContent = t(ui.copyEmail)))
+    document.querySelectorAll('.copy-ic').forEach((el) => (el.innerHTML = I.copy))
+  }, 2000)
+}
+
+function bind() {
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', copyEmail))
+  document.getElementById('lang-btn').addEventListener('click', () => {
+    lang = lang === 'en' ? 'id' : 'en'
+    try { localStorage.setItem('lang', lang) } catch {}
+    render()
+  })
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+    try { localStorage.setItem('theme', root.dataset.theme) } catch {}
+    render()
+  })
+  document.getElementById('menu-btn').addEventListener('click', () => {
+    menuOpen = !menuOpen
+    render()
+  })
+  document.querySelectorAll('#mobile-nav a').forEach((a) =>
+    a.addEventListener('click', () => {
+      menuOpen = false
+      document.getElementById('mobile-nav').classList.add('hidden')
+      const b = document.getElementById('menu-btn')
+      b.setAttribute('aria-expanded', 'false')
+      b.innerHTML = I.menu
+    })
+  )
+}
+
+// Cursor spotlight: feed pointer position to the hovered card
+document.addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return
+  const card = e.target.closest?.('.spot')
+  if (!card) return
+  const r = card.getBoundingClientRect()
+  card.style.setProperty('--mx', `${e.clientX - r.left}px`)
+  card.style.setProperty('--my', `${e.clientY - r.top}px`)
+})
+
+// Mono scramble: short character decode on hover
+const GLYPHS = '0123456789ABCDEF#/<>_'
+const KEEP = /[\s·–\-.,:()/]/
+function scramble(el) {
+  if (reduceMotion || el._busy) return
+  const final = (el.dataset.final ??= el.textContent)
+  const dur = 200
+  const t0 = performance.now()
+  el._busy = true
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / dur)
+    const settled = Math.floor(p * final.length)
+    el.textContent = [...final]
+      .map((ch, i) => (i < settled || KEEP.test(ch) ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0]))
+      .join('')
+    if (p < 1) requestAnimationFrame(step)
+    else {
+      el.textContent = final
+      el._busy = false
+    }
+  }
+  requestAnimationFrame(step)
+}
+document.addEventListener('pointerover', (e) => {
+  const el = e.target.closest?.('[data-scramble]')
+  if (el && !el.contains(e.relatedTarget)) scramble(el)
+})
+
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return
+  if (e.target.closest('input, textarea, select, [contenteditable]')) return
+  const k = e.key.toLowerCase()
+  if (k === 'c') copyEmail()
+  if (k === 'r') {
+    const a = document.createElement('a')
+    a.href = profile.cv
+    a.download = 'CV.pdf'
+    a.click()
+  }
+})
+
+render()
