@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "save": "git add . && git commit -m \"Update portfolio\" && git push"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
