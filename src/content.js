@@ -25,17 +25,17 @@ export const ui = {
   theme: { en: 'Switch theme', id: 'Ganti tema' },
   lang: { en: 'Bahasa Indonesia', id: 'English' },
   status: {
-    en: 'Open to remote and on-site Information Technology Technician roles',
-    id: 'Tersedia untuk posisi Information Technology Technician (remote maupun on-site)',
+    en: 'Open to remote, on-site IT roles, device service & web projects',
+    id: 'Tersedia untuk posisi IT (remote/on-site), servis perangkat & proyek website',
   },
   place: { en: 'Boja, Central Java', id: 'Boja, Jawa Tengah' },
   h1: {
-    en: 'Information Technology Technician keeping networks, servers, and work devices reliable',
-    id: 'Information Technology Technician yang menjaga jaringan, server, dan perangkat kerja tetap andal',
+    en: 'Information Technology Technician specializing in hardware, software, repair, and web services',
+    id: 'Information Technology Technician untuk hardware, software, servis perangkat, dan website',
   },
   sub: {
-    en: 'Over 9 years of hands-on experience in MikroTik networking, Windows and macOS troubleshooting, local server upkeep, and remote technical support.',
-    id: 'Berpengalaman lebih dari 9 tahun menangani jaringan MikroTik, troubleshooting Windows dan macOS, pemeliharaan server lokal, serta dukungan teknis jarak jauh.',
+    en: 'Over 9 years of hands-on experience in PC, laptop, and gadget repair, custom builds, software troubleshooting, website creation, network setup, and remote technical support.',
+    id: 'Berpengalaman lebih dari 9 tahun menangani perbaikan PC, laptop, dan gadget, rakit PC, troubleshooting software, pembuatan website, jaringan, serta dukungan teknis jarak jauh.',
   },
   copyEmail: { en: 'Copy email', id: 'Salin email' },
   copied: { en: 'Copied', id: 'Tersalin' },
@@ -44,29 +44,29 @@ export const ui = {
   overview: { en: 'Current scope', id: 'Ruang lingkup kerja' },
   scope: [
     {
-      title: { en: 'Network & infrastructure', id: 'Jaringan & infrastruktur' },
+      title: { en: 'Hardware, software & repair', id: 'Hardware, software & perbaikan' },
       detail: {
-        en: 'MikroTik routing, segmented LAN/VLAN, fiber optic links (HTB), and point-to-point wireless connections.',
-        id: 'Routing MikroTik, segmentasi LAN/VLAN, jalur fiber optik (HTB), dan koneksi wireless point-to-point.',
+        en: 'PC, laptop, and mobile diagnostics, component replacement, custom PC builds, OS installation, and system optimization.',
+        id: 'Diagnostik PC, laptop, dan gadget, penggantian komponen, rakit PC custom, instalasi OS, dan optimasi sistem.',
       },
     },
     {
-      title: { en: 'Systems & device support', id: 'Sistem & dukungan perangkat' },
+      title: { en: 'Websites & digital services', id: 'Website & layanan digital' },
       detail: {
-        en: 'Windows and macOS diagnostics, local server upkeep, hardware repair, and remote desktop support.',
-        id: 'Diagnostik Windows dan macOS, pemeliharaan server lokal, perbaikan hardware, dan dukungan remote desktop.',
+        en: 'Company profile websites, landing pages, ongoing web maintenance, plus remote admin and Excel data support.',
+        id: 'Pembuatan website profil usaha dan landing page, pemeliharaan web rutin, serta dukungan admin remote dan data Excel.',
       },
     },
     {
-      title: { en: 'Operations & documentation', id: 'Operasional & dokumentasi' },
+      title: { en: 'Network & daily IT operations', id: 'Jaringan & operasional IT' },
       detail: {
-        en: 'ERP administration, inventory records, technical documentation, and internal web maintenance.',
-        id: 'Administrasi ERP, pencatatan inventaris, dokumentasi teknis, dan pemeliharaan web internal.',
+        en: 'LAN/Wi-Fi setup, MikroTik routing, fiber/wireless links, local server upkeep, and ERP/inventory administration.',
+        id: 'Penataan LAN/Wi-Fi, routing MikroTik, koneksi fiber/wireless, perawatan server lokal, serta administrasi ERP dan inventaris.',
       },
     },
   ],
   env: { en: 'Environment', id: 'Lingkungan kerja' },
-  envTags: ['Windows', 'macOS', 'MikroTik', 'LAN / Wi-Fi', 'Remote Desktop', 'ERP'],
+  envTags: ['Hardware & PC', 'Windows', 'macOS', 'Websites', 'LAN / MikroTik', 'Remote Support'],
   work: {
     title: { en: 'Selected work', id: 'Studi kasus pilihan' },
     problem: { en: 'Problem', id: 'Masalah' },
@@ -103,34 +103,34 @@ export const ui = {
 export const cases = [
   {
     visual: 'network',
-    title: { en: 'Multi-site network and daily IT operations', id: 'Jaringan multi-lokasi dan operasional IT harian' },
+    title: { en: 'Daily IT, hardware, and multi-site network support', id: 'Dukungan IT harian, perangkat keras, dan jaringan multi-lokasi' },
     org: 'PT Rehobat',
     period: { en: 'Feb 2025 - now', id: 'Feb 2025 - sekarang' },
-    metric: { value: '4 Segments', label: { en: 'isolated MikroTik networks', id: 'segmen jaringan MikroTik terpisah' } },
+    metric: { value: 'Multi-site', label: { en: 'devices, systems & network', id: 'perangkat, sistem & jaringan' } },
     summary: {
-      en: 'Day-to-day network infrastructure, server, and workstation support across multiple operating units.',
-      id: 'Pengelolaan infrastruktur jaringan, server lokal, dan dukungan perangkat kerja di beberapa unit operasional.',
+      en: 'End-to-end workstation maintenance, software troubleshooting, and network connectivity across operating locations.',
+      id: 'Perawatan perangkat kerja, troubleshooting software, dan konektivitas jaringan di beberapa lokasi operasional.',
     },
     rows: [
       {
         k: 'problem',
         v: {
-          en: 'Separate operating units and office systems required steady connectivity without traffic bottlenecks across sites.',
-          id: 'Beberapa unit operasional dan sistem kantor membutuhkan koneksi stabil tanpa saling membebani lalu lintas jaringan.',
+          en: 'Multiple operating units needed reliable work computers, active internal systems, and uninterrupted network connections.',
+          id: 'Beberapa unit operasional membutuhkan perangkat kerja yang siap pakai, sistem internal yang lancar, dan koneksi jaringan yang stabil.',
         },
       },
       {
         k: 'action',
         v: {
-          en: 'Configured MikroTik routing across 4 segmented networks, linked sites via HTB fiber and PtP wireless relays, and maintained local servers and end-user devices.',
-          id: 'Mengatur routing MikroTik ke dalam 4 segmen jaringan, menghubungkan antar-lokasi lewat fiber HTB dan wireless PtP, serta merawat server lokal dan perangkat pengguna.',
+          en: 'Handled workstation hardware/software repair, local server and internal web upkeep, plus MikroTik routing, HTB fiber, and PtP wireless links.',
+          id: 'Menangani perbaikan hardware/software komputer kerja, perawatan server lokal dan web internal, serta routing MikroTik, fiber HTB, dan wireless PtP.',
         },
       },
       {
         k: 'scope',
         v: {
-          en: 'MikroTik - Fiber HTB - PtP Wireless - Server & Support',
-          id: 'MikroTik - Fiber HTB - Wireless PtP - Server & Support',
+          en: 'Hardware & OS - MikroTik & Fiber - Server & ERP Support',
+          id: 'Hardware & OS - MikroTik & Fiber - Dukungan Server & ERP',
         },
       },
     ],
