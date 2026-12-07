@@ -30,8 +30,8 @@ export const ui = {
   },
   place: { en: 'Boja, Central Java', id: 'Boja, Jawa Tengah' },
   h1: {
-    en: 'Information Technology Technician specializing in hardware, software, repair, and web services',
-    id: 'Information Technology Technician untuk hardware, software, servis perangkat, dan website',
+    en: 'Information Technology Technician',
+    id: 'Information Technology Technician',
   },
   sub: {
     en: 'Over 9 years of hands-on experience in PC, laptop, and gadget repair, custom builds, software troubleshooting, website creation, network setup, and remote technical support.',

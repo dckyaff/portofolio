@@ -91,7 +91,7 @@ function hero() {
         <p class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[14px] font-medium leading-[1.65] text-fg2">
           <span class="flex items-center gap-2"><span class="size-2 shrink-0 rounded-full bg-accent"></span>${t(ui.status)}</span>
         </p>
-        <h1 class="max-w-[21ch] text-[34px] font-bold leading-[1.1] sm:text-[48px] lg:text-[54px]">${t(ui.h1)}</h1>
+        <h1 class="max-w-[22ch] text-[clamp(2rem,3.8vw,3.05rem)] font-bold leading-[1.12]">${t(ui.h1)}</h1>
         <p class="mt-6 max-w-[38rem] text-[16px] leading-[1.65] text-fg2 sm:text-[18px]">${t(ui.sub)}</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <button id="copy-btn" data-copy class="btn btn-primary" type="button">
