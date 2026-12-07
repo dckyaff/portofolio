@@ -48,7 +48,6 @@ function header() {
     <div class="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-4 px-6 sm:px-8">
       <a href="#top" class="flex min-w-0 items-baseline gap-3">
         <span class="brand-name truncate text-[16px] leading-none">${profile.name}</span>
-        <span class="hidden whitespace-nowrap font-sans text-[13px] font-medium leading-4 text-muted xl:inline">${t(ui.role)}</span>
       </a>
       <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
         ${navItems.map((k) => `<a class="icon-btn" href="#${k}">${t(ui.nav[k])}</a>`).join('')}

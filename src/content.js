@@ -25,8 +25,8 @@ export const ui = {
   theme: { en: 'Switch theme', id: 'Ganti tema' },
   lang: { en: 'Bahasa Indonesia', id: 'English' },
   status: {
-    en: 'Open to remote, on-site IT roles, device service & web projects',
-    id: 'Tersedia untuk posisi IT (remote/on-site), servis perangkat & proyek website',
+    en: 'Open to remote and on-site Information Technology Technician roles',
+    id: 'Tersedia untuk posisi Information Technology Technician (remote maupun on-site)',
   },
   place: { en: 'Boja, Central Java', id: 'Boja, Jawa Tengah' },
   h1: {
@@ -51,10 +51,10 @@ export const ui = {
       },
     },
     {
-      title: { en: 'Websites & digital services', id: 'Website & layanan digital' },
+      title: { en: 'Remote support & operations', id: 'Dukungan remote & operasional' },
       detail: {
-        en: 'Company profile websites, landing pages, ongoing web maintenance, plus remote admin and Excel data support.',
-        id: 'Pembuatan website profil usaha dan landing page, pemeliharaan web rutin, serta dukungan admin remote dan data Excel.',
+        en: 'Remote desktop troubleshooting, ERP administration, inventory records, and technical documentation.',
+        id: 'Troubleshooting remote desktop, administrasi ERP, pencatatan inventaris, dan dokumentasi teknis.',
       },
     },
     {
@@ -66,7 +66,7 @@ export const ui = {
     },
   ],
   env: { en: 'Environment', id: 'Lingkungan kerja' },
-  envTags: ['Hardware & PC', 'Windows', 'macOS', 'Websites', 'LAN / MikroTik', 'Remote Support'],
+  envTags: ['Hardware & PC', 'Windows', 'macOS', 'LAN / MikroTik', 'Remote Support', 'ERP / Admin'],
   work: {
     title: { en: 'Selected work', id: 'Studi kasus pilihan' },
     problem: { en: 'Problem', id: 'Masalah' },
@@ -83,8 +83,8 @@ export const ui = {
   contact: {
     title: { en: 'Contact', id: 'Kontak' },
     lead: {
-      en: 'Reach out for Information Technology Technician roles, technical consultation, or freelance project inquiries.',
-      id: 'Hubungi saya untuk lowongan Information Technology Technician, konsultasi teknis, maupun kebutuhan proyek lepas.',
+      en: 'Available for full-time, contract, or remote Information Technology Technician roles. Feel free to reach out via email or LinkedIn.',
+      id: 'Tersedia untuk posisi Information Technology Technician (full-time, kontrak, maupun remote). Silakan hubungi saya melalui email atau LinkedIn.',
     },
     phone: { en: 'WhatsApp', id: 'WhatsApp' },
   },

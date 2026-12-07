@@ -32,16 +32,16 @@ const str = {
         short: { en: 'Fiber HTB', id: 'Fiber HTB' },
         name: { en: 'Fiber Optic (HTB)', id: 'Fiber Optic (HTB)' },
         detail: {
-          en: 'HTB Links · Layers 1, 3, 5, 6 & Pullet 2',
-          id: 'Jalur Fiber HTB · Layer 1, 3, 5, 6 & Pullet 2',
+          en: 'HTB Links · Operational Units 1–4',
+          id: 'Jalur Fiber HTB · Unit Operasional 1–4',
         },
       },
       {
         short: { en: 'Wireless', id: 'Wireless' },
         name: { en: 'Wireless & Edge', id: 'Wireless & Edge' },
         detail: {
-          en: 'PtP Radio · Pullet 1, Pullet 3, Egg Warehouse & Attendance',
-          id: 'Radio PtP · Pullet 1, Pullet 3, Gudang Telur & Absensi',
+          en: 'PtP Radio · Remote Units, Warehouse & Logistics, Attendance',
+          id: 'Radio PtP · Unit Jarak Jauh, Gudang & Logistik, Absensi',
         },
       },
     ],
