@@ -53,35 +53,35 @@ const str = {
     on: { en: 'Active', id: 'Aktif' },
     label: { en: '102 workstations, all active', id: '102 workstation, semuanya aktif' },
   },
-  svc: {
-    caption: { en: 'Service lines', id: 'Lini layanan' },
+  sys: {
+    caption: { en: 'Office IT & systems workflow', id: 'Alur kerja IT & sistem kantor' },
     modules: [
       {
-        name: { en: 'PC specs and builds', id: 'Spesifikasi dan perakitan PC' },
+        name: { en: 'Device provisioning', id: 'Penyiapan perangkat' },
         steps: {
-          en: ['Needs', 'Parts list', 'Assembly', 'Handover'],
-          id: ['Kebutuhan', 'Daftar komponen', 'Perakitan', 'Serah terima'],
+          en: ['Hardware spec', 'OS & tools setup', 'Security baseline', 'User handover'],
+          id: ['Spesifikasi unit', 'Instalasi OS & kerja', 'Standar keamanan', 'Serah terima'],
         },
       },
       {
-        name: { en: 'Diagnostics and repair', id: 'Diagnostik dan perbaikan' },
+        name: { en: 'Office LAN & Wi-Fi', id: 'Jaringan LAN & Wi-Fi' },
         steps: {
-          en: ['Symptoms', 'Isolate', 'Repair or replace', 'Verify'],
-          id: ['Gejala', 'Isolasi', 'Perbaiki atau ganti', 'Verifikasi'],
+          en: ['Switch & AP setup', 'SSID & access', 'Signal check', 'Uptime logs'],
+          id: ['Switch & AP', 'SSID & akses', 'Uji sinyal', 'Pantau koneksi'],
         },
       },
       {
-        name: { en: 'LAN and Wi-Fi installation', id: 'Instalasi LAN dan Wi-Fi' },
+        name: { en: 'Internal helpdesk', id: 'Helpdesk internal' },
         steps: {
-          en: ['Survey', 'Cabling and access points', 'Configure', 'Test coverage'],
-          id: ['Survei', 'Kabel dan access point', 'Konfigurasi', 'Uji jangkauan'],
+          en: ['Issue report', 'Diagnostics', 'Repair or swap', 'Resolution log'],
+          id: ['Laporan kendala', 'Diagnostik', 'Perbaiki atau ganti', 'Catat solusi'],
         },
       },
       {
-        name: { en: 'Website build and upkeep', id: 'Pembuatan dan pemeliharaan website' },
+        name: { en: 'Web & documentation', id: 'Web & dokumentasi' },
         steps: {
-          en: ['Content', 'Build', 'Publish', 'Updates'],
-          id: ['Konten', 'Pembuatan', 'Publikasi', 'Pembaruan'],
+          en: ['Content updates', 'Routine checks', 'SOP & runbooks', 'Asset inventory'],
+          id: ['Pembaruan konten', 'Cek rutin', 'SOP & panduan', 'Inventaris aset'],
         },
       },
     ],
@@ -154,8 +154,8 @@ function workstations(lang) {
   </div>`
 }
 
-function services(lang) {
-  const s = str.svc
+function systems(lang) {
+  const s = str.sys
   const tabs = s.modules
     .map(
       (m, i) => `
@@ -194,7 +194,7 @@ function services(lang) {
 export function visual(kind, lang) {
   if (kind === 'network') return network(lang)
   if (kind === 'workstations') return workstations(lang)
-  return services(lang)
+  return systems(lang)
 }
 
 let observers = []

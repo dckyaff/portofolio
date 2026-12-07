@@ -13,10 +13,11 @@ export const profile = {
 export const ui = {
   role: { en: 'Information Technology Technician', id: 'Information Technology Technician' },
   nav: {
-    work: { en: 'Work', id: 'Kasus' },
+    work: { en: 'Work', id: 'Studi Kasus' },
     skills: { en: 'Skills', id: 'Keahlian' },
     experience: { en: 'Experience', id: 'Pengalaman' },
     certs: { en: 'Certifications', id: 'Sertifikasi' },
+    services: { en: 'Services', id: 'Layanan' },
     contact: { en: 'Contact', id: 'Kontak' },
   },
   menu: { en: 'Menu', id: 'Menu' },
@@ -24,37 +25,50 @@ export const ui = {
   theme: { en: 'Switch theme', id: 'Ganti tema' },
   lang: { en: 'Bahasa Indonesia', id: 'English' },
   status: {
-    en: 'Open to remote, on-site, consulting & project work',
-    id: 'Tersedia untuk kerja remote, on-site, konsultasi & proyek',
+    en: 'Open to remote and on-site Information Technology Technician roles',
+    id: 'Tersedia untuk posisi Information Technology Technician (remote maupun on-site)',
   },
   place: { en: 'Boja, Central Java', id: 'Boja, Jawa Tengah' },
   h1: {
-    en: 'I keep IT operations, networks and work devices running without interruptions',
-    id: 'Saya menjaga operasional IT, jaringan, dan perangkat kerja tetap berjalan tanpa hambatan',
+    en: 'Information Technology Technician keeping networks, servers, and work devices reliable',
+    id: 'Information Technology Technician yang menjaga jaringan, server, dan perangkat kerja tetap andal',
   },
   sub: {
-    en: 'IT technician and remote support specialist working since 2016. Multi-site infrastructure, hardware and software repair, ERP administration, and websites for business clients and individuals.',
-    id: 'Teknisi IT dan spesialis dukungan jarak jauh sejak 2016. Infrastruktur multi-lokasi, perbaikan perangkat keras dan lunak, administrasi ERP, serta website untuk klien bisnis dan individu.',
+    en: 'Over 9 years of hands-on experience in MikroTik networking, Windows and macOS troubleshooting, local server upkeep, and remote technical support.',
+    id: 'Berpengalaman lebih dari 9 tahun menangani jaringan MikroTik, troubleshooting Windows dan macOS, pemeliharaan server lokal, serta dukungan teknis jarak jauh.',
   },
   copyEmail: { en: 'Copy email', id: 'Salin email' },
   copied: { en: 'Copied', id: 'Tersalin' },
   downloadCv: { en: 'Download CV', id: 'Unduh CV' },
   linkedin: { en: 'LinkedIn', id: 'LinkedIn' },
-  overview: { en: 'Overview', id: 'Ringkasan' },
-  stats: [
+  overview: { en: 'Current scope', id: 'Ruang lingkup kerja' },
+  scope: [
     {
-      value: '102',
-      label: { en: 'workstations maintained in one 9-month contract', id: 'workstation dirawat dalam satu kontrak 9 bulan' },
+      title: { en: 'Network & infrastructure', id: 'Jaringan & infrastruktur' },
+      detail: {
+        en: 'MikroTik routing, segmented LAN/VLAN, fiber optic links (HTB), and point-to-point wireless connections.',
+        id: 'Routing MikroTik, segmentasi LAN/VLAN, jalur fiber optik (HTB), dan koneksi wireless point-to-point.',
+      },
     },
-    { value: '6', label: { en: 'roles since 2016', id: 'peran sejak 2016' } },
-    { value: '82/100', label: { en: 'EF SET English, level C2', id: 'EF SET Bahasa Inggris, level C2' } },
+    {
+      title: { en: 'Systems & device support', id: 'Sistem & dukungan perangkat' },
+      detail: {
+        en: 'Windows and macOS diagnostics, local server upkeep, hardware repair, and remote desktop support.',
+        id: 'Diagnostik Windows dan macOS, pemeliharaan server lokal, perbaikan hardware, dan dukungan remote desktop.',
+      },
+    },
+    {
+      title: { en: 'Operations & documentation', id: 'Operasional & dokumentasi' },
+      detail: {
+        en: 'ERP administration, inventory records, technical documentation, and internal web maintenance.',
+        id: 'Administrasi ERP, pencatatan inventaris, dokumentasi teknis, dan pemeliharaan web internal.',
+      },
+    },
   ],
   env: { en: 'Environment', id: 'Lingkungan kerja' },
-  envTags: ['Windows', 'macOS', 'LAN / Wi-Fi', 'Remote desktop', 'ERP', 'Inventory'],
-  orgs: { en: 'Worked with', id: 'Pernah bekerja di' },
-  orgList: ['PT Rehobat', 'Hometech Mart', 'PT Bumi Alam Rejeki', 'AvanPay', 'KPPBC TMP A Semarang'],
+  envTags: ['Windows', 'macOS', 'MikroTik', 'LAN / Wi-Fi', 'Remote Desktop', 'ERP'],
   work: {
-    title: { en: 'Selected work', id: 'Pekerjaan pilihan' },
+    title: { en: 'Selected work', id: 'Studi kasus pilihan' },
     problem: { en: 'Problem', id: 'Masalah' },
     action: { en: 'Action', id: 'Tindakan' },
     scope: { en: 'Scope', id: 'Cakupan' },
@@ -69,8 +83,8 @@ export const ui = {
   contact: {
     title: { en: 'Contact', id: 'Kontak' },
     lead: {
-      en: 'Available for remote or on-site IT support, technical consultation, and project work.',
-      id: 'Tersedia untuk dukungan IT remote maupun on-site, konsultasi teknis, dan kerja berbasis proyek.',
+      en: 'Reach out for Information Technology Technician roles, technical consultation, or freelance project inquiries.',
+      id: 'Hubungi saya untuk lowongan Information Technology Technician, konsultasi teknis, maupun kebutuhan proyek lepas.',
     },
     phone: { en: 'WhatsApp', id: 'WhatsApp' },
   },
@@ -81,6 +95,7 @@ export const ui = {
     skills: { en: 'Skills', id: 'Skill' },
     experience: { en: 'Career', id: 'Karier' },
     certs: { en: 'Certs', id: 'Sertif' },
+    services: { en: 'Services', id: 'Layanan' },
     contact: { en: 'Contact', id: 'Kontak' },
   },
 }
@@ -88,102 +103,105 @@ export const ui = {
 export const cases = [
   {
     visual: 'network',
-    title: { en: 'Multi-site IT operations', id: 'Operasional IT multi-lokasi' },
+    title: { en: 'Multi-site network and daily IT operations', id: 'Jaringan multi-lokasi dan operasional IT harian' },
     org: 'PT Rehobat',
-    period: { en: 'Feb 2025 – now', id: 'Feb 2025 – sekarang' },
-    metric: { value: 'Multi-site', label: { en: 'network, devices and users', id: 'jaringan, perangkat, dan pengguna' } },
+    period: { en: 'Feb 2025 - now', id: 'Feb 2025 - sekarang' },
+    metric: { value: '4 Segments', label: { en: 'isolated MikroTik networks', id: 'segmen jaringan MikroTik terpisah' } },
     summary: {
-      en: 'Day-to-day IT for several operating locations, from the network to the machine on the desk.',
-      id: 'IT harian untuk beberapa lokasi operasional, dari jaringan sampai komputer di meja kerja.',
+      en: 'Day-to-day network infrastructure, server, and workstation support across multiple operating units.',
+      id: 'Pengelolaan infrastruktur jaringan, server lokal, dan dukungan perangkat kerja di beberapa unit operasional.',
     },
     rows: [
       {
         k: 'problem',
         v: {
-          en: 'Multiple operational units, farm layers, and office systems rely on continuous connectivity across segmented networks.',
-          id: 'Beberapa unit operasional, layer kandang, dan sistem kantor bergantung pada konektivitas yang selalu aktif di jaringan tersegmentasi.',
+          en: 'Separate operating units and office systems required steady connectivity without traffic bottlenecks across sites.',
+          id: 'Beberapa unit operasional dan sistem kantor membutuhkan koneksi stabil tanpa saling membebani lalu lintas jaringan.',
         },
       },
       {
         k: 'action',
         v: {
-          en: 'Manage MikroTik core routing, HTB fiber links, PtP wireless relays, local server uptime, and end-user devices across sites.',
-          id: 'Mengelola routing inti MikroTik, jalur fiber HTB, relay wireless PtP, uptime server lokal, dan perangkat pengguna di seluruh lokasi.',
+          en: 'Configured MikroTik routing across 4 segmented networks, linked sites via HTB fiber and PtP wireless relays, and maintained local servers and end-user devices.',
+          id: 'Mengatur routing MikroTik ke dalam 4 segmen jaringan, menghubungkan antar-lokasi lewat fiber HTB dan wireless PtP, serta merawat server lokal dan perangkat pengguna.',
         },
       },
       {
         k: 'scope',
         v: {
-          en: 'MikroTik · HTB Fiber · PtP Radio · Server & Support',
-          id: 'MikroTik · Fiber HTB · Radio PtP · Server & Dukungan',
+          en: 'MikroTik - Fiber HTB - PtP Wireless - Server & Support',
+          id: 'MikroTik - Fiber HTB - Wireless PtP - Server & Support',
         },
       },
     ],
   },
   {
     visual: 'workstations',
-    title: { en: 'Scheduled upkeep of 102 workstations', id: 'Perawatan terjadwal 102 workstation' },
-    org: 'KPPBC TMP A Semarang · via CV. Sinar Raya',
-    period: { en: 'Mar – Dec 2016', id: 'Mar – Des 2016' },
-    metric: { value: '102', label: { en: 'workstations, 9-month contract', id: 'workstation, kontrak 9 bulan' } },
+    title: { en: 'Preventive maintenance for 102 office workstations', id: 'Perawatan preventif 102 workstation kantor' },
+    org: 'KPPBC TMP A Semarang - via CV. Sinar Raya',
+    period: { en: 'Mar - Dec 2016', id: 'Mar - Des 2016' },
+    metric: { value: '102 Units', label: { en: 'scheduled upkeep & diagnostics', id: 'perawatan terjadwal & diagnostik' } },
     summary: {
-      en: 'Preventive maintenance and repair for a Ministry of Finance customs office.',
-      id: 'Perawatan preventif dan perbaikan untuk kantor bea cukai di bawah Kementerian Keuangan.',
+      en: 'Scheduled hardware and software maintenance for a Ministry of Finance customs office.',
+      id: 'Pemeliharaan perangkat keras dan lunak terjadwal untuk kantor bea cukai Kementerian Keuangan.',
     },
     rows: [
       {
         k: 'problem',
         v: {
-          en: 'A government office needed 102 workstations kept in working order for the full contract.',
-          id: 'Kantor pemerintah membutuhkan 102 workstation tetap berfungsi selama masa kontrak.',
+          en: '102 operational workstations needed regular inspection and timely repairs to keep daily administrative workflows uninterrupted.',
+          id: 'Sebanyak 102 workstation operasional membutuhkan pemeriksaan berkala dan perbaikan cepat agar alur kerja administrasi harian tidak terganggu.',
         },
       },
       {
         k: 'action',
         v: {
-          en: 'Preventive maintenance, OS and Office setup, hardware repair and malware removal.',
-          id: 'Perawatan preventif, instalasi OS dan Office, perbaikan perangkat keras, dan pembersihan malware.',
+          en: 'Executed scheduled preventive maintenance, standardized OS and Office setups, removed malware, and logged hardware conditions.',
+          id: 'Menjalankan perawatan preventif terjadwal, standardisasi instalasi OS dan Office, pembersihan malware, serta mendokumentasikan kondisi perangkat.',
         },
       },
       {
         k: 'scope',
-        v: { en: '102 workstations · 9 months', id: '102 workstation · 9 bulan' },
+        v: {
+          en: '102 Workstations - Preventive Maintenance - Hardware Repair',
+          id: '102 Workstation - Perawatan Preventif - Perbaikan Hardware',
+        },
       },
     ],
   },
   {
-    visual: 'services',
+    visual: 'systems',
     title: {
-      en: 'PC, network and web services',
-      id: 'Layanan PC, jaringan, dan website',
+      en: 'Office IT infrastructure and user support',
+      id: 'Infrastruktur IT kantor dan dukungan pengguna',
     },
-    org: 'Hometech Mart · AvanPay',
-    period: { en: '2019 – 2022, 2026 – now', id: '2019 – 2022, 2026 – sekarang' },
-    metric: { value: '4', label: { en: 'service lines, one person', id: 'lini layanan, satu orang' } },
+    org: 'AvanPay',
+    period: { en: 'Nov 2019 - Jun 2022', id: 'Nov 2019 - Jun 2022' },
+    metric: { value: 'Full-cycle', label: { en: 'device, network & ops support', id: 'dukungan perangkat, jaringan & ops' } },
     summary: {
-      en: 'Technical services for business clients and individuals, from choosing the machine to keeping the website online.',
-      id: 'Layanan teknis untuk klien bisnis dan individu, dari memilih perangkat sampai menjaga website tetap online.',
+      en: 'End-to-end device provisioning, office networking, and technical troubleshooting for a digital payment company.',
+      id: 'Penyediaan perangkat kerja, pengelolaan jaringan kantor, dan troubleshooting teknis untuk perusahaan pembayaran digital.',
     },
     rows: [
       {
         k: 'problem',
         v: {
-          en: 'Clients wanted one person who could handle the machine, the network and the website.',
-          id: 'Klien membutuhkan satu orang yang bisa menangani perangkat, jaringan, dan website.',
+          en: 'Daily team operations relied on properly configured workstations, stable office Wi-Fi/LAN, and fast issue resolution.',
+          id: 'Operasional tim harian bergantung pada kesiapan workstation, koneksi LAN/Wi-Fi kantor yang stabil, dan penyelesaian kendala teknis secara cepat.',
         },
       },
       {
         k: 'action',
         v: {
-          en: 'Consult on and build PCs, diagnose and repair devices, install LAN and Wi-Fi, build and maintain websites.',
-          id: 'Konsultasi dan perakitan PC, diagnostik dan perbaikan perangkat, instalasi LAN dan Wi-Fi, serta pembuatan dan pemeliharaan website.',
+          en: 'Managed office network connectivity, handled hardware and software diagnostics, maintained internal web assets, and kept technical records updated.',
+          id: 'Mengelola konektivitas jaringan kantor, menangani diagnostik perangkat keras dan lunak, merawat aset web internal, serta memperbarui catatan teknis.',
         },
       },
       {
         k: 'scope',
         v: {
-          en: 'Hometech Mart (2026 – now) · AvanPay (2019 – 2022)',
-          id: 'Hometech Mart (2026 – sekarang) · AvanPay (2019 – 2022)',
+          en: 'Helpdesk - LAN/Wi-Fi - Device Provisioning - Documentation',
+          id: 'Helpdesk - LAN/Wi-Fi - Penyiapan Perangkat - Dokumentasi',
         },
       },
     ],
@@ -194,19 +212,19 @@ export const skills = [
   {
     title: { en: 'Support and devices', id: 'Dukungan dan perangkat' },
     items: {
-      en: ['Helpdesk support', 'Remote desktop support', 'Hardware and software diagnostics', 'PC, laptop and mobile repair', 'Component replacement'],
-      id: ['Helpdesk', 'Dukungan remote desktop', 'Diagnostik perangkat keras dan lunak', 'Perbaikan PC, laptop, dan ponsel', 'Penggantian komponen'],
+      en: ['Helpdesk support', 'Remote desktop support', 'Hardware and software diagnostics', 'PC, laptop, and mobile repair', 'Component replacement'],
+      id: ['Dukungan helpdesk', 'Dukungan remote desktop', 'Diagnostik perangkat keras dan lunak', 'Perbaikan PC, laptop, dan ponsel', 'Penggantian komponen'],
     },
   },
   {
     title: { en: 'Network and systems', id: 'Jaringan dan sistem' },
     items: {
-      en: ['Local network management', 'LAN and Wi-Fi troubleshooting', 'Windows administration', 'macOS basics', 'Preventive maintenance'],
-      id: ['Manajemen jaringan lokal', 'Troubleshooting LAN dan Wi-Fi', 'Administrasi Windows', 'Dasar macOS', 'Perawatan preventif'],
+      en: ['Local network management', 'MikroTik routing & segmentation', 'LAN and Wi-Fi troubleshooting', 'Windows administration & macOS basics', 'Preventive maintenance'],
+      id: ['Manajemen jaringan lokal', 'Routing & segmentasi MikroTik', 'Troubleshooting LAN dan Wi-Fi', 'Administrasi Windows & dasar macOS', 'Perawatan preventif'],
     },
   },
   {
-    title: { en: 'Admin and web', id: 'Administrasi dan web' },
+    title: { en: 'Operations and web', id: 'Operasional dan web' },
     items: {
       en: ['ERP operations', 'Inventory and logistics records', 'Technical documentation', 'Website upkeep'],
       id: ['Operasional ERP', 'Pencatatan inventaris dan logistik', 'Dokumentasi teknis', 'Pemeliharaan website'],
@@ -215,19 +233,19 @@ export const skills = [
   {
     title: { en: 'Languages', id: 'Bahasa' },
     items: {
-      en: ['Indonesian, native', 'English, C2 (EF SET 82/100)'],
-      id: ['Indonesia, penutur asli', 'Inggris, C2 (EF SET 82/100)'],
+      en: ['Indonesian (Native)', 'English (C2 Proficient, EF SET 82/100)'],
+      id: ['Bahasa Indonesia (Penutur asli)', 'Bahasa Inggris (C2 Proficient, EF SET 82/100)'],
     },
   },
 ]
 
 export const experience = [
-  { period: 'Feb 2025 – now', role: { en: 'IT Technician', id: 'IT Technician' }, org: 'PT Rehobat', place: 'Limbangan, Central Java' },
-  { period: 'Jan 2026 – now', role: { en: 'Freelance IT and digital services', id: 'Layanan IT dan digital freelance' }, org: 'Hometech Mart', place: 'Boja, Central Java' },
-  { period: 'Aug 2022 – Oct 2024', role: { en: 'Logistics administrator', id: 'Administrator logistik' }, org: 'PT Bumi Alam Rejeki', place: 'Samarinda, East Kalimantan' },
-  { period: 'Nov 2019 – Jun 2022', role: { en: 'IT Technician', id: 'IT Technician' }, org: 'AvanPay', place: 'Yogyakarta' },
-  { period: 'May 2017 – Feb 2019', role: { en: 'Hardware and software technician', id: 'Teknisi perangkat keras dan lunak' }, org: 'Cruiser, Semarang Cellular Trade Center', place: 'Semarang, Central Java' },
-  { period: 'Mar 2016 – Dec 2016', role: { en: 'IT maintenance technician', id: 'Teknisi pemeliharaan IT' }, org: 'CV. Sinar Raya, KPPBC TMP A Semarang', place: 'Semarang, Central Java' },
+  { period: 'Feb 2025 - now', role: { en: 'Information Technology Technician', id: 'Information Technology Technician' }, org: 'PT Rehobat', place: 'Limbangan, Central Java' },
+  { period: 'Jan 2026 - now', role: { en: 'Freelance IT and digital services', id: 'Layanan IT dan digital freelance' }, org: 'Hometech Mart', place: 'Boja, Central Java' },
+  { period: 'Aug 2022 - Oct 2024', role: { en: 'Logistics administrator', id: 'Administrator logistik' }, org: 'PT Bumi Alam Rejeki', place: 'Samarinda, East Kalimantan' },
+  { period: 'Nov 2019 - Jun 2022', role: { en: 'Information Technology Technician', id: 'Information Technology Technician' }, org: 'AvanPay', place: 'Yogyakarta' },
+  { period: 'May 2017 - Feb 2019', role: { en: 'Hardware and software technician', id: 'Teknisi perangkat keras dan lunak' }, org: 'Cruiser, Semarang Cellular Trade Center', place: 'Semarang, Central Java' },
+  { period: 'Mar 2016 - Dec 2016', role: { en: 'IT maintenance technician', id: 'Teknisi pemeliharaan IT' }, org: 'CV. Sinar Raya, KPPBC TMP A Semarang', place: 'Semarang, Central Java' },
 ]
 
 export const education = [
@@ -237,9 +255,60 @@ export const education = [
 
 export const certs = [
   { name: 'EF SET English Certificate', issuer: 'EF SET', detail: { en: 'C2 Proficient, 82/100', id: 'C2 Proficient, 82/100' }, link: 'https://cert.efset.org/en/cLj3jc' },
-  { name: 'Gemini Certified Educator', issuer: 'Google for Education', detail: { en: 'Valid 2025 – 2028', id: 'Berlaku 2025 – 2028' }, link: 'https://edu.google.accredible.com/547f1802-d512-4d9e-b152-dae6ed0eb4c1' },
+  { name: 'Gemini Certified Educator', issuer: 'Google for Education', detail: { en: 'Valid 2025 - 2028', id: 'Berlaku 2025 - 2028' }, link: 'https://edu.google.accredible.com/547f1802-d512-4d9e-b152-dae6ed0eb4c1' },
   { name: 'IT Customer Support Basics', issuer: 'Cisco Networking Academy', link: 'https://www.credly.com/badges/302d5dae-6327-4712-91bf-9f93e7365db8' },
   { name: 'Information Technology Fundamentals', issuer: 'IBM', link: 'https://www.credly.com/badges/3c08c3f8-b82e-45bb-a94c-ef988de3ded6' },
   { name: 'IT for Business Success', issuer: 'HP LIFE', link: 'https://www.life-global.org/certificate/fb9af6df-cc9b-420b-a9c6-d8088cbbe805' },
   { name: 'Data Science and Analytics', issuer: 'HP LIFE', link: 'https://www.life-global.org/certificate/0c85edc0-5996-40ca-8988-aa25e5dfc716' },
 ]
+
+export const services = {
+  badge: { en: 'Independent services', id: 'Layanan mandiri' },
+  title: {
+    en: 'Freelance IT, network, and web services',
+    id: 'Jasa IT, jaringan, dan pembuatan website',
+  },
+  brand: 'Hometech Mart',
+  availability: {
+    en: 'Outside regular office hours, I take on freelance projects for individuals, offices, and small businesses. Available remotely with flexible hours, or on-site during late afternoons in BSB, Mijen, and the surrounding Semarang-Kendal area.',
+    id: 'Di luar jam kerja kantor, saya menerima pengerjaan lepas untuk individu, kantor, dan pelaku usaha. Tersedia secara remote dengan jadwal fleksibel, atau kunjungan langsung (on-site) pada sore hari di area BSB, Mijen, dan sekitar Semarang-Kendal.',
+  },
+  cta: { en: 'Discuss a project on WhatsApp', id: 'Konsultasi via WhatsApp' },
+  items: [
+    {
+      title: { en: 'PC, laptop, and gadget repair', id: 'Servis dan troubleshooting perangkat' },
+      detail: {
+        en: 'Hardware and software diagnostics, OS reinstallation, system cleanup, and component upgrades.',
+        id: 'Diagnostik hardware dan software, instal ulang OS, pembersihan sistem, dan penggantian komponen.',
+      },
+    },
+    {
+      title: { en: 'Custom PC builds', id: 'Rakit PC sesuai kebutuhan dan budget' },
+      detail: {
+        en: 'Part selection, compatibility checks, and full assembly tailored to office work or gaming budgets.',
+        id: 'Konsultasi pemilihan komponen, pengecekan kompatibilitas, dan perakitan PC untuk kerja maupun gaming.',
+      },
+    },
+    {
+      title: { en: 'Network installation and IT consulting', id: 'Instalasi jaringan dan konsultasi IT' },
+      detail: {
+        en: 'Home and small-office LAN/Wi-Fi setup, basic MikroTik configuration, and coverage troubleshooting.',
+        id: 'Penataan jaringan LAN/Wi-Fi rumah atau kantor kecil, konfigurasi dasar MikroTik, dan perbaikan jangkauan sinyal.',
+      },
+    },
+    {
+      title: { en: 'Website creation and management', id: 'Pembuatan dan pengelolaan website' },
+      detail: {
+        en: 'Clean, fast company profiles, landing pages, and product catalogs with WhatsApp and Google Maps integration, plus ongoing updates.',
+        id: 'Pembuatan website profil usaha, landing page, dan katalog produk yang ringan dengan tombol pesan ke WhatsApp dan Google Maps, beserta pemeliharaan rutin.',
+      },
+    },
+    {
+      title: { en: 'Remote support, admin, and data entry', id: 'Dukungan remote, administrasi, dan data entry' },
+      detail: {
+        en: 'Customer support, spreadsheet management (Excel), data entry, and bilingual communication backed by C2 English proficiency.',
+        id: 'Layanan customer support, pengolahan spreadsheet (Excel), input data, dan komunikasi dwibahasa dengan kemampuan Bahasa Inggris C2.',
+      },
+    },
+  ],
+}

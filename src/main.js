@@ -1,5 +1,5 @@
 import './style.css'
-import { profile, ui, cases, skills, experience, education, certs } from './content.js'
+import { profile, ui, cases, skills, experience, education, certs, services } from './content.js'
 import { visual, bindVisuals } from './visuals.js'
 import { initFluid } from './fluid.js'
 
@@ -28,9 +28,10 @@ const I = {
   out: icon('<path d="M7 7h10v10"/><path d="M7 17 17 7"/>'),
   pin: icon('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'),
   linkedin: icon('<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>'),
+  message: icon('<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'),
 }
 
-const navItems = ['work', 'skills', 'experience', 'certs', 'contact']
+const navItems = ['work', 'skills', 'experience', 'certs', 'services', 'contact']
 
 const sectionHead = (id, title, extra = '') => `
   <div class="reveal mb-8 flex items-baseline justify-between gap-4 sm:mb-12">
@@ -47,7 +48,7 @@ function header() {
     <div class="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-4 px-6 sm:px-8">
       <a href="#top" class="flex min-w-0 items-baseline gap-3">
         <span class="brand-name truncate text-[16px] leading-none">${profile.name}</span>
-        <span class="hidden whitespace-nowrap font-sans text-[13px] font-medium leading-4 text-muted lg:inline">${t(ui.role)}</span>
+        <span class="hidden whitespace-nowrap font-sans text-[13px] font-medium leading-4 text-muted xl:inline">${t(ui.role)}</span>
       </a>
       <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
         ${navItems.map((k) => `<a class="icon-btn" href="#${k}">${t(ui.nav[k])}</a>`).join('')}
@@ -112,13 +113,14 @@ function hero() {
       </div>
 
       <aside class="spot ${rise} ${firstRender ? 'rise-2' : ''} rounded-2xl border border-line bg-card p-6" aria-label="${t(ui.overview)}">
+        <p class="mb-4 font-sans text-[13px] font-medium text-muted">${t(ui.overview)}</p>
         <dl class="divide-y divide-line">
-          ${ui.stats
+          ${ui.scope
             .map(
-              (s, i) => `
-          <div class="flex items-baseline gap-4 py-4 ${i === 0 ? 'pt-0' : ''}">
-            <dt data-scramble class="tnum w-[124px] shrink-0 font-mono text-[26px] font-medium leading-none ${i === 0 ? 'text-accent-text' : ''}">${s.value}</dt>
-            <dd class="text-[15px] leading-[1.6] text-fg2">${t(s.label)}</dd>
+              (item, i) => `
+          <div class="py-4 ${i === 0 ? 'pt-0' : ''}">
+            <dt class="text-[15px] font-semibold leading-6 text-fg">${t(item.title)}</dt>
+            <dd class="mt-1 text-[14px] leading-[1.6] text-fg2">${t(item.detail)}</dd>
           </div>`
             )
             .join('')}
@@ -127,12 +129,6 @@ function hero() {
           <p class="mb-3 font-sans text-[13px] font-medium text-muted">${t(ui.env)}</p>
           <ul class="flex flex-wrap gap-2">
             ${ui.envTags.map((x) => `<li class="rounded-md bg-raised px-2.5 py-1 font-sans text-[13px] font-medium leading-4 text-fg2">${x}</li>`).join('')}
-          </ul>
-        </div>
-        <div class="mt-6 border-t border-line pt-4">
-          <p class="mb-3 font-sans text-[13px] font-medium text-muted">${t(ui.orgs)}</p>
-          <ul class="space-y-2 text-[15px] leading-[1.6] text-fg2">
-            ${ui.orgList.map((x) => `<li>${x}</li>`).join('')}
           </ul>
         </div>
       </aside>
@@ -256,6 +252,45 @@ function certsSection() {
   </section>`
 }
 
+function servicesSection() {
+  return `
+  <section id="services" class="mx-auto max-w-[1120px] px-6 py-16 sm:px-8 sm:py-24" aria-labelledby="services-title">
+    <div class="spot reveal rounded-2xl border border-line bg-card p-6 sm:p-10">
+      <div class="grid gap-10 lg:grid-cols-[1fr_1.45fr] lg:gap-12">
+        <div class="flex flex-col">
+          <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[13px] font-medium text-fg2">
+            <span class="size-2 shrink-0 rounded-full bg-accent"></span>
+            <span>${t(services.badge)}</span>
+            <span aria-hidden="true" class="text-muted">·</span>
+            <span class="text-muted">${services.brand}</span>
+          </p>
+          <h2 id="services-title" class="mt-4 text-[28px] font-semibold leading-[1.18] sm:text-[34px]">${t(services.title)}</h2>
+          <p class="mt-4 text-[15px] leading-[1.65] text-fg2">${t(services.availability)}</p>
+          <div class="mt-8">
+            <a class="relative z-10 btn btn-primary" href="${profile.phoneHref}" target="_blank" rel="noopener noreferrer">
+              ${I.message}<span>${t(services.cta)}</span>${I.out}
+            </a>
+          </div>
+        </div>
+        <ol class="divide-y divide-line border-t border-line lg:border-t-0">
+          ${services.items
+            .map(
+              (item, i) => `
+          <li class="grid gap-1 py-4 sm:grid-cols-[36px_1fr] sm:gap-4 ${i === 0 ? 'lg:pt-0' : ''} ${i === services.items.length - 1 ? 'pb-0' : ''}">
+            <span data-scramble class="tnum font-mono text-[12px] leading-6 text-muted">${String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="font-sans text-[16px] font-semibold tracking-normal leading-6 text-fg">${t(item.title)}</h3>
+              <p class="mt-1 text-[14px] leading-[1.6] text-fg2">${t(item.detail)}</p>
+            </div>
+          </li>`
+            )
+            .join('')}
+        </ol>
+      </div>
+    </div>
+  </section>`
+}
+
 function contact() {
   return `
   <footer id="contact" class="border-t border-line">
@@ -328,7 +363,7 @@ function render() {
   const activeId = document.activeElement?.id
   root.lang = lang
   document.getElementById('app').innerHTML =
-    header() + `<main>${hero()}${work()}${skillsSection()}${experienceSection()}${certsSection()}</main>` + contact() + dock()
+    header() + `<main>${hero()}${work()}${skillsSection()}${experienceSection()}${certsSection()}${servicesSection()}</main>` + contact() + dock()
   bind()
   bindVisuals(firstRender)
   observe()

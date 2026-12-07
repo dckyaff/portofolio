@@ -265,7 +265,12 @@ h1 {
     transition-timing-function: var(--ease-out);
   }
   .dock-link {
-    padding: 0 10px;
+    padding: 0 7px;
+  }
+  @media (min-width: 640px) {
+    .dock-link {
+      padding: 0 10px;
+    }
   }
   .dock-btn {
     width: 36px;
