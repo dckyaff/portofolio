@@ -162,36 +162,35 @@ export const cases = [
   {
     visual: 'systems',
     title: {
-      en: 'Office IT infrastructure and user support',
-      id: 'Infrastruktur IT kantor dan dukungan pengguna',
+      en: 'IT infrastructure and user support',
+      id: 'Infrastruktur IT dan dukungan pengguna',
     },
-    org: 'AvanPay',
     period: { en: 'Nov 2019 - Jun 2022', id: 'Nov 2019 - Jun 2022' },
     metric: { value: 'Full-cycle', label: { en: 'device, network & ops support', id: 'dukungan perangkat, jaringan & ops' } },
     summary: {
-      en: 'End-to-end device provisioning, office networking, and technical troubleshooting for a digital payment company.',
-      id: 'Penyediaan perangkat kerja, pengelolaan jaringan kantor, dan troubleshooting teknis untuk perusahaan pembayaran digital.',
+      en: 'End-to-end device provisioning, local networking, and technical troubleshooting across teams and working environments.',
+      id: 'Penyediaan perangkat kerja, pengelolaan jaringan lokal, dan troubleshooting teknis di berbagai tim dan lingkungan kerja.',
     },
     rows: [
       {
         k: 'problem',
         v: {
-          en: 'Daily team operations relied on properly configured workstations, stable office Wi-Fi/LAN, and fast issue resolution.',
-          id: 'Operasional tim harian bergantung pada kesiapan workstation, koneksi LAN/Wi-Fi kantor yang stabil, dan penyelesaian kendala teknis secara cepat.',
+          en: 'Daily team operations relied on properly configured workstations, stable LAN/Wi-Fi connectivity, and fast issue resolution.',
+          id: 'Operasional tim harian bergantung pada kesiapan workstation, koneksi LAN/Wi-Fi yang stabil, dan penyelesaian kendala teknis secara cepat.',
         },
       },
       {
         k: 'action',
         v: {
-          en: 'Managed office network connectivity, handled hardware and software diagnostics, maintained internal web assets, and kept technical records updated.',
-          id: 'Mengelola konektivitas jaringan kantor, menangani diagnostik perangkat keras dan lunak, merawat aset web internal, serta memperbarui catatan teknis.',
+          en: 'Managed local network connectivity, handled hardware and software diagnostics, maintained web assets, and kept technical records updated.',
+          id: 'Mengelola konektivitas jaringan lokal, menangani diagnostik perangkat keras dan lunak, merawat aset web internal, serta memperbarui catatan teknis.',
         },
       },
       {
         k: 'result',
         v: {
-          en: 'Faster onboarding for new team members, consistent office Wi-Fi/LAN uptime, and clear hardware/asset records for daily operations.',
-          id: 'Penyiapan perangkat anggota tim baru berjalan lebih cepat, koneksi LAN/Wi-Fi kantor tetap stabil, serta inventaris perangkat terdokumentasi rapi.',
+          en: 'Faster onboarding for new users, consistent LAN/Wi-Fi uptime, and clear hardware and asset records for daily operations.',
+          id: 'Penyiapan perangkat pengguna baru berjalan lebih cepat, koneksi LAN/Wi-Fi tetap stabil, serta inventaris perangkat terdokumentasi rapi.',
         },
       },
       {

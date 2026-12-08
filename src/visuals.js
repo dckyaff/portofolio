@@ -54,7 +54,7 @@ const str = {
     label: { en: '102 workstations, all active', id: '102 workstation, semuanya aktif' },
   },
   sys: {
-    caption: { en: 'Office IT & systems workflow', id: 'Alur kerja IT & sistem kantor' },
+    caption: { en: 'IT & systems workflow', id: 'Alur kerja IT & sistem' },
     modules: [
       {
         name: { en: 'Device provisioning', id: 'Penyiapan perangkat' },
@@ -64,7 +64,7 @@ const str = {
         },
       },
       {
-        name: { en: 'Office LAN & Wi-Fi', id: 'Jaringan LAN & Wi-Fi' },
+        name: { en: 'LAN & Wi-Fi', id: 'Jaringan LAN & Wi-Fi' },
         steps: {
           en: ['Switch & AP setup', 'SSID & access', 'Signal check', 'Uptime logs'],
           id: ['Switch & AP', 'SSID & akses', 'Uji sinyal', 'Pantau koneksi'],

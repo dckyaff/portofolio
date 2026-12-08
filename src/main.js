@@ -150,7 +150,7 @@ function work() {
         <div class="flex flex-col">
           <p class="flex items-center gap-2 text-[13px] text-muted"><span data-scramble class="tnum font-mono">${String(i + 1).padStart(2, '0')}</span><span aria-hidden="true">·</span><span>${t(c.period)}</span></p>
           <h3 class="mt-3 text-[22px] font-semibold leading-[1.25] sm:text-[24px]">${t(c.title)}</h3>
-          <p class="mt-1 text-[14px] leading-[1.55] text-muted">${c.org}</p>
+          ${c.org ? `<p class="mt-1 text-[14px] leading-[1.55] text-muted">${c.org}</p>` : ''}
           <p class="mt-4 text-[15px] leading-[1.65] text-fg2">${t(c.summary)}</p>
           <div class="mt-6 border-t border-line pt-4 lg:mt-auto">
             <p data-scramble class="tnum font-mono text-[30px] font-medium leading-none text-accent-text">${c.metric.value}</p>
