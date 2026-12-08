@@ -71,6 +71,7 @@ export const ui = {
     title: { en: 'Selected work', id: 'Studi kasus pilihan' },
     problem: { en: 'Problem', id: 'Masalah' },
     action: { en: 'Action', id: 'Tindakan' },
+    result: { en: 'Result', id: 'Hasil' },
     scope: { en: 'Scope', id: 'Cakupan' },
   },
   skills: { title: { en: 'Technical skills', id: 'Keahlian teknis' } },
@@ -127,44 +128,17 @@ export const cases = [
         },
       },
       {
+        k: 'result',
+        v: {
+          en: 'Stable connectivity across all 4 network segments without cross-unit traffic bottlenecks, keeping daily office systems and workstations running reliably.',
+          id: 'Konektivitas antar-unit berjalan stabil di seluruh 4 segmen jaringan tanpa saling membebani lalu lintas data, menjaga sistem kantor dan perangkat kerja tetap siap pakai.',
+        },
+      },
+      {
         k: 'scope',
         v: {
           en: 'Hardware & OS - MikroTik & Fiber - Server & ERP Support',
           id: 'Hardware & OS - MikroTik & Fiber - Dukungan Server & ERP',
-        },
-      },
-    ],
-  },
-  {
-    visual: 'workstations',
-    title: { en: 'Preventive maintenance for 102 office workstations', id: 'Perawatan preventif 102 workstation kantor' },
-    org: 'KPPBC TMP A Semarang - via CV. Sinar Raya',
-    period: { en: 'Mar - Dec 2016', id: 'Mar - Des 2016' },
-    metric: { value: '102 Units', label: { en: 'scheduled upkeep & diagnostics', id: 'perawatan terjadwal & diagnostik' } },
-    summary: {
-      en: 'Scheduled hardware and software maintenance for a Ministry of Finance customs office.',
-      id: 'Pemeliharaan perangkat keras dan lunak terjadwal untuk kantor bea cukai Kementerian Keuangan.',
-    },
-    rows: [
-      {
-        k: 'problem',
-        v: {
-          en: '102 operational workstations needed regular inspection and timely repairs to keep daily administrative workflows uninterrupted.',
-          id: 'Sebanyak 102 workstation operasional membutuhkan pemeriksaan berkala dan perbaikan cepat agar alur kerja administrasi harian tidak terganggu.',
-        },
-      },
-      {
-        k: 'action',
-        v: {
-          en: 'Executed scheduled preventive maintenance, standardized OS and Office setups, removed malware, and logged hardware conditions.',
-          id: 'Menjalankan perawatan preventif terjadwal, standardisasi instalasi OS dan Office, pembersihan malware, serta mendokumentasikan kondisi perangkat.',
-        },
-      },
-      {
-        k: 'scope',
-        v: {
-          en: '102 Workstations - Preventive Maintenance - Hardware Repair',
-          id: '102 Workstation - Perawatan Preventif - Perbaikan Hardware',
         },
       },
     ],
@@ -198,10 +172,58 @@ export const cases = [
         },
       },
       {
+        k: 'result',
+        v: {
+          en: 'Faster onboarding for new team members, consistent office Wi-Fi/LAN uptime, and clear hardware/asset records for daily operations.',
+          id: 'Penyiapan perangkat anggota tim baru berjalan lebih cepat, koneksi LAN/Wi-Fi kantor tetap stabil, serta inventaris perangkat terdokumentasi rapi.',
+        },
+      },
+      {
         k: 'scope',
         v: {
           en: 'Helpdesk - LAN/Wi-Fi - Device Provisioning - Documentation',
           id: 'Helpdesk - LAN/Wi-Fi - Penyiapan Perangkat - Dokumentasi',
+        },
+      },
+    ],
+  },
+  {
+    visual: 'workstations',
+    title: { en: 'Preventive maintenance for 102 office workstations', id: 'Perawatan preventif 102 workstation kantor' },
+    org: 'KPPBC TMP A Semarang - via CV. Sinar Raya',
+    period: { en: 'Mar - Dec 2016', id: 'Mar - Des 2016' },
+    metric: { value: '102 Units', label: { en: 'scheduled upkeep & diagnostics', id: 'perawatan terjadwal & diagnostik' } },
+    summary: {
+      en: 'Scheduled hardware and software maintenance for a Ministry of Finance customs office.',
+      id: 'Pemeliharaan perangkat keras dan lunak terjadwal untuk kantor bea cukai Kementerian Keuangan.',
+    },
+    rows: [
+      {
+        k: 'problem',
+        v: {
+          en: '102 operational workstations needed regular inspection and timely repairs to keep daily administrative workflows uninterrupted.',
+          id: 'Sebanyak 102 workstation operasional membutuhkan pemeriksaan berkala dan perbaikan cepat agar alur kerja administrasi harian tidak terganggu.',
+        },
+      },
+      {
+        k: 'action',
+        v: {
+          en: 'Executed scheduled preventive maintenance, standardized OS and Office setups, removed malware, and logged hardware conditions.',
+          id: 'Menjalankan perawatan preventif terjadwal, standardisasi instalasi OS dan Office, pembersihan malware, serta mendokumentasikan kondisi perangkat.',
+        },
+      },
+      {
+        k: 'result',
+        v: {
+          en: 'All 102 workstations remained operational throughout the 9-month contract with lower recurring hardware/malware downtime and complete condition logs.',
+          id: 'Seluruh 102 workstation tetap beroperasi normal selama 9 bulan masa kontrak dengan penurunan gangguan perangkat dan catatan kondisi yang lengkap.',
+        },
+      },
+      {
+        k: 'scope',
+        v: {
+          en: '102 Workstations - Preventive Maintenance - Hardware Repair',
+          id: '102 Workstation - Perawatan Preventif - Perbaikan Hardware',
         },
       },
     ],
@@ -304,10 +326,10 @@ export const services = {
       },
     },
     {
-      title: { en: 'Remote support, admin, and data entry', id: 'Dukungan remote, administrasi, dan data entry' },
+      title: { en: 'Remote IT support and bilingual assistance', id: 'Dukungan IT jarak jauh dan bantuan dwibahasa' },
       detail: {
-        en: 'Customer support, spreadsheet management (Excel), data entry, and bilingual communication backed by C2 English proficiency.',
-        id: 'Layanan customer support, pengolahan spreadsheet (Excel), input data, dan komunikasi dwibahasa dengan kemampuan Bahasa Inggris C2.',
+        en: 'Remote PC and software troubleshooting via AnyDesk/TeamViewer, Excel inventory and operational reporting, plus English-Indonesian customer support backed by verified C2 English proficiency.',
+        id: 'Troubleshooting PC dan software jarak jauh via AnyDesk/TeamViewer, pengelolaan laporan serta inventaris Excel, dan layanan dukungan pelanggan dwibahasa (ID/EN) dengan kemampuan Bahasa Inggris C2.',
       },
     },
   ],

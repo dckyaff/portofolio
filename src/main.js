@@ -156,11 +156,11 @@ function work() {
         </div>
         <div class="spot overflow-hidden rounded-2xl border border-line bg-card">
           <div class="p-5 sm:p-6">${visual(c.visual, lang)}</div>
-          <dl class="grid divide-y divide-line border-t border-line lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+          <dl class="grid grid-cols-1 border-t border-line md:grid-cols-2">
             ${c.rows
               .map(
-                (r) => `
-            <div class="p-5">
+                (r, j) => `
+            <div class="p-5 sm:p-6 ${j === 0 ? '' : j === 1 ? 'border-t border-line md:border-l md:border-t-0' : j % 2 === 1 ? 'border-t border-line md:border-l' : 'border-t border-line'}">
               <dt class="font-sans text-[13px] font-semibold leading-5 text-muted">${t(ui.work[r.k])}</dt>
               <dd class="mt-2 text-[15px] leading-[1.65]">${t(r.v)}</dd>
             </div>`
