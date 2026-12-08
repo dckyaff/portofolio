@@ -34,10 +34,10 @@ const I = {
   next: icon('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'),
 }
 
-const navItems = ['work', 'skills', 'experience', 'certs', 'services', 'contact']
+const navItems = ['services', 'work', 'skills', 'experience', 'certs', 'contact']
 
 const sectionHead = (id, title, extra = '') => `
-  <div class="reveal mb-8 flex items-baseline justify-between gap-4 sm:mb-12">
+  <div class="reveal mb-8 flex items-baseline justify-between gap-4 sm:mb-10">
     <h2 id="${id}-title" class="text-[28px] font-semibold leading-[1.18] sm:text-[34px]">${title}</h2>
     ${extra}
   </div>`
@@ -87,13 +87,13 @@ function dock() {
 function hero() {
   const rise = firstRender ? 'rise' : ''
   return `
-  <section id="top" class="mx-auto max-w-[1120px] px-6 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-20 lg:pt-24">
-    <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+  <section id="top" class="mx-auto max-w-[1120px] px-6 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-16 lg:pt-20">
+    <div class="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
       <div class="${rise}">
         <p class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[14px] font-medium leading-[1.65] text-fg2">
           <span class="flex items-center gap-2"><span class="size-2 shrink-0 rounded-full bg-accent"></span>${t(ui.status)}</span>
         </p>
-        <h1 class="max-w-[22ch] text-[clamp(2rem,3.8vw,3.05rem)] font-bold leading-[1.12]">${t(ui.h1)}</h1>
+        <h1 class="max-w-[22ch] text-[clamp(2rem,3.8vw,3.05rem)] font-semibold leading-[1.12]">${t(ui.h1)}</h1>
         <p class="mt-6 max-w-[38rem] text-[16px] leading-[1.65] text-fg2 sm:text-[18px]">${t(ui.sub)}</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <button id="copy-btn" data-copy class="btn btn-primary" type="button">
@@ -140,16 +140,16 @@ function hero() {
 
 function work() {
   return `
-  <section id="work" class="mx-auto max-w-[1120px] px-6 py-16 sm:px-8 sm:py-24" aria-labelledby="work-title">
+  <section id="work" class="mx-auto max-w-[1120px] px-6 py-12 sm:px-8 sm:py-16" aria-labelledby="work-title">
     ${sectionHead('work', t(ui.work.title), count(cases.length))}
-    <div class="space-y-16 sm:space-y-24">
+    <div class="space-y-16 sm:space-y-20">
       ${cases
         .map(
           (c, i) => `
       <article class="reveal grid gap-6 lg:grid-cols-[1fr_2fr]">
         <div class="flex flex-col">
           <p class="flex items-center gap-2 text-[13px] text-muted"><span data-scramble class="tnum font-mono">${String(i + 1).padStart(2, '0')}</span><span aria-hidden="true">·</span><span>${t(c.period)}</span></p>
-          <h3 class="mt-3 text-[22px] font-semibold leading-[1.25] sm:text-[24px]">${t(c.title)}</h3>
+          <h3 class="case-title mt-3 text-[22px] font-semibold leading-[1.25] sm:text-[24px]">${t(c.title)}</h3>
           ${c.org ? `<p class="mt-1 text-[14px] leading-[1.55] text-muted">${c.org}</p>` : ''}
           <p class="mt-4 text-[15px] leading-[1.65] text-fg2">${t(c.summary)}</p>
           ${
@@ -202,14 +202,14 @@ function work() {
 
 function skillsSection() {
   return `
-  <section id="skills" class="mx-auto max-w-[1120px] px-6 py-16 sm:px-8 sm:py-24" aria-labelledby="skills-title">
+  <section id="skills" class="mx-auto max-w-[1120px] px-6 py-12 sm:px-8 sm:py-16" aria-labelledby="skills-title">
     ${sectionHead('skills', t(ui.skills.title))}
-    <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
       ${skills
         .map(
           (s, i) => `
       <div class="reveal border-t border-line pt-4" style="--d:${i * 60}ms">
-        <h3 class="mb-4 font-sans text-[14px] font-semibold tracking-normal text-muted">${t(s.title)}</h3>
+        <h3 class="mb-4 text-[14px] font-semibold text-muted">${t(s.title)}</h3>
         <ul class="space-y-2.5 text-[15px] leading-[1.65]">
           ${s.items[lang].map((x) => `<li>${x}</li>`).join('')}
         </ul>
@@ -223,7 +223,7 @@ function skillsSection() {
 function experienceSection() {
   const now = t(ui.experience.now)
   return `
-  <section id="experience" class="mx-auto max-w-[1120px] px-6 py-16 sm:px-8 sm:py-24" aria-labelledby="experience-title">
+  <section id="experience" class="mx-auto max-w-[1120px] px-6 py-12 sm:px-8 sm:py-16" aria-labelledby="experience-title">
     ${sectionHead('experience', t(ui.experience.title))}
     <ol class="reveal divide-y divide-line border-y border-line">
       ${experience
@@ -240,8 +240,8 @@ function experienceSection() {
         )
         .join('')}
     </ol>
-    <div class="reveal mt-12">
-      <h3 class="mb-4 font-sans text-[14px] font-semibold tracking-normal text-muted">${t(ui.experience.education)}</h3>
+    <div class="reveal mt-10">
+      <h3 class="mb-4 text-[14px] font-semibold text-muted">${t(ui.experience.education)}</h3>
       <ul class="divide-y divide-line border-y border-line">
         ${education
           .map(
@@ -259,7 +259,7 @@ function experienceSection() {
 
 function certsSection() {
   return `
-  <section id="certs" class="mx-auto max-w-[1120px] px-6 py-16 sm:px-8 sm:py-24" aria-labelledby="certs-title">
+  <section id="certs" class="mx-auto max-w-[1120px] px-6 py-12 sm:px-8 sm:py-16" aria-labelledby="certs-title">
     ${sectionHead('certs', t(ui.certs.title), count(certs.length))}
     <ul class="grid gap-4 sm:grid-cols-2">
       ${certs
@@ -268,7 +268,7 @@ function certsSection() {
       <li class="spot reveal flex flex-col rounded-xl border border-line bg-card p-5" style="--d:${(i % 2) * 60}ms">
         <p class="text-[16px] font-semibold leading-[1.45]">${c.name}</p>
         <p class="mt-1 text-[14px] leading-[1.6] text-fg2">${c.issuer}${c.detail ? ` · ${t(c.detail)}` : ''}</p>
-        <a class="relative z-10 mt-4 inline-flex items-center gap-2 self-start text-[14px] font-medium leading-5 text-accent-text hover:underline" href="${c.link}" target="_blank" rel="noopener noreferrer" aria-label="${t(ui.certs.verify)}: ${c.name}">${t(ui.certs.verify)}${I.out}</a>
+        <a class="relative z-10 mt-auto inline-flex items-center gap-2 self-start pt-4 text-[14px] font-medium leading-5 text-accent-text hover:underline" href="${c.link}" target="_blank" rel="noopener noreferrer" aria-label="${t(ui.certs.verify)}: ${c.name}">${t(ui.certs.verify)}${I.out}</a>
       </li>`
         )
         .join('')}
@@ -278,8 +278,8 @@ function certsSection() {
 
 function nowSection() {
   return `
-  <section id="now" class="mx-auto max-w-[1120px] px-6 py-16 sm:px-8 sm:py-24" aria-labelledby="now-title">
-    <div class="reveal mb-8 flex flex-col gap-3 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+  <section id="now" class="mx-auto max-w-[1120px] px-6 py-12 sm:px-8 sm:py-16" aria-labelledby="now-title">
+    <div class="reveal mb-8 flex flex-col gap-3 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <h2 id="now-title" class="text-[28px] font-semibold leading-[1.18] sm:text-[34px]">${t(nowBuilding.title)}</h2>
         <p class="mt-2 max-w-[44rem] text-[15px] leading-[1.6] text-fg2">${t(nowBuilding.lead)}</p>
@@ -299,7 +299,7 @@ function nowSection() {
           <span class="text-[14px] font-medium leading-6 text-fg2">${t(item.area)}</span>
         </div>
         <div>
-          <h3 class="font-sans text-[16px] font-semibold tracking-normal leading-6 text-fg">${t(item.title)}</h3>
+          <h3 class="text-[16px] font-semibold leading-6 text-fg">${t(item.title)}</h3>
           <p class="mt-1 text-[15px] leading-[1.65] text-fg2">${t(item.detail)}</p>
           ${
             item.links?.length
@@ -326,27 +326,30 @@ function nowSection() {
 
 function servicesSection() {
   return `
-  <section id="services" class="mx-auto max-w-[1120px] px-6 py-16 sm:px-8 sm:py-24" aria-labelledby="services-title">
+  <section id="services" class="mx-auto max-w-[1120px] px-6 py-12 sm:px-8 sm:py-16" aria-labelledby="services-title">
     <div class="spot reveal rounded-2xl border border-line bg-card p-6 sm:p-10">
-      <div class="grid gap-10 lg:grid-cols-[1fr_1.45fr] lg:gap-12">
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.45fr] lg:gap-12">
         <div class="flex flex-col">
-          <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[13px] font-medium text-fg2">
+          <p class="inline-flex items-center gap-2 font-sans text-[13px] font-medium text-fg2">
             <span class="size-2 shrink-0 rounded-full bg-accent"></span>
             <span>${t(services.badge)}</span>
-            <span aria-hidden="true" class="text-muted">·</span>
-            <span class="text-muted">${services.brand}</span>
           </p>
           <h2 id="services-title" class="mt-4 text-[28px] font-semibold leading-[1.18] sm:text-[34px]">${t(services.title)}</h2>
           <p class="mt-4 text-[15px] leading-[1.65] text-fg2">${t(services.availability)}</p>
+          <div class="mt-6 lg:mt-auto lg:pt-6">
+            <a class="relative z-10 btn btn-primary" href="${profile.phoneHref}" target="_blank" rel="noopener noreferrer">
+              ${I.message}<span>${t(services.cta)}</span>${I.out}
+            </a>
+          </div>
         </div>
-        <ol class="divide-y divide-line border-t border-line lg:border-t-0">
+        <ol class="divide-y divide-line border-t border-line pt-2 lg:border-t-0 lg:pt-0">
           ${services.items
             .map(
               (item, i) => `
           <li class="grid gap-1 py-4 sm:grid-cols-[36px_1fr] sm:gap-4 ${i === 0 ? 'lg:pt-0' : ''} ${i === services.items.length - 1 ? 'pb-0' : ''}">
             <span data-scramble class="tnum font-mono text-[12px] leading-6 text-muted">${String(i + 1).padStart(2, '0')}</span>
             <div>
-              <h3 class="font-sans text-[16px] font-semibold tracking-normal leading-6 text-fg">${t(item.title)}</h3>
+              <h3 class="text-[16px] font-semibold leading-6 text-fg">${t(item.title)}</h3>
               <p class="mt-1 text-[14px] leading-[1.6] text-fg2">${t(item.detail)}</p>
             </div>
           </li>`
@@ -357,7 +360,7 @@ function servicesSection() {
 
       <div class="mt-10 border-t border-line pt-8">
         <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-          <h3 class="font-sans text-[16px] font-semibold tracking-normal text-fg">${t(services.proofHeading)}</h3>
+          <h3 class="text-[16px] font-semibold text-fg">${t(services.proofHeading)}</h3>
           <p class="text-[13px] text-muted">${t(services.proofHint)}</p>
         </div>
         <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
@@ -378,7 +381,7 @@ function servicesSection() {
         </div>
         <div class="mt-8 border-t border-line pt-8">
           <div class="mb-4 flex items-baseline justify-between gap-2">
-            <h3 class="font-sans text-[16px] font-semibold tracking-normal text-fg">${t(services.websitesHeading)}</h3>
+            <h3 class="text-[16px] font-semibold text-fg">${t(services.websitesHeading)}</h3>
             <span data-scramble class="tnum font-mono text-[12px] leading-4 text-muted">${String(services.websites.length).padStart(2, '0')}</span>
           </div>
           <ul class="relative z-10 divide-y divide-line overflow-hidden rounded-xl border border-line bg-raised">
@@ -402,11 +405,6 @@ function servicesSection() {
               )
               .join('')}
           </ul>
-        </div>
-        <div class="mt-8">
-          <a class="relative z-10 btn btn-primary" href="${profile.phoneHref}" target="_blank" rel="noopener noreferrer">
-            ${I.message}<span>${t(services.cta)}</span>${I.out}
-          </a>
         </div>
       </div>
     </div>
@@ -485,7 +483,7 @@ function render() {
   const activeId = document.activeElement?.id
   root.lang = lang
   document.getElementById('app').innerHTML =
-    header() + `<main>${hero()}${work()}${skillsSection()}${experienceSection()}${certsSection()}${nowSection()}${servicesSection()}</main>` + contact() + dock()
+    header() + `<main>${hero()}${servicesSection()}${work()}${skillsSection()}${experienceSection()}${certsSection()}${nowSection()}</main>` + contact() + dock()
   bind()
   bindVisuals(firstRender)
   observe()

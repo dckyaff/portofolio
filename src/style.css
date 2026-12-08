@@ -66,14 +66,14 @@ body {
 
 h1,
 h2,
-h3,
-.brand-name {
+.brand-name,
+.case-title {
   font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 h1 {
-  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 #fluid-bg {

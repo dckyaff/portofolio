@@ -203,17 +203,20 @@ export function bindVisuals(animate) {
   observers.forEach((o) => o.disconnect())
   observers = []
 
-  // Network diagram: hover or focus a node or a row to light up its link
+  // Network diagram: default Core node lit, hover or focus switches active tier
   document.querySelectorAll('[data-net]').forEach((box) => {
     const set = (i) => box.querySelectorAll('[data-i]').forEach((el) => el.classList.toggle('on', el.dataset.i === i))
     const pick = (e) => {
       const el = e.target.closest?.('[data-i]')
       if (el) set(el.dataset.i)
     }
+    set('0')
     box.addEventListener('mouseover', pick)
     box.addEventListener('focusin', pick)
-    box.addEventListener('mouseleave', () => set(null))
-    box.addEventListener('focusout', () => set(null))
+    box.addEventListener('mouseleave', () => set('0'))
+    box.addEventListener('focusout', (e) => {
+      if (!box.contains(e.relatedTarget)) set('0')
+    })
   })
 
   // Workstation grid: cells switch on in a sweep when the card scrolls into view

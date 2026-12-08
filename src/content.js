@@ -13,11 +13,11 @@ export const profile = {
 export const ui = {
   role: { en: 'Information Technology Technician', id: 'Information Technology Technician' },
   nav: {
+    services: { en: 'Services', id: 'Layanan' },
     work: { en: 'Work', id: 'Studi Kasus' },
     skills: { en: 'Skills', id: 'Keahlian' },
     experience: { en: 'Experience', id: 'Pengalaman' },
     certs: { en: 'Certifications', id: 'Sertifikasi' },
-    services: { en: 'Services', id: 'Layanan' },
     contact: { en: 'Contact', id: 'Kontak' },
   },
   menu: { en: 'Menu', id: 'Menu' },
@@ -96,11 +96,11 @@ export const ui = {
   clock: { en: 'WIB (UTC+7)', id: 'WIB (UTC+7)' },
   shortcuts: { en: 'Shortcuts', id: 'Pintasan' },
   dock: {
+    services: { en: 'Services', id: 'Layanan' },
     work: { en: 'Work', id: 'Kasus' },
     skills: { en: 'Skills', id: 'Skill' },
     experience: { en: 'Exp', id: 'Karier' },
     certs: { en: 'Certs', id: 'Sertif' },
-    services: { en: 'Services', id: 'Layanan' },
     contact: { en: 'Contact', id: 'Kontak' },
   },
 }
@@ -370,7 +370,6 @@ export const services = {
     en: 'Freelance IT, network, and web services',
     id: 'Jasa IT, jaringan, dan pembuatan website',
   },
-  brand: 'Hometech Mart',
   availability: {
     en: 'Outside regular office hours, I take on freelance projects for individuals, offices, and small businesses. Available remotely with flexible hours, or on-site during late afternoons in BSB, Mijen, and the surrounding Semarang-Kendal area.',
     id: 'Di luar jam kerja kantor, saya menerima pengerjaan lepas untuk individu, kantor, dan pelaku usaha. Tersedia secara remote dengan jadwal fleksibel, atau kunjungan langsung (on-site) pada sore hari di area BSB, Mijen, dan sekitar Semarang-Kendal.',
