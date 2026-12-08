@@ -219,6 +219,9 @@ h1 {
 .web-row:hover {
   background: color-mix(in srgb, var(--fg) 4%, transparent);
 }
+.web-row:focus-visible {
+  outline-offset: -2px;
+}
 
 }
 

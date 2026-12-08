@@ -395,7 +395,7 @@ function servicesSection() {
                 </div>
                 <span class="inline-flex shrink-0 items-center gap-2 self-start font-mono text-[12px] font-medium leading-4 text-accent-text sm:self-center">
                   <span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-                  <span>${w.domain}</span>
+                  <span>${w.label}</span>
                   ${I.out}
                 </span>
               </a>

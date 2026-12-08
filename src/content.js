@@ -268,8 +268,8 @@ export const skills = [
   {
     title: { en: 'Operations and web', id: 'Operasional dan web' },
     items: {
-      en: ['ERP operations', 'Inventory and logistics records', 'Technical documentation', 'Website upkeep'],
-      id: ['Operasional ERP', 'Pencatatan inventaris dan logistik', 'Dokumentasi teknis', 'Pemeliharaan website'],
+      en: ['ERP operations', 'Inventory and logistics records', 'Technical documentation', 'Website creation & upkeep'],
+      id: ['Operasional ERP', 'Pencatatan inventaris dan logistik', 'Dokumentasi teknis', 'Pembuatan & pemeliharaan website'],
     },
   },
   {
@@ -417,7 +417,7 @@ export const services = {
   websitesHeading: { en: 'Websites built and maintained', id: 'Website yang dibuat dan dikelola' },
   websites: [
     {
-      domain: 'rehobat.com',
+      label: 'rehobat',
       href: 'https://rehobat.com',
       type: { en: 'Company profile', id: 'Profil perusahaan' },
       title: 'PT. Rehobat — Farming & Agriculture',
@@ -427,13 +427,23 @@ export const services = {
       },
     },
     {
-      domain: 'mardimulyomebel.com',
+      label: 'mardimulyomebel',
       href: 'https://mardimulyomebel.com/',
       type: { en: 'Product catalog', id: 'Katalog produk' },
       title: 'Mardi Mulyo Mebel',
       detail: {
         en: 'Furniture and household catalog showcasing carved teak pieces, customer reviews, and direct WhatsApp ordering inquiries.',
         id: 'Website katalog mebel kayu jati ukir dan perabot rumah tangga dengan ulasan pelanggan serta tombol pemesanan via WhatsApp.',
+      },
+    },
+    {
+      label: 'kedaialeka',
+      href: 'https://kedai-aleka.vercel.app/',
+      type: { en: 'Cafe landing & menu', id: 'Profil kedai & menu' },
+      title: 'Kedai Aleka',
+      detail: {
+        en: 'Cafe and eatery website featuring a categorized menu, signature picks, opening hours, and direct WhatsApp ordering.',
+        id: 'Website kedai kopi dan makan dengan daftar menu terkategori, menu andalan, jam buka, serta pemesanan langsung via WhatsApp.',
       },
     },
   ],
