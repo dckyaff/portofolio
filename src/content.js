@@ -34,12 +34,14 @@ export const ui = {
     id: 'Information Technology Technician',
   },
   sub: {
-    en: 'Over 9 years of hands-on experience in PC, laptop, and gadget repair, custom builds, software troubleshooting, website creation, network setup, and remote technical support.',
-    id: 'Berpengalaman lebih dari 9 tahun menangani perbaikan PC, laptop, dan gadget, rakit PC, troubleshooting software, pembuatan website, jaringan, serta dukungan teknis jarak jauh.',
+    en: 'Over 9 years of hands-on experience in PC, laptop, and gadget repair, custom builds, software troubleshooting, network setup, and remote technical support.',
+    id: 'Berpengalaman lebih dari 9 tahun menangani perbaikan PC, laptop, dan gadget, rakit PC, troubleshooting software, penataan jaringan, serta dukungan teknis jarak jauh.',
   },
   copyEmail: { en: 'Copy email', id: 'Salin email' },
   copied: { en: 'Copied', id: 'Tersalin' },
   close: { en: 'Close', id: 'Tutup' },
+  prev: { en: 'Previous photo', id: 'Foto sebelumnya' },
+  next: { en: 'Next photo', id: 'Foto berikutnya' },
   openPhoto: { en: 'View full photo', id: 'Lihat ukuran penuh' },
   downloadCv: { en: 'Download CV', id: 'Unduh CV' },
   linkedin: { en: 'LinkedIn', id: 'LinkedIn' },
@@ -55,8 +57,8 @@ export const ui = {
     {
       title: { en: 'Remote support & operations', id: 'Dukungan remote & operasional' },
       detail: {
-        en: 'Remote desktop troubleshooting, ERP administration, inventory records, and technical documentation.',
-        id: 'Troubleshooting remote desktop, administrasi ERP, pencatatan inventaris, dan dokumentasi teknis.',
+        en: 'Remote desktop diagnostics, OS and software fixes, system optimization, and technical documentation.',
+        id: 'Diagnostik remote desktop, perbaikan error OS dan software, optimasi sistem, serta dokumentasi teknis.',
       },
     },
     {
@@ -96,7 +98,7 @@ export const ui = {
   dock: {
     work: { en: 'Work', id: 'Kasus' },
     skills: { en: 'Skills', id: 'Skill' },
-    experience: { en: 'Career', id: 'Karier' },
+    experience: { en: 'Exp', id: 'Karier' },
     certs: { en: 'Certs', id: 'Sertif' },
     services: { en: 'Services', id: 'Layanan' },
     contact: { en: 'Contact', id: 'Kontak' },
@@ -151,8 +153,8 @@ export const cases = [
       {
         k: 'scope',
         v: {
-          en: 'Hardware & OS - MikroTik & Fiber - Server & ERP Support',
-          id: 'Hardware & OS - MikroTik & Fiber - Dukungan Server & ERP',
+          en: 'Hardware & OS · MikroTik & Fiber · Server & ERP Support',
+          id: 'Hardware & OS · MikroTik & Fiber · Dukungan Server & ERP',
         },
       },
     ],
@@ -195,8 +197,8 @@ export const cases = [
       {
         k: 'scope',
         v: {
-          en: 'Helpdesk - LAN/Wi-Fi - Device Provisioning - Documentation',
-          id: 'Helpdesk - LAN/Wi-Fi - Penyiapan Perangkat - Dokumentasi',
+          en: 'Helpdesk · LAN/Wi-Fi · Device Provisioning · Documentation',
+          id: 'Helpdesk · LAN/Wi-Fi · Penyiapan Perangkat · Dokumentasi',
         },
       },
     ],
@@ -236,8 +238,8 @@ export const cases = [
       {
         k: 'scope',
         v: {
-          en: '102 Workstations - Preventive Maintenance - Hardware Repair',
-          id: '102 Workstation - Perawatan Preventif - Perbaikan Hardware',
+          en: '102 Workstations · Preventive Maintenance · Hardware Repair',
+          id: '102 Workstation · Perawatan Preventif · Perbaikan Hardware',
         },
       },
     ],
@@ -276,12 +278,12 @@ export const skills = [
 ]
 
 export const experience = [
-  { period: 'Feb 2025 - now', role: { en: 'Information Technology Technician', id: 'Information Technology Technician' }, org: 'PT Rehobat', place: 'Limbangan, Central Java' },
-  { period: 'Jan 2026 - now', role: { en: 'Freelance IT and digital services', id: 'Layanan IT dan digital freelance' }, org: 'Hometech Mart', place: 'Boja, Central Java' },
-  { period: 'Aug 2022 - Oct 2024', role: { en: 'Logistics administrator', id: 'Administrator logistik' }, org: 'PT Bumi Alam Rejeki', place: 'Samarinda, East Kalimantan' },
-  { period: 'Nov 2019 - Jun 2022', role: { en: 'Information Technology Technician', id: 'Information Technology Technician' }, org: 'AvanPay', place: 'Yogyakarta' },
-  { period: 'May 2017 - Feb 2019', role: { en: 'Hardware and software technician', id: 'Teknisi perangkat keras dan lunak' }, org: 'Cruiser, Semarang Cellular Trade Center', place: 'Semarang, Central Java' },
-  { period: 'Mar 2016 - Dec 2016', role: { en: 'IT maintenance technician', id: 'Teknisi pemeliharaan IT' }, org: 'CV. Sinar Raya, KPPBC TMP A Semarang', place: 'Semarang, Central Java' },
+  { period: 'Feb 2025 - now', role: { en: 'Information Technology Technician', id: 'Information Technology Technician' }, org: 'PT Rehobat', place: { en: 'Limbangan, Central Java', id: 'Limbangan, Jawa Tengah' } },
+  { period: 'Jan 2026 - now', role: { en: 'Freelance IT and digital services', id: 'Layanan IT dan digital freelance' }, org: 'Hometech Mart', place: { en: 'Boja, Central Java', id: 'Boja, Jawa Tengah' } },
+  { period: 'Aug 2022 - Oct 2024', role: { en: 'Logistics administrator', id: 'Administrator logistik' }, org: 'PT Bumi Alam Rejeki', place: { en: 'Samarinda, East Kalimantan', id: 'Samarinda, Kalimantan Timur' } },
+  { period: 'Nov 2019 - Jun 2022', role: { en: 'Information Technology Technician', id: 'Information Technology Technician' }, org: 'AvanPay', place: { en: 'Yogyakarta', id: 'Yogyakarta' } },
+  { period: 'May 2017 - Feb 2019', role: { en: 'Hardware and software technician', id: 'Teknisi perangkat keras dan lunak' }, org: 'Cruiser, Semarang Cellular Trade Center', place: { en: 'Semarang, Central Java', id: 'Semarang, Jawa Tengah' } },
+  { period: 'Mar 2016 - Dec 2016', role: { en: 'IT maintenance technician', id: 'Teknisi pemeliharaan IT' }, org: 'CV. Sinar Raya, KPPBC TMP A Semarang', place: { en: 'Semarang, Central Java', id: 'Semarang, Jawa Tengah' } },
 ]
 
 export const education = [
@@ -367,14 +369,6 @@ export const services = {
       },
     },
     {
-      src: '/proof/hometech-proof-3.webp',
-      title: { en: 'Liquid-cooled mATX PC build', id: 'Rakit PC mATX liquid cooler' },
-      caption: {
-        en: '120mm AIO CPU cooler, ASUS Dual Radeon GPU, and clean rear power cable routing.',
-        id: 'AIO CPU cooler 120mm, GPU ASUS Dual Radeon, dan penataan kabel daya yang rapi.',
-      },
-    },
-    {
       src: '/proof/hometech-proof-4.webp',
       title: { en: 'Air-cooled Radeon desktop build', id: 'Rakit PC desktop Radeon' },
       caption: {
@@ -396,14 +390,6 @@ export const services = {
       caption: {
         en: 'Dual 8-pin PCIe power routing and interior clearance setup for an RTX gaming build.',
         id: 'Penataan jalur daya dual 8-pin PCIe dan ruang aliran udara pada rakitan RTX.',
-      },
-    },
-    {
-      src: '/proof/hometech-proof-7.webp',
-      title: { en: 'Tecware mATX & Radeon setup', id: 'Rakit PC Tecware & ASUS Radeon' },
-      caption: {
-        en: 'Dual-channel memory, ASUS Radeon GPU install, and tucked bottom PSU shroud wiring.',
-        id: 'Konfigurasi memori dual-channel, GPU ASUS Radeon, dan kabel bawah casing rapi.',
       },
     },
     {

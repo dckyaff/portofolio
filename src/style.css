@@ -492,11 +492,12 @@ h1 {
   .lightbox {
     margin: auto;
     padding: 0;
+    width: min(92vw, 880px);
     border: 1px solid var(--line);
     border-radius: 16px;
     background: var(--card);
     color: var(--fg);
-    max-width: min(92vw, 960px);
+    max-width: min(92vw, 880px);
     max-height: 90vh;
     overflow: hidden;
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
