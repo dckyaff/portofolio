@@ -39,6 +39,8 @@ export const ui = {
   },
   copyEmail: { en: 'Copy email', id: 'Salin email' },
   copied: { en: 'Copied', id: 'Tersalin' },
+  close: { en: 'Close', id: 'Tutup' },
+  openPhoto: { en: 'View full photo', id: 'Lihat ukuran penuh' },
   downloadCv: { en: 'Download CV', id: 'Unduh CV' },
   linkedin: { en: 'LinkedIn', id: 'LinkedIn' },
   overview: { en: 'Current scope', id: 'Ruang lingkup kerja' },
@@ -111,6 +113,18 @@ export const cases = [
     summary: {
       en: 'End-to-end workstation maintenance, software troubleshooting, and network connectivity across operating locations.',
       id: 'Perawatan perangkat kerja, troubleshooting software, dan konektivitas jaringan di beberapa lokasi operasional.',
+    },
+    photo: {
+      src: '/proof/rehobat-core.webp',
+      title: { en: 'Core router & fiber shelf', id: 'Rak router inti & fiber' },
+      alt: {
+        en: 'PT Rehobat core shelf with MikroTik router, D-Link 24-port Gigabit switch, 6 HTB fiber media converters, and APC UPS',
+        id: 'Rak inti PT Rehobat berisi router MikroTik, switch Gigabit D-Link 24-port, 6 konverter media fiber HTB, dan UPS APC',
+      },
+      caption: {
+        en: 'MikroTik core router, D-Link 24-port switch, 6 HTB fiber converters, and APC UPS backup.',
+        id: 'Router inti MikroTik, switch D-Link 24-port, 6 konverter fiber HTB, dan cadangan daya UPS APC.',
+      },
     },
     rows: [
       {
@@ -326,10 +340,78 @@ export const services = {
       },
     },
     {
-      title: { en: 'Remote IT support and bilingual assistance', id: 'Dukungan IT jarak jauh dan bantuan dwibahasa' },
+      title: { en: 'Remote PC and software troubleshooting', id: 'Troubleshooting PC dan software jarak jauh' },
       detail: {
-        en: 'Remote PC and software troubleshooting via AnyDesk/TeamViewer, Excel inventory and operational reporting, plus English-Indonesian customer support backed by verified C2 English proficiency.',
-        id: 'Troubleshooting PC dan software jarak jauh via AnyDesk/TeamViewer, pengelolaan laporan serta inventaris Excel, dan layanan dukungan pelanggan dwibahasa (ID/EN) dengan kemampuan Bahasa Inggris C2.',
+        en: 'Remote diagnostics, OS/driver error fixes, software installation, system optimization, and malware cleanup via AnyDesk or TeamViewer.',
+        id: 'Diagnostik jarak jauh, perbaikan error OS/driver, instalasi software, optimasi performa sistem, dan pembersihan malware via AnyDesk atau TeamViewer.',
+      },
+    },
+  ],
+  proofHeading: { en: 'Recent builds and repairs', id: 'Dokumentasi rakitan dan servis terbaru' },
+  proofHint: { en: 'Click any photo to view full size', id: 'Klik foto untuk melihat ukuran penuh' },
+  proof: [
+    {
+      src: '/proof/hometech-proof-1.webp',
+      title: { en: 'ASUS TUF laptop servicing', id: 'Servis laptop ASUS TUF' },
+      caption: {
+        en: 'Clean Windows 11 setup, driver calibration, and cooling pad thermal check.',
+        id: 'Instal ulang Windows 11, konfigurasi driver, dan pengecekan suhu pada cooling pad.',
+      },
+    },
+    {
+      src: '/proof/hometech-proof-2.webp',
+      title: { en: 'Panoramic custom PC build', id: 'Rakit PC custom case kaca' },
+      caption: {
+        en: 'AIO liquid-cooled build with dual-channel RAM, GeForce GTX GPU, and front temp display.',
+        id: 'Rakitan liquid cooler AIO, RAM dual-channel, GPU GeForce GTX, dan panel suhu depan.',
+      },
+    },
+    {
+      src: '/proof/hometech-proof-3.webp',
+      title: { en: 'Liquid-cooled mATX PC build', id: 'Rakit PC mATX liquid cooler' },
+      caption: {
+        en: '120mm AIO CPU cooler, ASUS Dual Radeon GPU, and clean rear power cable routing.',
+        id: 'AIO CPU cooler 120mm, GPU ASUS Dual Radeon, dan penataan kabel daya yang rapi.',
+      },
+    },
+    {
+      src: '/proof/hometech-proof-4.webp',
+      title: { en: 'Air-cooled Radeon desktop build', id: 'Rakit PC desktop Radeon' },
+      caption: {
+        en: 'XFX Radeon graphics card, CX650 PSU cabling, and balanced front-to-rear airflow.',
+        id: 'Kartu grafis XFX Radeon, penataan kabel PSU CX650, dan aliran udara seimbang.',
+      },
+    },
+    {
+      src: '/proof/hometech-proof-5.webp',
+      title: { en: 'LGA1700 CPU & board assembly', id: 'Perakitan prosesor & motherboard' },
+      caption: {
+        en: 'Intel Core i7 socket installation on ASRock B660M Pro RS prior to case mounting.',
+        id: 'Pemasangan Intel Core i7 pada motherboard ASRock B660M Pro RS sebelum perakitan.',
+      },
+    },
+    {
+      src: '/proof/hometech-proof-6.webp',
+      title: { en: 'Zotac RTX GPU installation', id: 'Pemasangan GPU Zotac RTX' },
+      caption: {
+        en: 'Dual 8-pin PCIe power routing and interior clearance setup for an RTX gaming build.',
+        id: 'Penataan jalur daya dual 8-pin PCIe dan ruang aliran udara pada rakitan RTX.',
+      },
+    },
+    {
+      src: '/proof/hometech-proof-7.webp',
+      title: { en: 'Tecware mATX & Radeon setup', id: 'Rakit PC Tecware & ASUS Radeon' },
+      caption: {
+        en: 'Dual-channel memory, ASUS Radeon GPU install, and tucked bottom PSU shroud wiring.',
+        id: 'Konfigurasi memori dual-channel, GPU ASUS Radeon, dan kabel bawah casing rapi.',
+      },
+    },
+    {
+      src: '/proof/hometech-proof-8.webp',
+      title: { en: 'AIO & Zotac RTX build', id: 'Rakit PC AIO & Zotac RTX' },
+      caption: {
+        en: 'ID-Cooling AIO cooler paired with Zotac GeForce RTX GPU, bottom fans, and CX650 PSU.',
+        id: 'Radiator AIO ID-Cooling bersama GPU Zotac GeForce RTX, kipas bawah, dan PSU CX650.',
       },
     },
   ],

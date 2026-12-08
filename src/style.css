@@ -481,4 +481,41 @@ h1 {
   .net-wireless {
     stroke-dasharray: 4 4;
   }
+
+  /* Proof media thumbnails & lightbox */
+  .proof-thumb img {
+    transition: transform 240ms var(--ease-out);
+  }
+  .proof-card:hover .proof-thumb img {
+    transform: scale(1.02);
+  }
+  .lightbox {
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    color: var(--fg);
+    max-width: min(92vw, 960px);
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  }
+  .lightbox::backdrop {
+    background: rgba(8, 10, 14, 0.82);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .lightbox:not([open]) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proof-thumb img {
+    transition: none;
+  }
+  .proof-card:hover .proof-thumb img {
+    transform: none;
+  }
 }

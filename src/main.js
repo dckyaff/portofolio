@@ -29,6 +29,7 @@ const I = {
   pin: icon('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'),
   linkedin: icon('<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>'),
   message: icon('<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'),
+  expand: icon('<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>'),
 }
 
 const navItems = ['work', 'skills', 'experience', 'certs', 'services', 'contact']
@@ -156,6 +157,23 @@ function work() {
         </div>
         <div class="spot overflow-hidden rounded-2xl border border-line bg-card">
           <div class="p-5 sm:p-6">${visual(c.visual, lang)}</div>
+          ${
+            c.photo
+              ? `
+          <div class="px-5 pb-5 sm:px-6 sm:pb-6">
+            <button type="button" class="proof-card relative z-10 flex w-full cursor-pointer items-center gap-4 rounded-xl border border-line bg-raised p-3 text-left transition-colors hover:border-fg/25" data-lightbox data-src="${c.photo.src}" data-title="${t(c.photo.title)}" data-caption="${t(c.photo.caption)}">
+              <div class="proof-thumb aspect-[16/10] w-24 shrink-0 overflow-hidden rounded-lg bg-bg sm:w-32">
+                <img src="${c.photo.src}" alt="${t(c.photo.alt)}" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-[14px] font-semibold leading-5 text-fg">${t(c.photo.title)}</p>
+                <p class="mt-0.5 text-[13px] leading-[1.5] text-fg2">${t(c.photo.caption)}</p>
+              </div>
+              <span class="hidden shrink-0 items-center gap-1.5 font-sans text-[12px] font-medium text-muted sm:inline-flex">${I.expand}<span>${t(ui.openPhoto)}</span></span>
+            </button>
+          </div>`
+              : ''
+          }
           <dl class="grid grid-cols-1 border-t border-line md:grid-cols-2">
             ${c.rows
               .map(
@@ -265,11 +283,6 @@ function servicesSection() {
           </p>
           <h2 id="services-title" class="mt-4 text-[28px] font-semibold leading-[1.18] sm:text-[34px]">${t(services.title)}</h2>
           <p class="mt-4 text-[15px] leading-[1.65] text-fg2">${t(services.availability)}</p>
-          <div class="mt-8">
-            <a class="relative z-10 btn btn-primary" href="${profile.phoneHref}" target="_blank" rel="noopener noreferrer">
-              ${I.message}<span>${t(services.cta)}</span>${I.out}
-            </a>
-          </div>
         </div>
         <ol class="divide-y divide-line border-t border-line lg:border-t-0">
           ${services.items
@@ -285,6 +298,34 @@ function servicesSection() {
             )
             .join('')}
         </ol>
+      </div>
+
+      <div class="mt-10 border-t border-line pt-8">
+        <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="font-sans text-[16px] font-semibold tracking-normal text-fg">${t(services.proofHeading)}</h3>
+          <p class="text-[13px] text-muted">${t(services.proofHint)}</p>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          ${services.proof
+            .map(
+              (p) => `
+          <button type="button" class="proof-card relative z-10 flex cursor-pointer flex-col overflow-hidden rounded-xl border border-line bg-raised text-left transition-colors hover:border-fg/25" data-lightbox data-src="${p.src}" data-title="${t(p.title)}" data-caption="${t(p.caption)}">
+            <div class="proof-thumb aspect-[4/3] w-full overflow-hidden bg-bg">
+              <img src="${p.src}" alt="${t(p.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+            </div>
+            <div class="p-4">
+              <p class="text-[14px] font-semibold leading-5 text-fg">${t(p.title)}</p>
+              <p class="mt-1 text-[13px] leading-[1.55] text-fg2">${t(p.caption)}</p>
+            </div>
+          </button>`
+            )
+            .join('')}
+        </div>
+        <div class="mt-8">
+          <a class="relative z-10 btn btn-primary" href="${profile.phoneHref}" target="_blank" rel="noopener noreferrer">
+            ${I.message}<span>${t(services.cta)}</span>${I.out}
+          </a>
+        </div>
       </div>
     </div>
   </section>`
@@ -436,7 +477,42 @@ function bind() {
       b.innerHTML = I.menu
     })
   )
+  document.querySelectorAll('[data-lightbox]').forEach((btn) =>
+    btn.addEventListener('click', () => openLightbox(btn.dataset.src, btn.dataset.title, btn.dataset.caption))
+  )
 }
+
+// Accessible image lightbox using native <dialog>
+const lightbox = document.createElement('dialog')
+lightbox.id = 'lightbox'
+lightbox.className = 'lightbox'
+lightbox.setAttribute('aria-labelledby', 'lightbox-title')
+lightbox.innerHTML = `
+  <div class="flex items-center justify-between gap-4 border-b border-line px-5 py-3">
+    <h3 id="lightbox-title" class="font-sans text-[15px] font-semibold tracking-normal text-fg"></h3>
+    <button id="lightbox-close" type="button" class="icon-btn" aria-label="Close">${I.close}</button>
+  </div>
+  <div class="flex items-center justify-center bg-bg p-4">
+    <img id="lightbox-img" src="" alt="" class="max-h-[70vh] w-auto max-w-full rounded-lg object-contain" />
+  </div>
+  <p id="lightbox-caption" class="border-t border-line px-5 py-3 text-[14px] leading-[1.6] text-fg2"></p>
+`
+document.body.appendChild(lightbox)
+
+function openLightbox(src, title, caption) {
+  const img = document.getElementById('lightbox-img')
+  img.src = src
+  img.alt = title
+  document.getElementById('lightbox-title').textContent = title
+  document.getElementById('lightbox-caption').textContent = caption
+  document.getElementById('lightbox-close').setAttribute('aria-label', t(ui.close))
+  lightbox.showModal()
+}
+
+document.getElementById('lightbox-close').addEventListener('click', () => lightbox.close())
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) lightbox.close()
+})
 
 // Cursor spotlight: feed pointer position to the hovered card
 document.addEventListener('pointermove', (e) => {
@@ -477,6 +553,7 @@ document.addEventListener('pointerover', (e) => {
 })
 
 document.addEventListener('keydown', (e) => {
+  if (lightbox.open) return
   if (e.metaKey || e.ctrlKey || e.altKey) return
   if (e.target.closest('input, textarea, select, [contenteditable]')) return
   const k = e.key.toLowerCase()
