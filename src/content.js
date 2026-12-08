@@ -300,6 +300,66 @@ export const certs = [
   { name: 'Data Science and Analytics', issuer: 'HP LIFE', link: 'https://www.life-global.org/certificate/0c85edc0-5996-40ca-8988-aa25e5dfc716' },
 ]
 
+export const nowBuilding = {
+  title: { en: 'Currently building', id: 'Sedang dikerjakan' },
+  updated: { en: 'Updated Dec 2026', id: 'Diperbarui Des 2026' },
+  lead: {
+    en: 'Active workflows, automation tools, and technical experiments I am building right now.',
+    id: 'Alur kerja, otomasi, dan eksperimen teknis yang sedang saya bangun saat ini.',
+  },
+  items: [
+    {
+      area: { en: 'AI Workflows', id: 'Alur Kerja AI' },
+      title: {
+        en: 'Agentic AI & productivity automation',
+        id: 'Otomasi tugas & alur kerja agen AI',
+      },
+      detail: {
+        en: 'Building structured AI-assisted development workflows and multi-step task automation to speed up utility scripts, technical notes, and daily troubleshooting.',
+        id: 'Menyusun alur kerja pengembangan berbantuan AI dan otomasi multi-agen untuk mempercepat pembuatan skrip utilitas, dokumentasi teknis, dan troubleshooting harian.',
+      },
+    },
+    {
+      area: { en: 'Web Workflow', id: 'Alur Kerja Web' },
+      title: {
+        en: 'Agent WebDev & static deployment',
+        id: 'Agent WebDev & alur rilis web statis',
+      },
+      detail: {
+        en: 'Refining an agent-assisted workflow for building, copy-auditing, and deploying static websites to Cloudflare, including the setup behind this portfolio.',
+        id: 'Mengembangkan alur kerja pembuatan, audit teks, dan deployment website statis ke Cloudflare, termasuk sistem yang mengelola portofolio ini.',
+      },
+    },
+    {
+      area: { en: 'Browser QA', id: 'QA Browser' },
+      title: {
+        en: 'Automated browser inspection via CDP',
+        id: 'Inspeksi & pengujian browser otomatis via CDP',
+      },
+      detail: {
+        en: 'Running programmatic Chrome inspection and UI verification through the Chrome DevTools Protocol to catch responsive layout issues and console errors early.',
+        id: 'Menjalankan otomatisasi inspeksi Chrome dan verifikasi tampilan melalui Chrome DevTools Protocol untuk memeriksa tata letak desktop/mobile dan error konsol.',
+      },
+    },
+    {
+      area: { en: 'Celah Biner', id: 'Celah Biner' },
+      title: {
+        en: 'Short-form IT educational video pipeline',
+        id: 'Produksi video edukasi IT & komputasi',
+      },
+      detail: {
+        en: 'Developing an AI-assisted motion-graphic workflow for Celah Biner to turn hardware, networking, and computing concepts into concise visual explainers.',
+        id: 'Merancang alur produksi video motion-graphic berbantuan AI untuk kanal Celah Biner agar topik perangkat keras, jaringan, dan komputasi lebih mudah dipahami.',
+      },
+      links: [
+        { label: 'YouTube', href: 'https://www.youtube.com/@celahbiner' },
+        { label: 'Instagram', href: 'https://www.instagram.com/celahbiner/' },
+        { label: 'TikTok', href: 'https://www.tiktok.com/@celahbiner' },
+      ],
+    },
+  ],
+}
+
 export const services = {
   badge: { en: 'Independent services', id: 'Layanan mandiri' },
   title: {

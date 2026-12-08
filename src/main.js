@@ -1,5 +1,5 @@
 import './style.css'
-import { profile, ui, cases, skills, experience, education, certs, services } from './content.js'
+import { profile, ui, cases, skills, experience, education, certs, nowBuilding, services } from './content.js'
 import { visual, bindVisuals } from './visuals.js'
 import { initFluid } from './fluid.js'
 
@@ -271,6 +271,54 @@ function certsSection() {
   </section>`
 }
 
+function nowSection() {
+  return `
+  <section id="now" class="mx-auto max-w-[1120px] px-6 py-16 sm:px-8 sm:py-24" aria-labelledby="now-title">
+    <div class="reveal mb-8 flex flex-col gap-3 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 id="now-title" class="text-[28px] font-semibold leading-[1.18] sm:text-[34px]">${t(nowBuilding.title)}</h2>
+        <p class="mt-2 max-w-[44rem] text-[15px] leading-[1.6] text-fg2">${t(nowBuilding.lead)}</p>
+      </div>
+      <p class="inline-flex shrink-0 items-center gap-2 tnum font-mono text-[12px] leading-4 text-muted">
+        <span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+        <span>${t(nowBuilding.updated)}</span>
+      </p>
+    </div>
+    <ol class="reveal divide-y divide-line border-y border-line">
+      ${nowBuilding.items
+        .map(
+          (item, i) => `
+      <li class="grid gap-2 py-5 sm:grid-cols-[200px_1fr] sm:gap-6">
+        <div class="flex items-baseline gap-3">
+          <span data-scramble class="tnum font-mono text-[12px] leading-6 text-muted">${String(i + 1).padStart(2, '0')}</span>
+          <span class="text-[14px] font-medium leading-6 text-fg2">${t(item.area)}</span>
+        </div>
+        <div>
+          <h3 class="font-sans text-[16px] font-semibold tracking-normal leading-6 text-fg">${t(item.title)}</h3>
+          <p class="mt-1 text-[15px] leading-[1.65] text-fg2">${t(item.detail)}</p>
+          ${
+            item.links?.length
+              ? `
+          <div class="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
+            ${item.links
+              .map(
+                (l) => `
+            <a class="inline-flex h-9 items-center gap-1.5 text-[14px] font-medium leading-5 text-accent-text hover:underline" href="${l.href}" target="_blank" rel="noopener noreferrer" aria-label="${l.label} — ${t(item.area)}">
+              <span>${l.label}</span>${I.out}
+            </a>`
+              )
+              .join('')}
+          </div>`
+              : ''
+          }
+        </div>
+      </li>`
+        )
+        .join('')}
+    </ol>
+  </section>`
+}
+
 function servicesSection() {
   return `
   <section id="services" class="mx-auto max-w-[1120px] px-6 py-16 sm:px-8 sm:py-24" aria-labelledby="services-title">
@@ -395,7 +443,7 @@ function observe() {
       }),
     { rootMargin: '-45% 0px -50% 0px' }
   )
-  ;['top', ...navItems].forEach((id) => {
+  ;['top', ...navItems, 'now'].forEach((id) => {
     const el = document.getElementById(id)
     if (el) sectionObs.observe(el)
   })
@@ -405,7 +453,7 @@ function render() {
   const activeId = document.activeElement?.id
   root.lang = lang
   document.getElementById('app').innerHTML =
-    header() + `<main>${hero()}${work()}${skillsSection()}${experienceSection()}${certsSection()}${servicesSection()}</main>` + contact() + dock()
+    header() + `<main>${hero()}${work()}${skillsSection()}${experienceSection()}${certsSection()}${nowSection()}${servicesSection()}</main>` + contact() + dock()
   bind()
   bindVisuals(firstRender)
   observe()
