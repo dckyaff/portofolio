@@ -116,6 +116,11 @@ export const cases = [
       en: 'End-to-end workstation maintenance, software troubleshooting, and network connectivity across operating locations.',
       id: 'Perawatan perangkat kerja, troubleshooting software, dan konektivitas jaringan di beberapa lokasi operasional.',
     },
+    site: {
+      label: 'rehobat.com',
+      href: 'https://rehobat.com',
+      aria: { en: 'Visit PT Rehobat website (rehobat.com)', id: 'Kunjungi website PT Rehobat (rehobat.com)' },
+    },
     photo: {
       src: '/proof/rehobat-core.webp',
       title: { en: 'Core router & fiber shelf', id: 'Rak router inti & fiber' },
@@ -139,8 +144,8 @@ export const cases = [
       {
         k: 'action',
         v: {
-          en: 'Handled workstation hardware/software repair, local server and internal web upkeep, plus MikroTik routing, HTB fiber, and PtP wireless links.',
-          id: 'Menangani perbaikan hardware/software komputer kerja, perawatan server lokal dan web internal, serta routing MikroTik, fiber HTB, dan wireless PtP.',
+          en: 'Handled workstation hardware/software repair, local server and company website upkeep, plus MikroTik routing, HTB fiber, and PtP wireless links.',
+          id: 'Menangani perbaikan hardware/software komputer kerja, perawatan server lokal dan website perusahaan, serta routing MikroTik, fiber HTB, dan wireless PtP.',
         },
       },
       {
@@ -410,6 +415,17 @@ export const services = {
   ],
   proofHeading: { en: 'Recent builds and repairs', id: 'Dokumentasi rakitan dan servis terbaru' },
   proofHint: { en: 'Click any photo to view full size', id: 'Klik foto untuk melihat ukuran penuh' },
+  webSample: {
+    badge: { en: 'Live website', id: 'Website aktif' },
+    title: 'PT. Rehobat — Farming & Agriculture',
+    domain: 'rehobat.com',
+    href: 'https://rehobat.com',
+    detail: {
+      en: 'Bilingual (ID/EN) corporate profile covering poultry and agriculture units, CSR overview, and direct contact.',
+      id: 'Profil korporat dwibahasa (ID/EN) berisi informasi unit peternakan dan agrikultur, tata kelola, serta kontak langsung.',
+    },
+    cta: { en: 'Visit site', id: 'Kunjungi situs' },
+  },
   proof: [
     {
       src: '/proof/hometech-proof-1.webp',

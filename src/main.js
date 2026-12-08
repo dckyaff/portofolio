@@ -152,6 +152,11 @@ function work() {
           <h3 class="mt-3 text-[22px] font-semibold leading-[1.25] sm:text-[24px]">${t(c.title)}</h3>
           ${c.org ? `<p class="mt-1 text-[14px] leading-[1.55] text-muted">${c.org}</p>` : ''}
           <p class="mt-4 text-[15px] leading-[1.65] text-fg2">${t(c.summary)}</p>
+          ${
+            c.site
+              ? `<a class="site-pill mt-5 self-start" href="${c.site.href}" target="_blank" rel="noopener noreferrer" aria-label="${t(c.site.aria)}"><span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span><span>${c.site.label}</span>${I.out}</a>`
+              : ''
+          }
           <div class="mt-6 border-t border-line pt-4 lg:mt-auto">
             <p data-scramble class="tnum font-mono text-[30px] font-medium leading-none text-accent-text">${c.metric.value}</p>
             <p class="mt-2 text-[14px] leading-[1.55] text-fg2">${t(c.metric.label)}</p>
@@ -371,6 +376,21 @@ function servicesSection() {
             )
             .join('')}
         </div>
+        <a class="proof-card relative z-10 mt-4 flex flex-col gap-3 rounded-xl border border-line bg-raised p-4 text-left transition-colors hover:border-fg/25 sm:flex-row sm:items-center sm:justify-between" href="${services.webSample.href}" target="_blank" rel="noopener noreferrer">
+          <div class="min-w-0">
+            <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[12px] leading-4 text-muted">
+              <span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+              <span>${t(services.webSample.badge)}</span>
+              <span aria-hidden="true">·</span>
+              <span>${services.webSample.domain}</span>
+            </p>
+            <p class="mt-2 text-[14px] font-semibold leading-5 text-fg">${services.webSample.title}</p>
+            <p class="mt-1 text-[13px] leading-[1.55] text-fg2">${t(services.webSample.detail)}</p>
+          </div>
+          <span class="inline-flex shrink-0 items-center gap-1.5 self-start font-sans text-[13px] font-medium text-accent-text sm:self-center">
+            <span>${t(services.webSample.cta)}</span>${I.out}
+          </span>
+        </a>
         <div class="mt-8">
           <a class="relative z-10 btn btn-primary" href="${profile.phoneHref}" target="_blank" rel="noopener noreferrer">
             ${I.message}<span>${t(services.cta)}</span>${I.out}

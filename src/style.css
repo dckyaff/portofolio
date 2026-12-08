@@ -188,6 +188,29 @@ h1 {
   background: var(--card);
 }
 
+.site-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--fg2);
+  transition-property: color, background-color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
+}
+.site-pill:hover {
+  color: var(--fg);
+  border-color: color-mix(in srgb, var(--fg) 24%, transparent);
+}
+
 }
 
 @keyframes rise {
@@ -219,7 +242,8 @@ h1 {
   }
   .btn,
   .icon-btn,
-  .link-row {
+  .link-row,
+  .site-pill {
     transition: none;
   }
 }
