@@ -15,9 +15,9 @@ export const ui = {
   nav: {
     services: { en: 'Services', id: 'Layanan' },
     work: { en: 'Work', id: 'Studi Kasus' },
-    skills: { en: 'Skills', id: 'Keahlian' },
     experience: { en: 'Experience', id: 'Pengalaman' },
     certs: { en: 'Certifications', id: 'Sertifikasi' },
+    skills: { en: 'Skills', id: 'Keahlian' },
     contact: { en: 'Contact', id: 'Kontak' },
   },
   menu: { en: 'Menu', id: 'Menu' },
@@ -98,9 +98,9 @@ export const ui = {
   dock: {
     services: { en: 'Services', id: 'Layanan' },
     work: { en: 'Work', id: 'Kasus' },
-    skills: { en: 'Skills', id: 'Skill' },
     experience: { en: 'Exp', id: 'Karier' },
     certs: { en: 'Certs', id: 'Sertif' },
+    skills: { en: 'Skills', id: 'Skill' },
     contact: { en: 'Contact', id: 'Kontak' },
   },
 }

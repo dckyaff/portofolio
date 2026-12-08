@@ -34,7 +34,7 @@ const I = {
   next: icon('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'),
 }
 
-const navItems = ['services', 'work', 'skills', 'experience', 'certs', 'contact']
+const navItems = ['services', 'work', 'experience', 'certs', 'skills', 'contact']
 
 const sectionHead = (id, title, extra = '') => `
   <div class="reveal mb-8 flex items-baseline justify-between gap-4 sm:mb-10">
@@ -289,34 +289,32 @@ function nowSection() {
         <span>${t(nowBuilding.updated)}</span>
       </p>
     </div>
-    <ol class="reveal divide-y divide-line border-y border-line">
+    <ol class="grid gap-4 sm:grid-cols-2">
       ${nowBuilding.items
         .map(
           (item, i) => `
-      <li class="grid gap-2 py-5 sm:grid-cols-[200px_1fr] sm:gap-6">
-        <div class="flex items-baseline gap-3">
-          <span data-scramble class="tnum font-mono text-[12px] leading-6 text-muted">${String(i + 1).padStart(2, '0')}</span>
-          <span class="text-[14px] font-medium leading-6 text-fg2">${t(item.area)}</span>
-        </div>
-        <div>
-          <h3 class="text-[16px] font-semibold leading-6 text-fg">${t(item.title)}</h3>
-          <p class="mt-1 text-[15px] leading-[1.65] text-fg2">${t(item.detail)}</p>
-          ${
-            item.links?.length
-              ? `
-          <div class="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
-            ${item.links
-              .map(
-                (l) => `
-            <a class="inline-flex h-9 items-center gap-1.5 text-[14px] font-medium leading-5 text-accent-text hover:underline" href="${l.href}" target="_blank" rel="noopener noreferrer" aria-label="${l.label} — ${t(item.area)}">
-              <span>${l.label}</span>${I.out}
-            </a>`
-              )
-              .join('')}
-          </div>`
-              : ''
-          }
-        </div>
+      <li class="spot reveal flex flex-col rounded-xl border border-line bg-card p-5 sm:p-6" style="--d:${(i % 2) * 60}ms">
+        <p class="flex items-center justify-between gap-3">
+          <span class="text-[13px] font-medium leading-5 text-muted">${t(item.area)}</span>
+          <span data-scramble class="tnum font-mono text-[12px] leading-4 text-muted">${String(i + 1).padStart(2, '0')}</span>
+        </p>
+        <h3 class="mt-3 text-[16px] font-semibold leading-[1.45] text-fg">${t(item.title)}</h3>
+        <p class="mt-2 text-[14px] leading-[1.6] text-fg2">${t(item.detail)}</p>
+        ${
+          item.links?.length
+            ? `
+        <div class="relative z-10 mt-auto flex flex-wrap items-center gap-x-5 gap-y-1 pt-4">
+          ${item.links
+            .map(
+              (l) => `
+          <a class="inline-flex h-8 items-center gap-1.5 text-[14px] font-medium leading-5 text-accent-text hover:underline" href="${l.href}" target="_blank" rel="noopener noreferrer" aria-label="${l.label} — ${t(item.area)}">
+            <span>${l.label}</span>${I.out}
+          </a>`
+            )
+            .join('')}
+        </div>`
+            : ''
+        }
       </li>`
         )
         .join('')}
@@ -483,7 +481,7 @@ function render() {
   const activeId = document.activeElement?.id
   root.lang = lang
   document.getElementById('app').innerHTML =
-    header() + `<main>${hero()}${servicesSection()}${work()}${skillsSection()}${experienceSection()}${certsSection()}${nowSection()}</main>` + contact() + dock()
+    header() + `<main>${hero()}${servicesSection()}${work()}${nowSection()}${experienceSection()}${certsSection()}${skillsSection()}</main>` + contact() + dock()
   bind()
   bindVisuals(firstRender)
   observe()
