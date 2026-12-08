@@ -376,21 +376,33 @@ function servicesSection() {
             )
             .join('')}
         </div>
-        <a class="proof-card relative z-10 mt-4 flex flex-col gap-3 rounded-xl border border-line bg-raised p-4 text-left transition-colors hover:border-fg/25 sm:flex-row sm:items-center sm:justify-between" href="${services.webSample.href}" target="_blank" rel="noopener noreferrer">
-          <div class="min-w-0">
-            <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[12px] leading-4 text-muted">
-              <span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-              <span>${t(services.webSample.badge)}</span>
-              <span aria-hidden="true">·</span>
-              <span>${services.webSample.domain}</span>
-            </p>
-            <p class="mt-2 text-[14px] font-semibold leading-5 text-fg">${services.webSample.title}</p>
-            <p class="mt-1 text-[13px] leading-[1.55] text-fg2">${t(services.webSample.detail)}</p>
+        <div class="mt-8 border-t border-line pt-8">
+          <div class="mb-4 flex items-baseline justify-between gap-2">
+            <h3 class="font-sans text-[16px] font-semibold tracking-normal text-fg">${t(services.websitesHeading)}</h3>
+            <span data-scramble class="tnum font-mono text-[12px] leading-4 text-muted">${String(services.websites.length).padStart(2, '0')}</span>
           </div>
-          <span class="inline-flex shrink-0 items-center gap-1.5 self-start font-sans text-[13px] font-medium text-accent-text sm:self-center">
-            <span>${t(services.webSample.cta)}</span>${I.out}
-          </span>
-        </a>
+          <ul class="relative z-10 divide-y divide-line overflow-hidden rounded-xl border border-line bg-raised">
+            ${services.websites
+              .map(
+                (w) => `
+            <li>
+              <a class="web-row flex flex-col gap-3 p-4 text-left sm:flex-row sm:items-center sm:justify-between sm:px-5" href="${w.href}" target="_blank" rel="noopener noreferrer">
+                <div class="min-w-0">
+                  <p class="font-mono text-[12px] leading-4 text-muted">${t(w.type)}</p>
+                  <p class="mt-1 text-[14px] font-semibold leading-5 text-fg">${w.title}</p>
+                  <p class="mt-1 text-[13px] leading-[1.55] text-fg2">${t(w.detail)}</p>
+                </div>
+                <span class="inline-flex shrink-0 items-center gap-2 self-start font-mono text-[12px] font-medium leading-4 text-accent-text sm:self-center">
+                  <span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                  <span>${w.domain}</span>
+                  ${I.out}
+                </span>
+              </a>
+            </li>`
+              )
+              .join('')}
+          </ul>
+        </div>
         <div class="mt-8">
           <a class="relative z-10 btn btn-primary" href="${profile.phoneHref}" target="_blank" rel="noopener noreferrer">
             ${I.message}<span>${t(services.cta)}</span>${I.out}

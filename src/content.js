@@ -415,17 +415,29 @@ export const services = {
   ],
   proofHeading: { en: 'Recent builds and repairs', id: 'Dokumentasi rakitan dan servis terbaru' },
   proofHint: { en: 'Click any photo to view full size', id: 'Klik foto untuk melihat ukuran penuh' },
-  webSample: {
-    badge: { en: 'Live website', id: 'Website aktif' },
-    title: 'PT. Rehobat — Farming & Agriculture',
-    domain: 'rehobat.com',
-    href: 'https://rehobat.com',
-    detail: {
-      en: 'Bilingual (ID/EN) corporate profile covering poultry and agriculture units, CSR overview, and direct contact.',
-      id: 'Profil korporat dwibahasa (ID/EN) berisi informasi unit peternakan dan agrikultur, tata kelola, serta kontak langsung.',
+  websitesHeading: { en: 'Websites built and maintained', id: 'Website yang dibuat dan dikelola' },
+  websites: [
+    {
+      domain: 'rehobat.com',
+      href: 'https://rehobat.com',
+      type: { en: 'Company profile', id: 'Profil perusahaan' },
+      title: 'PT. Rehobat — Farming & Agriculture',
+      detail: {
+        en: 'Bilingual (ID/EN) corporate profile covering poultry and agriculture business units, CSR overview, and direct contact.',
+        id: 'Profil korporat dwibahasa (ID/EN) berisi informasi unit peternakan dan agrikultur, tata kelola, serta kontak langsung.',
+      },
     },
-    cta: { en: 'Visit site', id: 'Kunjungi situs' },
-  },
+    {
+      domain: 'mardimulyomebel.com',
+      href: 'https://mardimulyomebel.com/',
+      type: { en: 'Product catalog', id: 'Katalog produk' },
+      title: 'Mardi Mulyo Mebel',
+      detail: {
+        en: 'Furniture and household catalog showcasing carved teak pieces, customer reviews, and direct WhatsApp ordering inquiries.',
+        id: 'Website katalog mebel kayu jati ukir dan perabot rumah tangga dengan ulasan pelanggan serta tombol pemesanan via WhatsApp.',
+      },
+    },
+  ],
   proof: [
     {
       src: '/proof/hometech-proof-1.webp',

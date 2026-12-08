@@ -211,6 +211,15 @@ h1 {
   border-color: color-mix(in srgb, var(--fg) 24%, transparent);
 }
 
+.web-row {
+  transition-property: background-color;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
+}
+.web-row:hover {
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+}
+
 }
 
 @keyframes rise {
@@ -243,7 +252,8 @@ h1 {
   .btn,
   .icon-btn,
   .link-row,
-  .site-pill {
+  .site-pill,
+  .web-row {
     transition: none;
   }
 }
