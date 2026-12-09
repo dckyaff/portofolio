@@ -1,0 +1,43 @@
+# M Dicky Affandi
+
+> Information Technology Technician with over 9 years of experience in hardware diagnostics, PC/laptop/mobile repair, custom PC builds, MikroTik networking, remote technical support, and lightweight business websites. Based in Boja, Central Java, Indonesia.
+
+- Canonical site: https://dickyaffandi.my.id/
+- CV (PDF): https://dickyaffandi.my.id/CV.pdf
+- Email: dckyaff@gmail.com
+- WhatsApp: +62 851-6261-2525 (https://wa.me/6285162612525)
+- LinkedIn: https://www.linkedin.com/in/dicky-affandi-741a89343
+- GitHub: https://github.com/dckyaff
+
+## Core Positioning & Experience Timeline (Since 2016)
+- **Feb 2025 - Present:** Information Technology Technician at PT Rehobat (Limbangan, Central Java). Daily workstation support, local servers, company website upkeep (https://rehobat.com), and multi-site hybrid networking.
+- **Jan 2026 - Present:** Freelance IT & digital services (Boja, Central Java; remote and BSB/Mijen/Semarang-Kendal on-site).
+- **Aug 2022 - Oct 2024:** Logistics administrator at PT Bumi Alam Rejeki (Samarinda, East Kalimantan).
+- **Nov 2019 - Jun 2022:** Information Technology Technician at AvanPay (Yogyakarta). Full-cycle device provisioning, LAN/Wi-Fi, helpdesk, internal web assets, and technical documentation.
+- **May 2017 - Feb 2019:** Hardware and software technician at Cruiser, Semarang Cellular Trade Center (Semarang, Central Java).
+- **Mar 2016 - Dec 2016:** IT maintenance technician at CV. Sinar Raya for KPPBC TMP A Semarang (Ministry of Finance customs office, Semarang, Central Java).
+
+## Key Metrics & Verified Credentials
+- **102 Workstations:** Maintained operational uptime across all 102 workstations at KPPBC TMP A Semarang during the 9-month 2016 contract.
+- **EF SET C2 Proficient (82/100):** Verified English proficiency certificate (https://cert.efset.org/en/cLj3jc).
+- **Cisco Networking Academy:** IT Customer Support Basics.
+- **IBM:** Information Technology Fundamentals.
+- **Google for Education:** Gemini Certified Educator (Valid 2025 - 2028).
+- **HP LIFE:** IT for Business Success; Data Science and Analytics.
+
+## Infrastructure Architecture (PT Rehobat)
+- **Core & WAN:** MikroTik core router managing WAN radio uplink and 4 segmented subnets to isolate cross-unit traffic.
+- **Distribution:** D-Link DGS-1024C 24-port Gigabit switch backed by an APC UPS battery unit.
+- **Fiber & Wireless Links:** 6 HTB fiber media converters serving operational units 1–4 alongside point-to-point (PtP) wireless radio links for remote units, warehouse/logistics, and attendance systems.
+
+## Freelance Services & Live Websites Built
+- **Services:** PC/laptop/gadget diagnostics and repair, custom PC builds, home/small-office LAN/Wi-Fi and MikroTik configuration, business website creation and maintenance, and remote troubleshooting via AnyDesk or TeamViewer.
+- **PT. Rehobat (Company profile):** https://rehobat.com
+- **Mardi Mulyo Mebel (Product catalog):** https://mardimulyomebel.com/
+- **Kedai Aleka (Cafe landing & menu):** https://kedai-aleka.vercel.app/
+
+## Currently Building
+- Agentic AI workflows for technical scripting and daily task automation.
+- Agent WebDev static deployment workflow to Cloudflare.
+- Automated UI inspection and QA using Chrome DevTools Protocol (CDP).
+- Educational IT motion-graphic content pipeline for Celah Biner (https://www.youtube.com/@celahbiner).

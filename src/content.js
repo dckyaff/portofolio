@@ -6,6 +6,7 @@ export const profile = {
   phone: '+62 851-6261-2525',
   phoneHref: 'https://wa.me/6285162612525',
   linkedin: 'https://www.linkedin.com/in/dicky-affandi-741a89343',
+  github: 'https://github.com/dckyaff',
   efset: 'https://cert.efset.org/en/cLj3jc',
   cv: '/CV.pdf',
 }
@@ -45,6 +46,7 @@ export const ui = {
   openPhoto: { en: 'View full photo', id: 'Lihat ukuran penuh' },
   downloadCv: { en: 'Download CV', id: 'Unduh CV' },
   linkedin: { en: 'LinkedIn', id: 'LinkedIn' },
+  github: { en: 'GitHub', id: 'GitHub' },
   overview: { en: 'Current scope', id: 'Ruang lingkup kerja' },
   scope: [
     {
@@ -494,6 +496,62 @@ export const services = {
       caption: {
         en: 'ID-Cooling AIO cooler paired with Zotac GeForce RTX GPU, bottom fans, and CX650 PSU.',
         id: 'Radiator AIO ID-Cooling bersama GPU Zotac GeForce RTX, kipas bawah, dan PSU CX650.',
+      },
+    },
+  ],
+}
+
+export const faq = {
+  title: { en: 'Frequently asked questions', id: 'Pertanyaan yang sering diajukan' },
+  items: [
+    {
+      q: {
+        en: 'What IT and web services does M Dicky Affandi handle?',
+        id: 'Apa saja layanan IT dan pembuatan website yang ditangani?',
+      },
+      a: {
+        en: 'Hardware and software diagnostics, PC, laptop, and mobile repair, custom PC builds, MikroTik routing and LAN/Wi-Fi setup, remote troubleshooting via AnyDesk or TeamViewer, and lightweight websites for businesses and offices.',
+        id: 'Diagnostik hardware dan software, servis PC, laptop, serta gadget, rakit PC sesuai kebutuhan, penataan MikroTik dan LAN/Wi-Fi, dukungan teknis jarak jauh via AnyDesk atau TeamViewer, serta pembuatan website profil usaha dan katalog.',
+      },
+    },
+    {
+      q: {
+        en: 'What multi-site infrastructure experience has he managed?',
+        id: 'Bagaimana pengalaman mengelola infrastruktur dan jaringan multi-lokasi?',
+      },
+      a: {
+        en: 'At PT Rehobat, he maintains daily workstations, local servers, and a hybrid network connecting a MikroTik core router, D-Link 24-port Gigabit switch, 6 HTB fiber media converters, APC UPS backup, and PtP wireless links across 4 segmented subnets.',
+        id: 'Di PT Rehobat, beliau menangani perawatan perangkat kerja harian, server lokal, serta jaringan hybrid yang menghubungkan router inti MikroTik, switch Gigabit D-Link 24-port, 6 konverter fiber HTB, UPS APC, dan koneksi wireless PtP pada 4 segmen jaringan.',
+      },
+    },
+    {
+      q: {
+        en: 'Is he available for full-time roles, remote support, or consulting?',
+        id: 'Apakah tersedia untuk kerja penuh waktu, remote, maupun proyek konsultasi?',
+      },
+      a: {
+        en: 'Yes. He is open to full-time, contract, or remote Information Technology Technician roles, as well as after-hours freelance consulting remotely or on-site in BSB, Mijen, and the Semarang-Kendal area.',
+        id: 'Ya. Tersedia untuk posisi Information Technology Technician (full-time, kontrak, maupun remote), serta proyek lepas dan konsultasi secara remote atau kunjungan on-site pada sore hari di area BSB, Mijen, dan Semarang-Kendal.',
+      },
+    },
+    {
+      q: {
+        en: 'What verified certifications and language credentials does he hold?',
+        id: 'Sertifikasi teknis dan kemampuan bahasa apa saja yang dimiliki?',
+      },
+      a: {
+        en: 'He holds verified credentials from Cisco Networking Academy, IBM, Google for Education (Gemini Certified Educator), HP LIFE, and an EF SET C2 Proficient English certificate with a score of 82/100.',
+        id: 'Memiliki sertifikasi terverifikasi dari Cisco Networking Academy, IBM, Google for Education (Gemini Certified Educator), HP LIFE, serta sertifikat Bahasa Inggris EF SET C2 Proficient dengan skor 82/100.',
+      },
+    },
+    {
+      q: {
+        en: 'How can recruiters or business clients get in touch?',
+        id: 'Bagaimana cara menghubungi untuk rekrutmen kerja atau konsultasi proyek?',
+      },
+      a: {
+        en: 'Recruiters can reach him by email at dckyaff@gmail.com or LinkedIn, while freelance IT, PC build, or website inquiries can be sent directly via WhatsApp at +62 851-6261-2525.',
+        id: 'Untuk rekrutmen kerja silakan kirim email ke dckyaff@gmail.com atau melalui LinkedIn, sedangkan konsultasi proyek layanan lepas dapat langsung dikirim via WhatsApp ke +62 851-6261-2525.',
       },
     },
   ],

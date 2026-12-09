@@ -1,5 +1,5 @@
 import './style.css'
-import { profile, ui, cases, skills, experience, education, certs, nowBuilding, services } from './content.js'
+import { profile, ui, cases, skills, experience, education, certs, nowBuilding, services, faq } from './content.js'
 import { visual, bindVisuals } from './visuals.js'
 import { initFluid } from './fluid.js'
 
@@ -409,6 +409,24 @@ function servicesSection() {
   </section>`
 }
 
+function faqSection() {
+  return `
+  <section id="faq" class="mx-auto max-w-[1120px] px-6 py-12 sm:px-8 sm:py-16" aria-labelledby="faq-title">
+    ${sectionHead('faq', t(faq.title), count(faq.items.length))}
+    <dl class="reveal divide-y divide-line border-y border-line">
+      ${faq.items
+        .map(
+          (item) => `
+      <div class="grid gap-2 py-5 sm:grid-cols-[1fr_1.45fr] sm:gap-8">
+        <dt class="text-[15px] font-semibold leading-[1.55] text-fg">${t(item.q)}</dt>
+        <dd class="text-[15px] leading-[1.65] text-fg2">${t(item.a)}</dd>
+      </div>`
+        )
+        .join('')}
+    </dl>
+  </section>`
+}
+
 function contact() {
   return `
   <footer id="contact" class="border-t border-line">
@@ -425,6 +443,7 @@ function contact() {
       <ul class="reveal mt-6 grid gap-2 sm:max-w-[480px]">
         <li><a class="link-row flex h-11 items-center justify-between rounded-lg px-3 text-fg2 hover:text-fg" href="mailto:${profile.email}"><span>${profile.email}</span>${I.out}</a></li>
         <li><a class="link-row flex h-11 items-center justify-between rounded-lg px-3 text-fg2 hover:text-fg" href="${profile.phoneHref}" target="_blank" rel="noopener noreferrer"><span><span class="text-muted">${t(ui.contact.phone)}</span> <span class="tnum">${profile.phone}</span></span>${I.out}</a></li>
+        <li><a class="link-row flex h-11 items-center justify-between rounded-lg px-3 text-fg2 hover:text-fg" href="${profile.github}" target="_blank" rel="noopener noreferrer"><span>${t(ui.github)}</span>${I.out}</a></li>
       </ul>
       <p class="mt-16 flex flex-wrap items-center gap-x-2 font-sans text-[13px] leading-[1.6] text-muted">
         <span>© 2026 ${profile.name}</span><span aria-hidden="true">·</span><span>${t(ui.place)}</span><span aria-hidden="true">·</span>
@@ -471,7 +490,7 @@ function observe() {
       }),
     { rootMargin: '-45% 0px -50% 0px' }
   )
-  ;['top', ...navItems, 'now'].forEach((id) => {
+  ;['top', ...navItems, 'now', 'faq'].forEach((id) => {
     const el = document.getElementById(id)
     if (el) sectionObs.observe(el)
   })
@@ -481,7 +500,7 @@ function render() {
   const activeId = document.activeElement?.id
   root.lang = lang
   document.getElementById('app').innerHTML =
-    header() + `<main>${hero()}${servicesSection()}${work()}${nowSection()}${experienceSection()}${certsSection()}${skillsSection()}</main>` + contact() + dock()
+    header() + `<main>${hero()}${servicesSection()}${work()}${nowSection()}${experienceSection()}${certsSection()}${skillsSection()}${faqSection()}</main>` + contact() + dock()
   bind()
   bindVisuals(firstRender)
   observe()
