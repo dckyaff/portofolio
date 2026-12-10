@@ -37,5 +37,7 @@
 - **Kedai Aleka (Cafe landing & menu):** https://kedai-aleka.vercel.app/
 
 ## Currently Building
-- Linux KVM VPS, Cloudflare DNS/Workers/Pages, SSL, automated browser QA via Chrome DevTools Protocol (CDP), and IT diagnostic runbooks.
-- Celah Biner: Short-form IT educational motion content and troubleshooting guides (https://www.youtube.com/@celahbiner, https://www.instagram.com/celahbiner/, https://www.tiktok.com/@celahbiner).
+- AI & Web Workflows: structured AI-assisted development workflows, utility scripts, and repeatable static web release pipelines.
+- Linux KVM VPS, Cloudflare Edge: managing Linux KVM VPS instances, Cloudflare Workers/Pages deployments, DNS routing, SSL certificates, and IT diagnostic runbooks.
+- Browser QA: programmatic Chrome inspection via Chrome DevTools Protocol (CDP) for desktop/mobile layout, console cleanliness, and technical SEO verification.
+- Celah Biner: IT educational motion content & troubleshooting guides (https://www.youtube.com/@celahbiner, https://www.instagram.com/celahbiner/, https://www.tiktok.com/@celahbiner).

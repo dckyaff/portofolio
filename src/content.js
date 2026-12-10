@@ -305,21 +305,45 @@ export const nowBuilding = {
   title: { en: 'Currently building', id: 'Sedang dikerjakan' },
   updated: { en: 'Updated Dec 2026', id: 'Diperbarui Des 2026' },
   lead: {
-    en: 'Server operations, edge deployment automation, and educational IT media I actively run and produce.',
-    id: 'Operasional server, otomasi rilis web, dan media edukasi IT yang sedang aktif saya kelola dan produksi.',
+    en: 'Active workflows, infrastructure ops, automated QA, and educational IT media I run right now.',
+    id: 'Alur kerja, operasional infrastruktur, pengujian otomatis, dan media edukasi IT yang sedang aktif saya jalankan.',
   },
   items: [
     {
-      area: { en: 'Infrastructure & Edge Ops', id: 'Infrastruktur & Otomasi Web' },
+      area: { en: 'Automation & Web', id: 'Otomasi & Web' },
       title: {
-        en: 'Linux KVM VPS, Cloudflare Edge & automated web workflows',
-        id: 'Linux KVM VPS, Cloudflare Edge & otomasi rilis web',
+        en: 'AI & Web Workflows',
+        id: 'AI & Web Workflows',
       },
       detail: {
-        en: 'Managing Linux KVM VPS instances, Cloudflare Workers/Pages deployments, DNS and SSL records, plus automated responsive/SEO checks via Chrome DevTools Protocol (CDP) and practical IT diagnostic runbooks.',
-        id: 'Mengelola server Linux KVM VPS, deployment Cloudflare Workers/Pages, konfigurasi DNS serta SSL, ditambah pengujian tampilan dan SEO otomatis via Chrome DevTools Protocol (CDP) beserta dokumentasi diagnostik IT.',
+        en: 'Building structured AI-assisted development workflows, utility scripts, and repeatable static web release pipelines from local build to production.',
+        id: 'Menyusun alur kerja pengembangan berbantuan AI, skrip utilitas, serta alur rilis website statis yang rapi dari pengembangan lokal hingga produksi.',
       },
-      tags: ['Linux KVM VPS', 'Cloudflare DNS & Workers', 'CDP Browser QA', 'IT Runbooks'],
+      tags: ['Agentic AI', 'Agent WebDev', 'Automation Scripts'],
+    },
+    {
+      area: { en: 'Infrastructure & Edge', id: 'Infrastruktur & Edge' },
+      title: {
+        en: 'Linux KVM VPS, Cloudflare Edge',
+        id: 'Linux KVM VPS, Cloudflare Edge',
+      },
+      detail: {
+        en: 'Managing Linux KVM VPS instances, Cloudflare Workers and Pages deployments, DNS routing, SSL certificates, and practical IT diagnostic runbooks.',
+        id: 'Mengelola server Linux KVM VPS, deployment Cloudflare Workers dan Pages, konfigurasi DNS, sertifikat SSL, serta dokumentasi diagnostik IT.',
+      },
+      tags: ['Linux KVM VPS', 'Cloudflare DNS & Workers', 'SSL / HTTPS'],
+    },
+    {
+      area: { en: 'Testing & Verification', id: 'Pengujian & Verifikasi' },
+      title: {
+        en: 'Browser QA',
+        id: 'Browser QA',
+      },
+      detail: {
+        en: 'Running programmatic Chrome inspection via Chrome DevTools Protocol (CDP) to verify desktop/mobile layouts, console cleanliness, and technical SEO.',
+        id: 'Menjalankan inspeksi Chrome otomatis melalui Chrome DevTools Protocol (CDP) untuk memeriksa tata letak desktop/mobile, kebersihan konsol, dan SEO teknis.',
+      },
+      tags: ['CDP Port 9222', 'Responsive Audit', 'SEO & Console Check'],
     },
     {
       area: { en: 'Celah Biner · IT Media', id: 'Celah Biner · Edukasi IT' },
