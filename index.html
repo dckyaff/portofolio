@@ -192,6 +192,7 @@
       }
     </script>
     <script>
+      document.documentElement.classList.add('js');
       try {
         var t = localStorage.getItem('theme');
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
@@ -199,11 +200,31 @@
         if (l === 'id' || l === 'en') document.documentElement.lang = l;
       } catch (e) {}
     </script>
+    <style>
+      html {
+        background-color: #0f1012;
+        color: #eef0f5;
+        overflow-y: scroll;
+      }
+      html[data-theme='light'] {
+        background-color: #f6f7f9;
+        color: #111827;
+      }
+      body {
+        margin: 0;
+        background-color: inherit;
+        color: inherit;
+      }
+      html.js #app > .seo-fallback {
+        display: none;
+      }
+    </style>
   </head>
   <body>
     <canvas id="fluid-bg" aria-hidden="true"></canvas>
     <div id="app">
-      <header>
+      <div class="seo-fallback">
+        <header>
         <p><strong>M Dicky Affandi</strong></p>
         <nav aria-label="Primary">
           <a href="#services">Services</a>
@@ -301,6 +322,7 @@
       <footer id="contact">
         <p>© 2026 M Dicky Affandi · Boja, Kendal, Central Java · <a href="mailto:dckyaff@gmail.com">dckyaff@gmail.com</a></p>
       </footer>
+      </div>
     </div>
     <noscript>This site renders best with JavaScript enabled. Direct CV: <a href="/CV.pdf">CV.pdf</a></noscript>
     <script type="module" src="/src/main.js"></script>

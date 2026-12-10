@@ -530,16 +530,25 @@ function observe() {
 }
 
 function render() {
+  const isInitial = firstRender
   const activeId = document.activeElement?.id
   root.lang = lang
-  document.getElementById('app').innerHTML =
+  const app = document.getElementById('app')
+  app.innerHTML =
     header() + `<main>${hero()}${servicesSection()}${work()}${nowSection()}${experienceSection()}${certsSection()}${skillsSection()}${faqSection()}</main>` + contact()
   bind()
-  bindVisuals(firstRender)
+  bindVisuals(isInitial)
   observe()
   tick()
   firstRender = false
-  if (activeId) document.getElementById(activeId)?.focus({ preventScroll: true })
+  if (isInitial) {
+    root.dataset.mounted = 'true'
+    if (location.hash.length > 1) {
+      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: 'instant' })
+    }
+  } else if (activeId) {
+    document.getElementById(activeId)?.focus({ preventScroll: true })
+  }
 }
 
 // Live clock, Western Indonesia Time
