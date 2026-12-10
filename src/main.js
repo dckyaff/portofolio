@@ -168,15 +168,12 @@ function work() {
             c.photo
               ? `
           <div class="px-5 pb-5 sm:px-6 sm:pb-6">
-            <button type="button" class="proof-card relative z-10 flex w-full cursor-pointer items-center gap-4 rounded-xl border border-line bg-raised p-3 text-left transition-colors hover:border-fg/25" data-lightbox data-src="${c.photo.src}" data-title="${t(c.photo.title)}" data-caption="${t(c.photo.caption)}">
-              <div class="proof-thumb aspect-[16/10] w-24 shrink-0 overflow-hidden rounded-lg bg-bg sm:w-32">
-                <img src="${c.photo.src}" alt="${t(c.photo.alt)}" loading="lazy" decoding="async" class="h-full w-full object-cover" />
-              </div>
+            <button type="button" class="proof-card group relative z-10 flex w-full cursor-pointer flex-col gap-3 rounded-xl border border-line bg-raised p-4 text-left transition-colors hover:border-fg/25 sm:flex-row sm:items-center sm:justify-between sm:gap-4" data-lightbox data-src="${c.photo.src}" data-title="${t(c.photo.title)}" data-caption="${t(c.photo.caption)}">
               <div class="min-w-0 flex-1">
                 <p class="text-[14px] font-semibold leading-5 text-fg">${t(c.photo.title)}</p>
-                <p class="mt-0.5 text-[13px] leading-[1.5] text-fg2">${t(c.photo.caption)}</p>
+                <p class="mt-1 text-[13px] leading-[1.55] text-fg2">${t(c.photo.caption)}</p>
               </div>
-              <span class="hidden shrink-0 items-center gap-1.5 font-sans text-[12px] font-medium text-muted sm:inline-flex">${I.expand}<span>${t(ui.openPhoto)}</span></span>
+              <span class="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-line bg-card px-3 py-1.5 font-sans text-[12px] font-medium leading-4 text-fg2 transition-colors group-hover:border-fg/20 group-hover:text-fg sm:self-center">${I.expand}<span>${t(ui.openPhoto)}</span></span>
             </button>
           </div>`
               : ''
