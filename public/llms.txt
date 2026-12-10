@@ -11,7 +11,7 @@
 
 ## Core Positioning & Experience Timeline (Since 2016)
 - **Feb 2025 - Present:** Information Technology Technician at PT Rehobat (Limbangan, Central Java). Daily workstation support, local servers, company website upkeep (https://rehobat.com), and multi-site hybrid networking.
-- **Jan 2026 - Present:** Freelance IT & digital services (Boja, Central Java; remote and BSB/Mijen/Semarang-Kendal on-site).
+- **Jan 2026 - Present:** Freelance IT & digital services for individuals, offices, small businesses, and companies (on-site in Boja, BSB, Mijen, and Semarang–Kendal, plus remote worldwide).
 - **Aug 2022 - Oct 2024:** Logistics administrator at PT Bumi Alam Rejeki (Samarinda, East Kalimantan).
 - **Nov 2019 - Jun 2022:** Information Technology Technician at AvanPay (Yogyakarta). Full-cycle device provisioning, LAN/Wi-Fi, helpdesk, internal web assets, and technical documentation.
 - **May 2017 - Feb 2019:** Hardware and software technician at Cruiser, Semarang Cellular Trade Center (Semarang, Central Java).
@@ -31,7 +31,7 @@
 - **Fiber & Wireless Links:** 6 HTB fiber media converters serving operational units 1–4 alongside point-to-point (PtP) wireless radio links for remote units, warehouse/logistics, and attendance systems.
 
 ## Freelance Services & Live Websites Built
-- **Services:** PC/laptop/gadget diagnostics and repair, custom PC builds, home/small-office LAN/Wi-Fi and MikroTik configuration, business website creation and maintenance, and remote troubleshooting via AnyDesk or TeamViewer.
+- **Services:** PC/laptop/gadget diagnostics and repair, custom PC builds, home/small-office LAN/Wi-Fi and MikroTik configuration, responsive business websites (WebP optimization, technical SEO, custom domain, DNS/Cloudflare & SSL setup), and remote troubleshooting via AnyDesk or TeamViewer.
 - **PT. Rehobat (Company profile):** https://rehobat.com
 - **Mardi Mulyo Mebel (Product catalog):** https://mardimulyomebel.com/
 - **Kedai Aleka (Cafe landing & menu):** https://kedai-aleka.vercel.app/

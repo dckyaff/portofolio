@@ -371,15 +371,15 @@ export const services = {
     id: 'Jasa IT, jaringan, dan pembuatan website',
   },
   availability: {
-    en: 'Outside regular office hours, I take on freelance projects for individuals, offices, and small businesses. Available remotely with flexible hours, or on-site during late afternoons in BSB, Mijen, and the surrounding Semarang-Kendal area.',
-    id: 'Di luar jam kerja kantor, saya menerima pengerjaan lepas untuk individu, kantor, dan pelaku usaha. Tersedia secara remote dengan jadwal fleksibel, atau kunjungan langsung (on-site) pada sore hari di area BSB, Mijen, dan sekitar Semarang-Kendal.',
+    en: 'I take on freelance projects for individuals, offices, small businesses, and companies—available on-site across Boja, BSB, Mijen, and the surrounding Semarang–Kendal area, as well as remote worldwide.',
+    id: 'Menerima proyek freelance untuk perorangan, kantor, UMKM, maupun perusahaan—tersedia secara on-site untuk area Boja, BSB, Mijen, dan sekitar Semarang–Kendal, serta remote worldwide.',
   },
   workflowLabel: { en: 'Project workflow', id: 'Alur pengerjaan' },
   workflow: {
-    en: 'Consultation & scope → build, domain & Cloudflare/VPS setup → handover & ongoing support.',
-    id: 'Konsultasi kebutuhan → pengerjaan, setup domain & Cloudflare/VPS → serah terima & dukungan.',
+    en: 'Consultation & diagnostics → repair, assembly, network, or web setup → testing, handover & ongoing support.',
+    id: 'Konsultasi & diagnostik → servis, rakit PC, jaringan, atau pembuatan web → uji kelayakan, serah terima & dukungan.',
   },
-  infraTags: ['Linux KVM VPS', 'Cloudflare DNS · Workers · Pages', 'SSL / HTTPS', 'WebP & Technical SEO'],
+  infraTags: ['Repair & Custom PC', 'LAN · Wi-Fi & MikroTik', 'Web · Domain & SSL', 'Remote Support'],
   cta: { en: 'Discuss a project on WhatsApp', id: 'Konsultasi via WhatsApp' },
   items: [
     {
@@ -406,8 +406,8 @@ export const services = {
     {
       title: { en: 'Website creation and management', id: 'Pembuatan dan pengelolaan website' },
       detail: {
-        en: 'Fast company profiles, landing pages, and product catalogs with WhatsApp and Maps integration—handled end-to-end from UI, WebP optimization, and technical SEO to Linux KVM VPS, Cloudflare DNS/Workers/Pages, and SSL setup.',
-        id: 'Pembuatan website profil usaha, landing page, dan katalog produk dengan integrasi WhatsApp dan Maps—ditangani menyeluruh mulai dari tampilan, optimasi WebP, dan SEO teknis hingga setup Linux KVM VPS, DNS/Workers/Pages Cloudflare, serta SSL.',
+        en: 'Responsive company profiles, landing pages, and product catalogs with WhatsApp and Maps integration—complete with WebP asset optimization, technical SEO, custom domain, DNS & Cloudflare setup, SSL security, and ongoing updates.',
+        id: 'Website profil usaha, landing page, dan katalog produk yang responsif dengan integrasi WhatsApp dan Maps—lengkap dengan optimasi aset WebP, SEO teknis, pengaturan custom domain, DNS & Cloudflare, keamanan SSL, serta pemeliharaan berkala.',
       },
     },
     {
