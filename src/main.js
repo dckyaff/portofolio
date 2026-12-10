@@ -5,7 +5,6 @@ import { initFluid } from './fluid.js'
 
 const root = document.documentElement
 let lang = root.lang === 'id' ? 'id' : 'en'
-let menuOpen = false
 let firstRender = true
 let currentSection = ''
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -23,9 +22,10 @@ const I = {
   download: icon('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'),
   sun: icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'),
   moon: icon('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
-  menu: icon('<path d="M4 6h16M4 12h16M4 18h16"/>'),
   close: icon('<path d="M18 6 6 18M6 6l12 12"/>'),
-  out: icon('<path d="M7 7h10v10"/><path d="M7 17 17 7"/>'),
+  out: icon('<path d="M7 7h10v10"/><path d="M7 17 17 7"/>', 'arrow-out'),
+  down: icon('<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>', 'arrow-down'),
+  chevron: icon('<path d="m6 9 6 6 6-6"/>', 'faq-chevron-ic'),
   pin: icon('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'),
   linkedin: icon('<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>'),
   message: icon('<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'),
@@ -47,41 +47,28 @@ const count = (n) => `<span data-scramble class="tnum font-mono text-[12px] lead
 function header() {
   const theme = root.dataset.theme
   return `
-  <header class="sticky top-0 z-30 border-b border-line bg-bg">
-    <div class="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-4 px-6 sm:px-8">
-      <a href="#top" class="flex min-w-0 items-baseline gap-3">
-        <span class="brand-name truncate text-[16px] leading-none">${profile.name}</span>
+  <header class="site-header sticky top-0 z-30 border-b border-line">
+    <div class="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-3 px-4 sm:h-[68px] sm:px-8">
+      <a href="#top" class="brand-link inline-flex min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5 -ml-2 transition-colors hover:bg-raised">
+        <span class="status-dot size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+        <span class="brand-name truncate text-[15px] leading-none sm:text-[16px]">${profile.name}</span>
       </a>
-      <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
-        ${navItems.map((k) => `<a class="icon-btn" href="#${k}">${t(ui.nav[k])}</a>`).join('')}
+      <nav class="nav-rail hidden lg:inline-flex" aria-label="Primary">
+        ${navItems.map((k) => `<a class="nav-pill" data-nav="${k}" href="#${k}" ${currentSection === k ? 'aria-current="true"' : ''}>${t(ui.nav[k])}</a>`).join('')}
       </nav>
-      <div class="flex items-center gap-1">
-        <button id="lang-btn" class="icon-btn font-sans font-medium" type="button" lang="${lang === 'en' ? 'id' : 'en'}" aria-label="${t(ui.lang)}">${lang === 'en' ? 'ID' : 'EN'}</button>
-        <button id="theme-btn" class="icon-btn" type="button" aria-label="${t(ui.theme)}">${theme === 'dark' ? I.sun : I.moon}</button>
-        <a class="icon-btn hidden gap-2 sm:inline-flex" href="${profile.cv}" download>${I.download}${t(ui.cv)}</a>
-        <button id="menu-btn" class="icon-btn md:hidden" type="button" aria-expanded="${menuOpen}" aria-controls="mobile-nav" aria-label="${t(ui.menu)}">${menuOpen ? I.close : I.menu}</button>
+      <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <button id="lang-btn" class="lang-switch" type="button" lang="${lang === 'en' ? 'id' : 'en'}" aria-label="${t(ui.lang)}" title="${t(ui.lang)}">
+          <span class="lang-seg ${lang === 'en' ? 'is-on' : ''}">EN</span>
+          <span class="lang-seg ${lang === 'id' ? 'is-on' : ''}">ID</span>
+        </button>
+        <button id="theme-btn" class="ctrl-btn" type="button" aria-label="${t(ui.theme)}" title="${t(ui.theme)}">${theme === 'dark' ? I.sun : I.moon}</button>
+        <a class="ctrl-cv" href="${profile.cv}" download title="${t(ui.downloadCv)}">${I.download}<span>${t(ui.cv)}</span></a>
       </div>
     </div>
-    <nav id="mobile-nav" class="${menuOpen ? '' : 'hidden'} border-t border-line px-6 py-2 md:hidden" aria-label="Mobile">
-      ${navItems.map((k) => `<a class="flex h-11 items-center text-fg2" href="#${k}">${t(ui.nav[k])}</a>`).join('')}
-      <a class="flex h-11 items-center text-fg2" href="${profile.cv}" download>${t(ui.downloadCv)}</a>
+    <nav class="nav-strip mx-auto flex max-w-[1120px] items-center gap-1.5 overflow-x-auto border-t border-line px-4 py-2 sm:px-8 lg:hidden" aria-label="Mobile Primary">
+      ${navItems.map((k) => `<a class="nav-pill nav-pill-sm shrink-0" data-nav="${k}" href="#${k}" ${currentSection === k ? 'aria-current="true"' : ''}>${t(ui.nav[k])}</a>`).join('')}
     </nav>
   </header>`
-}
-
-function dock() {
-  return `
-  <nav class="dock" aria-label="Sections">
-    ${navItems
-      .map(
-        (k) =>
-          `<a class="dock-link ${k === 'contact' ? 'hidden sm:inline-flex' : ''}" data-dock="${k}" href="#${k}" ${currentSection === k ? 'aria-current="true"' : ''}>${t(ui.dock[k])}</a>`
-      )
-      .join('')}
-    <span class="mx-1 h-5 w-px bg-line" aria-hidden="true"></span>
-    <button type="button" class="dock-btn" data-copy aria-label="${t(ui.copyEmail)}" title="${t(ui.copyEmail)} (C)"><span class="copy-ic">${I.copy}</span></button>
-    <a class="dock-btn" href="${profile.cv}" download aria-label="${t(ui.downloadCv)}" title="${t(ui.downloadCv)} (R)">${I.download}</a>
-  </nav>`
 }
 
 function hero() {
@@ -91,7 +78,7 @@ function hero() {
     <div class="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
       <div class="${rise}">
         <p class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[14px] font-medium leading-[1.65] text-fg2">
-          <span class="flex items-center gap-2"><span class="size-2 shrink-0 rounded-full bg-accent"></span>${t(ui.status)}</span>
+          <span class="flex items-center gap-2"><span class="status-dot size-2 shrink-0 rounded-full bg-accent"></span>${t(ui.status)}</span>
         </p>
         <h1 class="max-w-[22ch] text-[clamp(2rem,3.8vw,3.05rem)] font-semibold leading-[1.12]">${t(ui.h1)}</h1>
         <p class="mt-6 max-w-[38rem] text-[16px] leading-[1.65] text-fg2 sm:text-[18px]">${t(ui.sub)}</p>
@@ -104,6 +91,9 @@ function hero() {
           <a class="btn btn-secondary" href="${profile.cv}" download>
             ${I.download}${t(ui.downloadCv)}
             <span class="keycap hidden text-muted sm:inline-flex" aria-hidden="true">R</span>
+          </a>
+          <a class="btn btn-accent" href="#services">
+            <span>${t(ui.servicesJump)}</span>${I.down}
           </a>
         </div>
         <p id="copy-status" class="sr-only" aria-live="polite"></p>
@@ -154,7 +144,7 @@ function work() {
           <p class="mt-4 text-[15px] leading-[1.65] text-fg2">${t(c.summary)}</p>
           ${
             c.site
-              ? `<a class="site-pill mt-5 self-start" href="${c.site.href}" target="_blank" rel="noopener noreferrer" aria-label="${t(c.site.aria)}"><span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span><span>${c.site.label}</span>${I.out}</a>`
+              ? `<a class="site-pill mt-5 self-start" href="${c.site.href}" target="_blank" rel="noopener noreferrer" aria-label="${t(c.site.aria)}"><span class="status-dot size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span><span>${c.site.label}</span>${I.out}</a>`
               : ''
           }
           <div class="mt-6 border-t border-line pt-4 lg:mt-auto">
@@ -222,11 +212,11 @@ function experienceSection() {
   return `
   <section id="experience" class="mx-auto max-w-[1120px] px-6 py-12 sm:px-8 sm:py-16" aria-labelledby="experience-title">
     ${sectionHead('experience', t(ui.experience.title))}
-    <ol class="reveal divide-y divide-line border-y border-line">
+    <ol class="divide-y divide-line border-y border-line">
       ${experience
         .map(
-          (e) => `
-      <li class="link-row grid gap-1 py-5 sm:grid-cols-[200px_1fr_220px] sm:gap-6">
+          (e, i) => `
+      <li class="reveal link-row grid gap-1 py-5 sm:grid-cols-[200px_1fr_220px] sm:gap-6" style="--d:${i * 40}ms">
         <p class="tnum font-mono text-[13px] leading-6 text-fg2">${localizeMonths(e.period.replace('now', now))}</p>
         <div>
           <p class="text-[16px] font-medium leading-[1.5]">${t(e.role)}</p>
@@ -282,7 +272,7 @@ function nowSection() {
         <p class="mt-2 max-w-[44rem] text-[15px] leading-[1.6] text-fg2">${t(nowBuilding.lead)}</p>
       </div>
       <p class="inline-flex shrink-0 items-center gap-2 tnum font-mono text-[12px] leading-4 text-muted">
-        <span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+        <span class="status-dot size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
         <span>${t(nowBuilding.updated)}</span>
       </p>
     </div>
@@ -298,13 +288,21 @@ function nowSection() {
         <h3 class="mt-3 text-[16px] font-semibold leading-[1.45] text-fg">${t(item.title)}</h3>
         <p class="mt-2 text-[14px] leading-[1.6] text-fg2">${t(item.detail)}</p>
         ${
+          item.tags?.length
+            ? `
+        <ul class="mt-auto flex flex-wrap gap-1.5 pt-4">
+          ${item.tags.map((tag) => `<li class="rounded-md border border-line bg-raised px-2 py-0.5 font-mono text-[11px] leading-4 text-fg2">${tag}</li>`).join('')}
+        </ul>`
+            : ''
+        }
+        ${
           item.links?.length
             ? `
-        <div class="relative z-10 mt-auto flex flex-wrap items-center gap-x-5 gap-y-1 pt-4">
+        <div class="relative z-10 mt-auto flex flex-wrap items-center gap-2 pt-4">
           ${item.links
             .map(
               (l) => `
-          <a class="inline-flex h-8 items-center gap-1.5 text-[14px] font-medium leading-5 text-accent-text hover:underline" href="${l.href}" target="_blank" rel="noopener noreferrer" aria-label="${l.label} — ${t(item.area)}">
+          <a class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-raised px-3 text-[13px] font-medium leading-5 text-fg transition-colors hover:border-accent/45 hover:text-accent-text" href="${l.href}" target="_blank" rel="noopener noreferrer" aria-label="${l.label} — ${t(item.area)}">
             <span>${l.label}</span>${I.out}
           </a>`
             )
@@ -326,11 +324,18 @@ function servicesSection() {
       <div class="grid gap-8 lg:grid-cols-[1fr_1.45fr] lg:gap-12">
         <div class="flex flex-col">
           <p class="inline-flex items-center gap-2 font-sans text-[13px] font-medium text-fg2">
-            <span class="size-2 shrink-0 rounded-full bg-accent"></span>
+            <span class="status-dot size-2 shrink-0 rounded-full bg-accent"></span>
             <span>${t(services.badge)}</span>
           </p>
           <h2 id="services-title" class="mt-4 text-[28px] font-semibold leading-[1.18] sm:text-[34px]">${t(services.title)}</h2>
           <p class="mt-4 text-[15px] leading-[1.65] text-fg2">${t(services.availability)}</p>
+          <div class="mt-6 rounded-xl border border-line bg-raised/70 p-4">
+            <p class="font-mono text-[11px] font-medium uppercase tracking-wider text-muted">${t(services.workflowLabel)}</p>
+            <p class="mt-1.5 text-[13px] leading-[1.6] text-fg2">${t(services.workflow)}</p>
+            <ul class="mt-3 flex flex-wrap gap-1.5">
+              ${services.infraTags.map((tag) => `<li class="rounded-md border border-line bg-card px-2 py-0.5 font-mono text-[11px] leading-4 text-fg2">${tag}</li>`).join('')}
+            </ul>
+          </div>
           <div class="mt-6 lg:mt-auto lg:pt-6">
             <a class="relative z-10 btn btn-primary" href="${profile.phoneHref}" target="_blank" rel="noopener noreferrer">
               ${I.message}<span>${t(services.cta)}</span>${I.out}
@@ -341,7 +346,7 @@ function servicesSection() {
           ${services.items
             .map(
               (item, i) => `
-          <li class="grid gap-1 py-4 sm:grid-cols-[36px_1fr] sm:gap-4 ${i === 0 ? 'lg:pt-0' : ''} ${i === services.items.length - 1 ? 'pb-0' : ''}">
+          <li class="reveal grid gap-1 py-4 sm:grid-cols-[36px_1fr] sm:gap-4 ${i === 0 ? 'lg:pt-0' : ''} ${i === services.items.length - 1 ? 'pb-0' : ''}" style="--d:${i * 40}ms">
             <span data-scramble class="tnum font-mono text-[12px] leading-6 text-muted">${String(i + 1).padStart(2, '0')}</span>
             <div>
               <h3 class="text-[16px] font-semibold leading-6 text-fg">${t(item.title)}</h3>
@@ -379,27 +384,34 @@ function servicesSection() {
             <h3 class="text-[16px] font-semibold text-fg">${t(services.websitesHeading)}</h3>
             <span data-scramble class="tnum font-mono text-[12px] leading-4 text-muted">${String(services.websites.length).padStart(2, '0')}</span>
           </div>
-          <ul class="relative z-10 divide-y divide-line overflow-hidden rounded-xl border border-line bg-raised">
+          <div class="relative z-10 grid grid-cols-1 gap-4 md:grid-cols-3">
             ${services.websites
               .map(
                 (w) => `
-            <li>
-              <a class="web-row flex flex-col gap-3 p-4 text-left sm:flex-row sm:items-center sm:justify-between sm:px-5" href="${w.href}" target="_blank" rel="noopener noreferrer">
-                <div class="min-w-0">
-                  <p class="font-mono text-[12px] leading-4 text-muted">${t(w.type)}</p>
-                  <p class="mt-1 text-[14px] font-semibold leading-5 text-fg">${w.title}</p>
-                  <p class="mt-1 text-[13px] leading-[1.55] text-fg2">${t(w.detail)}</p>
+            <article class="web-card flex flex-col overflow-hidden rounded-xl border border-line bg-raised">
+              <button type="button" class="proof-card group relative block aspect-[16/10] w-full cursor-pointer overflow-hidden border-b border-line bg-bg text-left" data-lightbox data-src="${w.src}" data-title="${w.title}" data-caption="${t(w.detail)}" aria-label="${t(ui.previewSite)}: ${w.title}">
+                <img src="${w.src}" alt="${t(w.alt)}" loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]" />
+                <span class="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md border border-white/15 bg-black/70 px-2 py-1 font-sans text-[11px] font-medium text-white backdrop-blur-xs transition-opacity group-hover:bg-black/85">${I.expand}</span>
+              </button>
+              <div class="flex flex-1 flex-col p-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[12px] leading-4 text-muted">${t(w.type)}</span>
+                  <a class="inline-flex shrink-0 items-center gap-1.5 rounded-md px-1.5 py-0.5 -mr-1.5 font-mono text-[12px] font-medium leading-4 text-accent-text transition-colors hover:bg-accent/10 hover:underline" href="${w.href}" target="_blank" rel="noopener noreferrer" aria-label="${t(ui.visitSite)}: ${w.title}">
+                    <span class="status-dot size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                    <span>${w.label}</span>
+                    ${I.out}
+                  </a>
                 </div>
-                <span class="inline-flex shrink-0 items-center gap-2 self-start font-mono text-[12px] font-medium leading-4 text-accent-text sm:self-center">
-                  <span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-                  <span>${w.label}</span>
-                  ${I.out}
-                </span>
-              </a>
-            </li>`
+                <h4 class="mt-2 text-[15px] font-semibold leading-5 text-fg"><a class="transition-colors hover:text-accent-text" href="${w.href}" target="_blank" rel="noopener noreferrer">${w.title}</a></h4>
+                <p class="mt-1.5 text-[13px] leading-[1.55] text-fg2">${t(w.detail)}</p>
+                <ul class="mt-auto flex flex-wrap gap-1.5 pt-3.5">
+                  ${w.stack.map((s) => `<li class="rounded-md border border-line bg-card px-2 py-0.5 font-mono text-[11px] leading-4 text-muted">${s}</li>`).join('')}
+                </ul>
+              </div>
+            </article>`
               )
               .join('')}
-          </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -410,24 +422,27 @@ function faqSection() {
   return `
   <section id="faq" class="mx-auto max-w-[1120px] px-6 py-12 sm:px-8 sm:py-16" aria-labelledby="faq-title">
     ${sectionHead('faq', t(faq.title), count(faq.items.length))}
-    <dl class="reveal divide-y divide-line border-y border-line">
+    <div class="reveal divide-y divide-line border-y border-line">
       ${faq.items
         .map(
-          (item) => `
-      <div class="grid gap-2 py-5 sm:grid-cols-[1fr_1.45fr] sm:gap-8">
-        <dt class="text-[15px] font-semibold leading-[1.55] text-fg">${t(item.q)}</dt>
-        <dd class="text-[15px] leading-[1.65] text-fg2">${t(item.a)}</dd>
-      </div>`
+          (item, i) => `
+      <details class="faq-item group" ${i === 0 ? 'open' : ''}>
+        <summary class="faq-summary flex cursor-pointer items-center justify-between gap-4 py-4 text-[15px] font-semibold leading-[1.5] text-fg sm:py-5">
+          <span>${t(item.q)}</span>
+          <span class="faq-chevron inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-line bg-card text-fg2 transition-colors group-hover:border-fg/25 group-hover:text-fg">${I.chevron}</span>
+        </summary>
+        <div class="pb-5 pr-10 text-[15px] leading-[1.65] text-fg2">${t(item.a)}</div>
+      </details>`
         )
         .join('')}
-    </dl>
+    </div>
   </section>`
 }
 
 function contact() {
   return `
   <footer id="contact" class="border-t border-line">
-    <div class="mx-auto max-w-[1120px] px-6 pb-32 pt-16 sm:px-8 sm:pb-36 sm:pt-24">
+    <div class="mx-auto max-w-[1120px] px-6 py-16 sm:px-8 sm:py-24">
       <h2 class="reveal max-w-[24ch] text-[28px] font-semibold leading-[1.18] sm:text-[34px]">${t(ui.contact.lead)}</h2>
       <div class="reveal mt-8 flex flex-wrap items-center gap-3">
         <button data-copy class="btn btn-primary" type="button">
@@ -473,12 +488,33 @@ function observe() {
     items.forEach((el) => revealObs.observe(el))
   }
 
-  const setActive = (id) => {
+  const NAV_MAP = {
+    services: 'services',
+    work: 'work',
+    now: 'work',
+    experience: 'experience',
+    certs: 'certs',
+    skills: 'skills',
+    faq: 'skills',
+    contact: 'contact',
+  }
+  const setActive = (rawId) => {
+    const id = NAV_MAP[rawId] || ''
     currentSection = id
-    document.querySelectorAll('[data-dock]').forEach((a) => {
-      if (a.dataset.dock === id) a.setAttribute('aria-current', 'true')
+    document.querySelectorAll('[data-nav]').forEach((a) => {
+      if (a.dataset.nav === id) a.setAttribute('aria-current', 'true')
       else a.removeAttribute('aria-current')
     })
+    if (id && window.innerWidth < 1024) {
+      const strip = document.querySelector('.nav-strip')
+      const pill = strip?.querySelector(`[data-nav="${id}"]`)
+      if (strip && pill) {
+        strip.scrollTo({
+          left: Math.max(0, pill.offsetLeft - (strip.clientWidth - pill.offsetWidth) / 2),
+          behavior: reduceMotion ? 'auto' : 'smooth',
+        })
+      }
+    }
   }
   sectionObs = new IntersectionObserver(
     (entries) =>
@@ -497,7 +533,7 @@ function render() {
   const activeId = document.activeElement?.id
   root.lang = lang
   document.getElementById('app').innerHTML =
-    header() + `<main>${hero()}${servicesSection()}${work()}${nowSection()}${experienceSection()}${certsSection()}${skillsSection()}${faqSection()}</main>` + contact() + dock()
+    header() + `<main>${hero()}${servicesSection()}${work()}${nowSection()}${experienceSection()}${certsSection()}${skillsSection()}${faqSection()}</main>` + contact()
   bind()
   bindVisuals(firstRender)
   observe()
@@ -558,19 +594,6 @@ function bind() {
     try { localStorage.setItem('theme', root.dataset.theme) } catch {}
     render()
   })
-  document.getElementById('menu-btn').addEventListener('click', () => {
-    menuOpen = !menuOpen
-    render()
-  })
-  document.querySelectorAll('#mobile-nav a').forEach((a) =>
-    a.addEventListener('click', () => {
-      menuOpen = false
-      document.getElementById('mobile-nav').classList.add('hidden')
-      const b = document.getElementById('menu-btn')
-      b.setAttribute('aria-expanded', 'false')
-      b.innerHTML = I.menu
-    })
-  )
   document.querySelectorAll('[data-lightbox]').forEach((btn) =>
     btn.addEventListener('click', () => {
       if (btn.dataset.proofIdx !== undefined) openProofLightbox(Number(btn.dataset.proofIdx))
@@ -591,7 +614,7 @@ lightbox.innerHTML = `
     <button id="lightbox-close" type="button" class="icon-btn shrink-0" aria-label="Close">${I.close}</button>
   </div>
   <div class="flex h-[48vh] items-center justify-center bg-bg p-3 sm:h-[62vh] sm:p-4">
-    <img id="lightbox-img" src="" alt="" class="max-h-full w-auto max-w-full rounded-lg object-contain" />
+    <img id="lightbox-img" alt="" class="max-h-full w-auto max-w-full rounded-lg object-contain" />
   </div>
   <div class="flex flex-col gap-3 border-t border-line px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
     <p id="lightbox-caption" class="text-[13px] leading-[1.55] text-fg2 sm:text-[14px] sm:leading-[1.6]"></p>
@@ -641,12 +664,20 @@ function stepProof(delta) {
 
 document.getElementById('lightbox-prev').addEventListener('click', () => stepProof(-1))
 document.getElementById('lightbox-next').addEventListener('click', () => stepProof(1))
-document.getElementById('lightbox-close').addEventListener('click', () => lightbox.close())
-lightbox.addEventListener('close', () => {
+function clearLightboxImg() {
   proofIdx = -1
+  document.getElementById('lightbox-img')?.removeAttribute('src')
+}
+document.getElementById('lightbox-close').addEventListener('click', () => {
+  lightbox.close()
+  clearLightboxImg()
 })
+lightbox.addEventListener('close', clearLightboxImg)
 lightbox.addEventListener('click', (e) => {
-  if (e.target === lightbox) lightbox.close()
+  if (e.target === lightbox) {
+    lightbox.close()
+    clearLightboxImg()
+  }
 })
 
 // Cursor spotlight: feed pointer position to the hovered card

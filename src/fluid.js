@@ -697,10 +697,18 @@ export function initFluid(canvas) {
     }
   }
 
+  function triggerAmbientSweep() {
+    const c1 = samplePalette(0.25).map((v) => v * 0.46)
+    const c2 = samplePalette(1.65).map((v) => v * 0.38)
+    splat(0.28, 0.74, 185, -90, c1)
+    splat(0.72, 0.36, -155, 105, c2)
+  }
+
   document.addEventListener('visibilitychange', onVisibility)
   motionQuery.addEventListener('change', onMotionChange)
 
   if (!document.hidden) {
+    triggerAmbientSweep()
     rafId = requestAnimationFrame(frame)
   }
 

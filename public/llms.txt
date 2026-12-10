@@ -37,7 +37,5 @@
 - **Kedai Aleka (Cafe landing & menu):** https://kedai-aleka.vercel.app/
 
 ## Currently Building
-- Agentic AI workflows for technical scripting and daily task automation.
-- Agent WebDev static deployment workflow to Cloudflare.
-- Automated UI inspection and QA using Chrome DevTools Protocol (CDP).
-- Educational IT motion-graphic content pipeline for Celah Biner (https://www.youtube.com/@celahbiner).
+- Linux KVM VPS, Cloudflare DNS/Workers/Pages, SSL, automated browser QA via Chrome DevTools Protocol (CDP), and IT diagnostic runbooks.
+- Celah Biner: Short-form IT educational motion content and troubleshooting guides (https://www.youtube.com/@celahbiner, https://www.instagram.com/celahbiner/, https://www.tiktok.com/@celahbiner).

@@ -51,7 +51,12 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 116px;
+}
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 84px;
+  }
 }
 
 body {
@@ -141,6 +146,15 @@ h1 {
 }
 .btn-secondary:hover {
   border-color: color-mix(in srgb, var(--fg) 24%, transparent);
+}
+.btn-accent {
+  background: color-mix(in srgb, var(--accent) 10%, var(--card));
+  color: var(--accent-text);
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--line));
+}
+.btn-accent:hover {
+  background: color-mix(in srgb, var(--accent) 18%, var(--card));
+  border-color: color-mix(in srgb, var(--accent) 58%, transparent);
 }
 
 .icon-btn {
@@ -256,71 +270,195 @@ h1 {
   .icon-btn,
   .link-row,
   .site-pill,
-  .web-row {
+  .web-card,
+  .nav-pill,
+  .lang-switch,
+  .ctrl-btn,
+  .ctrl-cv {
     transition: none;
   }
 }
 
 
 @layer components {
-  /* Floating dock */
-  .dock {
-    position: fixed;
-    bottom: max(16px, env(safe-area-inset-bottom));
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 40;
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    padding: 6px;
-    border-radius: 9999px;
-    border: 1px solid var(--line);
-    background: color-mix(in srgb, var(--bg) 72%, transparent);
+  /* Sticky tactile header & pill navigation */
+  .site-header {
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-    max-width: calc(100vw - 16px);
   }
-  [data-theme='light'] .dock {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  .nav-rail {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 9999px;
+    border: 1px solid var(--line);
+    background: var(--card);
   }
-  .dock-link,
-  .dock-btn {
+  .nav-pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     height: 36px;
+    padding: 0 14px;
     border-radius: 9999px;
+    border: 1px solid transparent;
+    font-size: 13.5px;
+    font-weight: 500;
     color: var(--fg2);
-    font-size: 13px;
-    line-height: 16px;
-    white-space: nowrap;
     cursor: pointer;
-    transition-property: color, background-color;
-    transition-duration: 150ms;
-    transition-timing-function: var(--ease-out);
+    white-space: nowrap;
+    transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
   }
-  .dock-link {
-    padding: 0 7px;
+  .nav-pill-sm {
+    height: 36px;
+    padding: 0 13px;
+    border-color: var(--line);
+    background: var(--card);
+    font-size: 13px;
   }
-  @media (min-width: 640px) {
-    .dock-link {
-      padding: 0 10px;
-    }
-  }
-  .dock-btn {
-    width: 36px;
-  }
-  .dock-link:hover,
-  .dock-btn:hover {
-    color: var(--fg);
-    background: color-mix(in srgb, var(--fg) 8%, transparent);
-  }
-  .dock-link[aria-current='true'] {
+  .nav-pill:hover {
     color: var(--fg);
     background: var(--raised);
+    border-color: color-mix(in srgb, var(--fg) 14%, transparent);
+  }
+  .nav-pill[aria-current='true'] {
+    color: var(--fg);
+    background: var(--raised);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 10%, transparent);
+  }
+  .nav-strip {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .nav-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 40px;
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--fg) 14%, var(--line));
+    background: var(--card);
+    cursor: pointer;
+    transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+  }
+  .lang-switch:hover {
+    border-color: color-mix(in srgb, var(--fg) 28%, transparent);
+  }
+  .lang-seg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    min-width: 30px;
+    padding: 0 8px;
+    border-radius: 7px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+  }
+  .lang-seg.is-on {
+    background: var(--raised);
+    color: var(--fg);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 10%, transparent);
+  }
+  .ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    width: 40px;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--fg) 14%, var(--line));
+    background: var(--card);
+    color: var(--fg2);
+    cursor: pointer;
+    transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+  }
+  .ctrl-btn:hover {
+    color: var(--fg);
+    background: var(--raised);
+    border-color: color-mix(in srgb, var(--fg) 28%, transparent);
+  }
+  .ctrl-cv {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 13px;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
+    background: color-mix(in srgb, var(--accent) 12%, var(--card));
+    color: var(--accent-text);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+  }
+  .ctrl-cv:hover {
+    background: color-mix(in srgb, var(--accent) 20%, var(--card));
+    border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  }
+  .ctrl-cv:active {
+    transform: scale(0.98);
+  }
+
+  /* Live availability breathing dot */
+  @keyframes status-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 42%, transparent);
+    }
+    50% {
+      opacity: 0.72;
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 0%, transparent);
+    }
+  }
+  .status-dot {
+    animation: status-pulse 2.8s ease-in-out infinite;
+  }
+
+  /* Micro-glide arrows, card borders & FAQ accordion */
+  .arrow-out,
+  .arrow-down,
+  .faq-chevron-ic {
+    transition: transform 150ms var(--ease-out);
+  }
+  a:hover .arrow-out,
+  button:hover .arrow-out,
+  a:focus-visible .arrow-out,
+  button:focus-visible .arrow-out {
+    transform: translate(2px, -2px);
+  }
+  a:hover .arrow-down,
+  a:focus-visible .arrow-down {
+    transform: translateY(2px);
+  }
+  .web-card {
+    transition: border-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+  }
+  .web-card:hover {
+    border-color: color-mix(in srgb, var(--fg) 22%, transparent);
+  }
+  .faq-summary {
+    list-style: none;
+  }
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item[open] .faq-chevron-ic {
+    transform: rotate(180deg);
   }
 
   /* Cursor spotlight and border highlight, neutral tint */
@@ -359,16 +497,18 @@ h1 {
   /* Scroll reveal */
   .reveal {
     opacity: 0;
-    transform: translateY(12px);
-    filter: blur(6px);
-    transition-property: opacity, transform, filter;
-    transition-duration: 500ms;
+    transform: translateY(10px);
+    clip-path: inset(0 0 10% 0);
+    filter: blur(4px);
+    transition-property: opacity, transform, clip-path, filter;
+    transition-duration: 520ms;
     transition-timing-function: var(--ease-out);
     transition-delay: var(--d, 0ms);
   }
   .reveal.in {
     opacity: 1;
     transform: none;
+    clip-path: inset(-4px);
     filter: none;
   }
 
@@ -494,7 +634,16 @@ h1 {
   .reveal {
     opacity: 1;
     transform: none;
+    clip-path: none;
     filter: none;
+    transition: none;
+  }
+  .status-dot {
+    animation: none;
+  }
+  .arrow-out,
+  .arrow-down,
+  .faq-chevron-ic {
     transition: none;
   }
   .svc-panel:not([hidden]) .svc-step {

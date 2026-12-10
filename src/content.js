@@ -44,6 +44,9 @@ export const ui = {
   prev: { en: 'Previous photo', id: 'Foto sebelumnya' },
   next: { en: 'Next photo', id: 'Foto berikutnya' },
   openPhoto: { en: 'View full photo', id: 'Lihat ukuran penuh' },
+  servicesJump: { en: 'IT & web services', id: 'Layanan IT & web' },
+  previewSite: { en: 'Preview screenshot', id: 'Pratinjau tampilan' },
+  visitSite: { en: 'Visit live site', id: 'Kunjungi situs' },
   downloadCv: { en: 'Download CV', id: 'Unduh CV' },
   linkedin: { en: 'LinkedIn', id: 'LinkedIn' },
   github: { en: 'GitHub', id: 'GitHub' },
@@ -97,14 +100,6 @@ export const ui = {
   },
   clock: { en: 'WIB (UTC+7)', id: 'WIB (UTC+7)' },
   shortcuts: { en: 'Shortcuts', id: 'Pintasan' },
-  dock: {
-    services: { en: 'Services', id: 'Layanan' },
-    work: { en: 'Work', id: 'Kasus' },
-    experience: { en: 'Exp', id: 'Karier' },
-    certs: { en: 'Certs', id: 'Sertif' },
-    skills: { en: 'Skills', id: 'Skill' },
-    contact: { en: 'Contact', id: 'Kontak' },
-  },
 }
 
 export const cases = [
@@ -270,8 +265,8 @@ export const skills = [
   {
     title: { en: 'Operations and web', id: 'Operasional dan web' },
     items: {
-      en: ['ERP operations', 'Inventory and logistics records', 'Technical documentation', 'Website creation & upkeep'],
-      id: ['Operasional ERP', 'Pencatatan inventaris dan logistik', 'Dokumentasi teknis', 'Pembuatan & pemeliharaan website'],
+      en: ['ERP operations', 'Linux KVM VPS & Cloudflare DNS', 'Inventory and logistics records', 'Technical documentation', 'Website creation & upkeep'],
+      id: ['Operasional ERP', 'Linux KVM VPS & DNS Cloudflare', 'Pencatatan inventaris dan logistik', 'Dokumentasi teknis', 'Pembuatan & pemeliharaan website'],
     },
   },
   {
@@ -310,52 +305,31 @@ export const nowBuilding = {
   title: { en: 'Currently building', id: 'Sedang dikerjakan' },
   updated: { en: 'Updated Dec 2026', id: 'Diperbarui Des 2026' },
   lead: {
-    en: 'Active workflows, automation tools, and technical experiments I am building right now.',
-    id: 'Alur kerja, otomasi, dan eksperimen teknis yang sedang saya bangun saat ini.',
+    en: 'Server operations, edge deployment automation, and educational IT media I actively run and produce.',
+    id: 'Operasional server, otomasi rilis web, dan media edukasi IT yang sedang aktif saya kelola dan produksi.',
   },
   items: [
     {
-      area: { en: 'AI Workflows', id: 'Alur Kerja AI' },
+      area: { en: 'Infrastructure & Edge Ops', id: 'Infrastruktur & Otomasi Web' },
       title: {
-        en: 'Agentic AI & productivity automation',
-        id: 'Otomasi tugas & alur kerja agen AI',
+        en: 'Linux KVM VPS, Cloudflare Edge & automated web workflows',
+        id: 'Linux KVM VPS, Cloudflare Edge & otomasi rilis web',
       },
       detail: {
-        en: 'Building structured AI-assisted development workflows and multi-step task automation to speed up utility scripts, technical notes, and daily troubleshooting.',
-        id: 'Menyusun alur kerja pengembangan berbantuan AI dan otomasi multi-agen untuk mempercepat pembuatan skrip utilitas, dokumentasi teknis, dan troubleshooting harian.',
+        en: 'Managing Linux KVM VPS instances, Cloudflare Workers/Pages deployments, DNS and SSL records, plus automated responsive/SEO checks via Chrome DevTools Protocol (CDP) and practical IT diagnostic runbooks.',
+        id: 'Mengelola server Linux KVM VPS, deployment Cloudflare Workers/Pages, konfigurasi DNS serta SSL, ditambah pengujian tampilan dan SEO otomatis via Chrome DevTools Protocol (CDP) beserta dokumentasi diagnostik IT.',
       },
+      tags: ['Linux KVM VPS', 'Cloudflare DNS & Workers', 'CDP Browser QA', 'IT Runbooks'],
     },
     {
-      area: { en: 'Web Workflow', id: 'Alur Kerja Web' },
+      area: { en: 'Celah Biner · IT Media', id: 'Celah Biner · Edukasi IT' },
       title: {
-        en: 'Agent WebDev & static deployment',
-        id: 'Agent WebDev & alur rilis web statis',
+        en: 'IT educational motion content & troubleshooting guides',
+        id: 'Konten edukasi visual IT & panduan diagnostik praktis',
       },
       detail: {
-        en: 'Refining an agent-assisted workflow for building, copy-auditing, and deploying static websites to Cloudflare, including the setup behind this portfolio.',
-        id: 'Mengembangkan alur kerja pembuatan, audit teks, dan deployment website statis ke Cloudflare, termasuk sistem yang mengelola portofolio ini.',
-      },
-    },
-    {
-      area: { en: 'Browser QA', id: 'QA Browser' },
-      title: {
-        en: 'Automated browser inspection via CDP',
-        id: 'Inspeksi & pengujian browser otomatis via CDP',
-      },
-      detail: {
-        en: 'Running programmatic Chrome inspection and UI verification through the Chrome DevTools Protocol to catch responsive layout issues and console errors early.',
-        id: 'Menjalankan otomatisasi inspeksi Chrome dan verifikasi tampilan melalui Chrome DevTools Protocol untuk memeriksa tata letak desktop/mobile dan error konsol.',
-      },
-    },
-    {
-      area: { en: 'Celah Biner', id: 'Celah Biner' },
-      title: {
-        en: 'Short-form IT educational video pipeline',
-        id: 'Produksi video edukasi IT & komputasi',
-      },
-      detail: {
-        en: 'Developing an AI-assisted motion-graphic workflow for Celah Biner to turn hardware, networking, and computing concepts into concise visual explainers.',
-        id: 'Merancang alur produksi video motion-graphic berbantuan AI untuk kanal Celah Biner agar topik perangkat keras, jaringan, dan komputasi lebih mudah dipahami.',
+        en: 'Producing short-form motion-graphic videos on Celah Biner (@celahbiner) that break down PC hardware internals, networking fundamentals, and everyday system diagnostics into clear visual explainers.',
+        id: 'Memproduksi video motion-graphic singkat di kanal Celah Biner (@celahbiner) yang membedah cara kerja hardware PC, dasar jaringan, dan langkah diagnostik sistem nyata agar mudah dipahami.',
       },
       links: [
         { label: 'YouTube', href: 'https://www.youtube.com/@celahbiner' },
@@ -376,6 +350,12 @@ export const services = {
     en: 'Outside regular office hours, I take on freelance projects for individuals, offices, and small businesses. Available remotely with flexible hours, or on-site during late afternoons in BSB, Mijen, and the surrounding Semarang-Kendal area.',
     id: 'Di luar jam kerja kantor, saya menerima pengerjaan lepas untuk individu, kantor, dan pelaku usaha. Tersedia secara remote dengan jadwal fleksibel, atau kunjungan langsung (on-site) pada sore hari di area BSB, Mijen, dan sekitar Semarang-Kendal.',
   },
+  workflowLabel: { en: 'Project workflow', id: 'Alur pengerjaan' },
+  workflow: {
+    en: 'Consultation & scope → build, domain & Cloudflare/VPS setup → handover & ongoing support.',
+    id: 'Konsultasi kebutuhan → pengerjaan, setup domain & Cloudflare/VPS → serah terima & dukungan.',
+  },
+  infraTags: ['Linux KVM VPS', 'Cloudflare DNS · Workers · Pages', 'SSL / HTTPS', 'WebP & Technical SEO'],
   cta: { en: 'Discuss a project on WhatsApp', id: 'Konsultasi via WhatsApp' },
   items: [
     {
@@ -402,8 +382,8 @@ export const services = {
     {
       title: { en: 'Website creation and management', id: 'Pembuatan dan pengelolaan website' },
       detail: {
-        en: 'Clean, fast company profiles, landing pages, and product catalogs with WhatsApp and Google Maps integration, plus ongoing updates.',
-        id: 'Pembuatan website profil usaha, landing page, dan katalog produk yang ringan dengan tombol pesan ke WhatsApp dan Google Maps, beserta pemeliharaan rutin.',
+        en: 'Fast company profiles, landing pages, and product catalogs with WhatsApp and Maps integration—handled end-to-end from UI, WebP optimization, and technical SEO to Linux KVM VPS, Cloudflare DNS/Workers/Pages, and SSL setup.',
+        id: 'Pembuatan website profil usaha, landing page, dan katalog produk dengan integrasi WhatsApp dan Maps—ditangani menyeluruh mulai dari tampilan, optimasi WebP, dan SEO teknis hingga setup Linux KVM VPS, DNS/Workers/Pages Cloudflare, serta SSL.',
       },
     },
     {
@@ -421,32 +401,50 @@ export const services = {
     {
       label: 'rehobat',
       href: 'https://rehobat.com',
+      src: '/proof/web-rehobat.webp',
+      alt: {
+        en: 'PT. Rehobat corporate website homepage preview',
+        id: 'Pratinjau halaman utama website profil PT. Rehobat',
+      },
       type: { en: 'Company profile', id: 'Profil perusahaan' },
       title: 'PT. Rehobat — Farming & Agriculture',
       detail: {
         en: 'Bilingual (ID/EN) corporate profile covering poultry and agriculture business units, CSR overview, and direct contact.',
         id: 'Profil korporat dwibahasa (ID/EN) berisi informasi unit peternakan dan agrikultur, tata kelola, serta kontak langsung.',
       },
+      stack: ['Custom Architecture', 'Linux Server & DNS', 'Bilingual · SEO'],
     },
     {
       label: 'mardimulyomebel',
       href: 'https://mardimulyomebel.com/',
+      src: '/proof/web-mardimulyo.webp',
+      alt: {
+        en: 'Mardi Mulyo Mebel furniture catalog website preview',
+        id: 'Pratinjau halaman katalog website Mardi Mulyo Mebel',
+      },
       type: { en: 'Product catalog', id: 'Katalog produk' },
       title: 'Mardi Mulyo Mebel',
       detail: {
         en: 'Furniture and household catalog showcasing carved teak pieces, customer reviews, and direct WhatsApp ordering inquiries.',
         id: 'Website katalog mebel kayu jati ukir dan perabot rumah tangga dengan ulasan pelanggan serta tombol pemesanan via WhatsApp.',
       },
+      stack: ['WordPress', 'Domain & SSL', 'WhatsApp Catalog'],
     },
     {
       label: 'kedaialeka',
       href: 'https://kedai-aleka.vercel.app/',
+      src: '/proof/web-kedaialeka.webp',
+      alt: {
+        en: 'Kedai Aleka cafe landing page and menu preview',
+        id: 'Pratinjau website profil dan menu Kedai Aleka',
+      },
       type: { en: 'Cafe landing & menu', id: 'Profil kedai & menu' },
       title: 'Kedai Aleka',
       detail: {
         en: 'Cafe and eatery website featuring a categorized menu, signature picks, opening hours, and direct WhatsApp ordering.',
         id: 'Website kedai kopi dan makan dengan daftar menu terkategori, menu andalan, jam buka, serta pemesanan langsung via WhatsApp.',
       },
+      stack: ['Static Web', 'Edge Deploy', 'Menu & WhatsApp'],
     },
   ],
   proof: [
