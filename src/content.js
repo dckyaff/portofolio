@@ -12,7 +12,6 @@ export const profile = {
 }
 
 export const ui = {
-  role: { en: 'Information Technology Technician', id: 'Information Technology Technician' },
   nav: {
     services: { en: 'Services', id: 'Layanan' },
     work: { en: 'Work', id: 'Studi Kasus' },
@@ -21,7 +20,6 @@ export const ui = {
     skills: { en: 'Skills', id: 'Keahlian' },
     contact: { en: 'Contact', id: 'Kontak' },
   },
-  menu: { en: 'Menu', id: 'Menu' },
   cv: { en: 'CV', id: 'CV' },
   theme: { en: 'Switch theme', id: 'Ganti tema' },
   lang: { en: 'Bahasa Indonesia', id: 'English' },
@@ -29,14 +27,14 @@ export const ui = {
     en: 'Open to remote and on-site Information Technology Technician roles',
     id: 'Tersedia untuk posisi Information Technology Technician (remote maupun on-site)',
   },
-  place: { en: 'Boja, Central Java', id: 'Boja, Jawa Tengah' },
+  place: { en: 'Boja, Kendal, Central Java', id: 'Boja, Kendal, Jawa Tengah' },
   h1: {
     en: 'Information Technology Technician',
     id: 'Information Technology Technician',
   },
   sub: {
-    en: 'Over 9 years of hands-on experience in PC, laptop, and gadget repair, custom builds, software troubleshooting, network setup, and remote technical support.',
-    id: 'Berpengalaman lebih dari 9 tahun menangani perbaikan PC, laptop, dan gadget, rakit PC, troubleshooting software, penataan jaringan, serta dukungan teknis jarak jauh.',
+    en: 'Over 9 years of hands-on experience (since 2016) in PC, laptop, and gadget repair, custom builds, software troubleshooting, network setup, and remote technical support.',
+    id: 'Lebih dari 9 tahun pengalaman praktis (sejak 2016) menangani perbaikan PC, laptop, dan gadget, rakit PC, penataan jaringan, troubleshooting sistem, serta dukungan teknis jarak jauh.',
   },
   copyEmail: { en: 'Copy email', id: 'Salin email' },
   copied: { en: 'Copied', id: 'Tersalin' },
@@ -62,8 +60,8 @@ export const ui = {
     {
       title: { en: 'Remote support & operations', id: 'Dukungan remote & operasional' },
       detail: {
-        en: 'Remote desktop diagnostics, OS and software fixes, system optimization, and technical documentation.',
-        id: 'Diagnostik remote desktop, perbaikan error OS dan software, optimasi sistem, serta dokumentasi teknis.',
+        en: 'End-user helpdesk, remote desktop support, workstation provisioning, system updates, and technical documentation.',
+        id: 'Dukungan pengguna harian (helpdesk), kendali jarak jauh, penyiapan perangkat kerja, pemeliharaan sistem, dan dokumentasi teknis.',
       },
     },
     {
@@ -280,10 +278,10 @@ export const skills = [
 
 export const experience = [
   { period: 'Feb 2025 - now', role: { en: 'Information Technology Technician', id: 'Information Technology Technician' }, org: 'PT Rehobat', place: { en: 'Limbangan, Central Java', id: 'Limbangan, Jawa Tengah' } },
-  { period: 'Jan 2026 - now', role: { en: 'Freelance IT and digital services', id: 'Layanan IT dan digital freelance' }, org: 'Hometech Mart', place: { en: 'Boja, Central Java', id: 'Boja, Jawa Tengah' } },
+  { period: 'Jan 2026 - now', role: { en: 'Freelance IT and digital services', id: 'Layanan IT dan digital freelance' }, org: 'Hometech Mart', place: { en: 'Boja, Kendal, Central Java', id: 'Boja, Kendal, Jawa Tengah' } },
   { period: 'Aug 2022 - Oct 2024', role: { en: 'Logistics administrator', id: 'Administrator logistik' }, org: 'PT Bumi Alam Rejeki', place: { en: 'Samarinda, East Kalimantan', id: 'Samarinda, Kalimantan Timur' } },
-  { period: 'Nov 2019 - Jun 2022', role: { en: 'Information Technology Technician', id: 'Information Technology Technician' }, org: 'AvanPay', place: { en: 'Yogyakarta', id: 'Yogyakarta' } },
-  { period: 'May 2017 - Feb 2019', role: { en: 'Hardware and software technician', id: 'Teknisi perangkat keras dan lunak' }, org: 'Cruiser, Semarang Cellular Trade Center', place: { en: 'Semarang, Central Java', id: 'Semarang, Jawa Tengah' } },
+  { period: 'Nov 2019 - Jun 2022', role: { en: 'Information Technology Technician', id: 'Information Technology Technician' }, org: 'AvanPay', place: { en: 'Bantul, Yogyakarta', id: 'Bantul, Yogyakarta' } },
+  { period: 'May 2017 - Feb 2019', role: { en: 'Hardware and software technician', id: 'Teknisi perangkat keras dan lunak' }, org: 'Cruiser, Semarang Cellular Trade Center B3', place: { en: 'Semarang, Central Java', id: 'Semarang, Jawa Tengah' } },
   { period: 'Mar 2016 - Dec 2016', role: { en: 'IT maintenance technician', id: 'Teknisi pemeliharaan IT' }, org: 'CV. Sinar Raya, KPPBC TMP A Semarang', place: { en: 'Semarang, Central Java', id: 'Semarang, Jawa Tengah' } },
 ]
 
@@ -293,12 +291,12 @@ export const education = [
 ]
 
 export const certs = [
-  { name: 'EF SET English Certificate', issuer: 'EF SET', detail: { en: 'C2 Proficient, 82/100', id: 'C2 Proficient, 82/100' }, link: 'https://cert.efset.org/en/cLj3jc' },
-  { name: 'Gemini Certified Educator', issuer: 'Google for Education', detail: { en: 'Valid 2025 - 2028', id: 'Berlaku 2025 - 2028' }, link: 'https://edu.google.accredible.com/547f1802-d512-4d9e-b152-dae6ed0eb4c1' },
-  { name: 'IT Customer Support Basics', issuer: 'Cisco Networking Academy', link: 'https://www.credly.com/badges/302d5dae-6327-4712-91bf-9f93e7365db8' },
-  { name: 'Information Technology Fundamentals', issuer: 'IBM', link: 'https://www.credly.com/badges/3c08c3f8-b82e-45bb-a94c-ef988de3ded6' },
-  { name: 'IT for Business Success', issuer: 'HP LIFE', link: 'https://www.life-global.org/certificate/fb9af6df-cc9b-420b-a9c6-d8088cbbe805' },
-  { name: 'Data Science and Analytics', issuer: 'HP LIFE', link: 'https://www.life-global.org/certificate/0c85edc0-5996-40ca-8988-aa25e5dfc716' },
+  { name: 'EF SET English Certificate', issuer: 'EF SET', detail: { en: 'C2 Proficient, 82/100 (Nov 2026)', id: 'C2 Proficient, 82/100 (Nov 2026)' }, link: 'https://cert.efset.org/en/cLj3jc' },
+  { name: 'Gemini Certified Educator', issuer: 'Google for Education', detail: { en: 'Valid Sep 2025 - Sep 2028', id: 'Berlaku Sep 2025 - Sep 2028' }, link: 'https://edu.google.accredible.com/547f1802-d512-4d9e-b152-dae6ed0eb4c1' },
+  { name: 'IT Customer Support Basics', issuer: 'Cisco Networking Academy', detail: { en: 'Nov 2026', id: 'Nov 2026' }, link: 'https://www.credly.com/badges/302d5dae-6327-4712-91bf-9f93e7365db8' },
+  { name: 'Information Technology Fundamentals', issuer: 'IBM', detail: { en: 'Nov 2026', id: 'Nov 2026' }, link: 'https://www.credly.com/badges/3c08c3f8-b82e-45bb-a94c-ef988de3ded6' },
+  { name: 'IT for Business Success', issuer: 'HP LIFE', detail: { en: 'Nov 2026', id: 'Nov 2026' }, link: 'https://www.life-global.org/certificate/fb9af6df-cc9b-420b-a9c6-d8088cbbe805' },
+  { name: 'Data Science and Analytics', issuer: 'HP LIFE', detail: { en: 'Nov 2026', id: 'Nov 2026' }, link: 'https://www.life-global.org/certificate/0c85edc0-5996-40ca-8988-aa25e5dfc716' },
 ]
 
 export const nowBuilding = {
@@ -313,7 +311,7 @@ export const nowBuilding = {
       area: { en: 'Automation & Web', id: 'Otomasi & Web' },
       title: {
         en: 'AI & Web Workflows',
-        id: 'AI & Web Workflows',
+        id: 'Alur Kerja AI & Web',
       },
       detail: {
         en: 'Building structured AI-assisted development workflows, utility scripts, and repeatable static web release pipelines from local build to production.',
@@ -325,7 +323,7 @@ export const nowBuilding = {
       area: { en: 'Infrastructure & Edge', id: 'Infrastruktur & Edge' },
       title: {
         en: 'Linux KVM VPS, Cloudflare Edge',
-        id: 'Linux KVM VPS, Cloudflare Edge',
+        id: 'Server Linux KVM VPS & Cloudflare Edge',
       },
       detail: {
         en: 'Managing Linux KVM VPS instances, Cloudflare Workers and Pages deployments, DNS routing, SSL certificates, and practical IT diagnostic runbooks.',
@@ -337,7 +335,7 @@ export const nowBuilding = {
       area: { en: 'Testing & Verification', id: 'Pengujian & Verifikasi' },
       title: {
         en: 'Browser QA',
-        id: 'Browser QA',
+        id: 'Pengujian Browser Otomatis',
       },
       detail: {
         en: 'Running programmatic Chrome inspection via Chrome DevTools Protocol (CDP) to verify desktop/mobile layouts, console cleanliness, and technical SEO.',
@@ -371,8 +369,8 @@ export const services = {
     id: 'Jasa IT, jaringan, dan pembuatan website',
   },
   availability: {
-    en: 'I take on freelance projects for individuals, offices, small businesses, and companies—available on-site across Boja, BSB, Mijen, and the surrounding Semarang–Kendal area, as well as remote worldwide.',
-    id: 'Menerima proyek freelance untuk perorangan, kantor, UMKM, maupun perusahaan—tersedia secara on-site untuk area Boja, BSB, Mijen, dan sekitar Semarang–Kendal, serta remote worldwide.',
+    en: 'I take on freelance projects for individuals, offices, small businesses, and companies, available on-site across Boja, BSB, Mijen, and the surrounding Semarang–Kendal area, as well as remote worldwide.',
+    id: 'Menerima proyek freelance untuk perorangan, kantor, UMKM, maupun perusahaan. Tersedia layanan on-site untuk area Boja, BSB, Mijen, dan sekitar Semarang–Kendal, serta dukungan jarak jauh (remote) untuk klien dari mana saja.',
   },
   workflowLabel: { en: 'Project workflow', id: 'Alur pengerjaan' },
   workflow: {
@@ -406,8 +404,8 @@ export const services = {
     {
       title: { en: 'Website creation and management', id: 'Pembuatan dan pengelolaan website' },
       detail: {
-        en: 'Responsive company profiles, landing pages, and product catalogs with WhatsApp and Maps integration—complete with WebP asset optimization, technical SEO, custom domain, DNS & Cloudflare setup, SSL security, and ongoing updates.',
-        id: 'Website profil usaha, landing page, dan katalog produk yang responsif dengan integrasi WhatsApp dan Maps—lengkap dengan optimasi aset WebP, SEO teknis, pengaturan custom domain, DNS & Cloudflare, keamanan SSL, serta pemeliharaan berkala.',
+        en: 'Responsive company profiles, landing pages, and product catalogs with WhatsApp and Maps integration, complete with WebP asset optimization, technical SEO, custom domain, DNS & Cloudflare setup, SSL security, and ongoing updates.',
+        id: 'Website profil usaha, landing page, dan katalog produk yang responsif dengan integrasi WhatsApp dan Maps, lengkap dengan optimasi aset WebP, SEO teknis, pengaturan custom domain, DNS & Cloudflare, keamanan SSL, serta pemeliharaan berkala.',
       },
     },
     {
@@ -427,11 +425,11 @@ export const services = {
       href: 'https://rehobat.com',
       src: '/proof/web-rehobat.webp',
       alt: {
-        en: 'PT. Rehobat corporate website homepage preview',
-        id: 'Pratinjau halaman utama website profil PT. Rehobat',
+        en: 'PT Rehobat corporate website homepage preview',
+        id: 'Pratinjau halaman utama website profil PT Rehobat',
       },
       type: { en: 'Company profile', id: 'Profil perusahaan' },
-      title: 'PT. Rehobat — Farming & Agriculture',
+      title: 'PT Rehobat, Farming & Agriculture',
       detail: {
         en: 'Bilingual (ID/EN) corporate profile covering poultry and agriculture business units, CSR overview, and direct contact.',
         id: 'Profil korporat dwibahasa (ID/EN) berisi informasi unit peternakan dan agrikultur, tata kelola, serta kontak langsung.',
@@ -528,42 +526,42 @@ export const faq = {
   items: [
     {
       q: {
-        en: 'What IT and web services does M Dicky Affandi handle?',
+        en: 'What IT and web services do you handle?',
         id: 'Apa saja layanan IT dan pembuatan website yang ditangani?',
       },
       a: {
-        en: 'Hardware and software diagnostics, PC, laptop, and mobile repair, custom PC builds, MikroTik routing and LAN/Wi-Fi setup, remote troubleshooting via AnyDesk or TeamViewer, and lightweight websites for businesses and offices.',
-        id: 'Diagnostik hardware dan software, servis PC, laptop, serta gadget, rakit PC sesuai kebutuhan, penataan MikroTik dan LAN/Wi-Fi, dukungan teknis jarak jauh via AnyDesk atau TeamViewer, serta pembuatan website profil usaha dan katalog.',
+        en: 'I handle hardware and software diagnostics, PC, laptop, and mobile repair, custom PC builds, MikroTik routing and LAN/Wi-Fi setup, remote troubleshooting via AnyDesk or TeamViewer, and responsive websites for businesses and offices.',
+        id: 'Saya menangani diagnostik hardware dan software, servis PC, laptop, serta gadget, rakit PC sesuai kebutuhan, penataan MikroTik dan LAN/Wi-Fi, dukungan teknis jarak jauh via AnyDesk atau TeamViewer, serta pembuatan website profil usaha dan katalog.',
       },
     },
     {
       q: {
-        en: 'What multi-site infrastructure experience has he managed?',
+        en: 'What multi-site infrastructure experience have you managed?',
         id: 'Bagaimana pengalaman mengelola infrastruktur dan jaringan multi-lokasi?',
       },
       a: {
-        en: 'At PT Rehobat, he maintains daily workstations, local servers, and a hybrid network connecting a MikroTik core router, D-Link 24-port Gigabit switch, 6 HTB fiber media converters, APC UPS backup, and PtP wireless links across 4 segmented subnets.',
-        id: 'Di PT Rehobat, beliau menangani perawatan perangkat kerja harian, server lokal, serta jaringan hybrid yang menghubungkan router inti MikroTik, switch Gigabit D-Link 24-port, 6 konverter fiber HTB, UPS APC, dan koneksi wireless PtP pada 4 segmen jaringan.',
+        en: 'At PT Rehobat, I maintain daily workstations, local servers, and a hybrid network connecting a MikroTik core router, D-Link 24-port Gigabit switch, 6 HTB fiber media converters, APC UPS backup, and PtP wireless links across 4 segmented subnets.',
+        id: 'Di PT Rehobat, saya menangani perawatan perangkat kerja harian, server lokal, serta jaringan hybrid yang menghubungkan router inti MikroTik, switch Gigabit D-Link 24-port, 6 konverter fiber HTB, UPS APC, dan koneksi wireless PtP pada 4 segmen jaringan.',
       },
     },
     {
       q: {
-        en: 'Is he available for full-time roles, remote support, or consulting?',
-        id: 'Apakah tersedia untuk kerja penuh waktu, remote, maupun proyek konsultasi?',
+        en: 'Are you available for full-time roles, remote support, or freelance projects?',
+        id: 'Apakah tersedia untuk kerja penuh waktu, remote, maupun proyek freelance?',
       },
       a: {
-        en: 'Yes. He is open to full-time, contract, or remote Information Technology Technician roles, as well as after-hours freelance consulting remotely or on-site in BSB, Mijen, and the Semarang-Kendal area.',
-        id: 'Ya. Tersedia untuk posisi Information Technology Technician (full-time, kontrak, maupun remote), serta proyek lepas dan konsultasi secara remote atau kunjungan on-site pada sore hari di area BSB, Mijen, dan Semarang-Kendal.',
+        en: 'Yes. I am open to full-time, contract, or remote Information Technology Technician roles, as well as freelance projects on-site across Boja, BSB, Mijen, and the surrounding Semarang–Kendal area or remotely.',
+        id: 'Ya. Saya terbuka untuk posisi Information Technology Technician (full-time, kontrak, maupun remote), serta menerima proyek freelance on-site untuk area Boja, BSB, Mijen, dan sekitar Semarang–Kendal maupun dukungan jarak jauh (remote).',
       },
     },
     {
       q: {
-        en: 'What verified certifications and language credentials does he hold?',
+        en: 'What verified certifications and language credentials do you hold?',
         id: 'Sertifikasi teknis dan kemampuan bahasa apa saja yang dimiliki?',
       },
       a: {
-        en: 'He holds verified credentials from Cisco Networking Academy, IBM, Google for Education (Gemini Certified Educator), HP LIFE, and an EF SET C2 Proficient English certificate with a score of 82/100.',
-        id: 'Memiliki sertifikasi terverifikasi dari Cisco Networking Academy, IBM, Google for Education (Gemini Certified Educator), HP LIFE, serta sertifikat Bahasa Inggris EF SET C2 Proficient dengan skor 82/100.',
+        en: 'I hold verified credentials from Cisco Networking Academy, IBM, Google for Education (Gemini Certified Educator), HP LIFE, and an EF SET C2 Proficient English certificate with a score of 82/100.',
+        id: 'Saya memiliki sertifikasi terverifikasi dari Cisco Networking Academy, IBM, Google for Education (Gemini Certified Educator), HP LIFE, serta sertifikat Bahasa Inggris EF SET C2 Proficient dengan skor 82/100.',
       },
     },
     {
@@ -572,8 +570,8 @@ export const faq = {
         id: 'Bagaimana cara menghubungi untuk rekrutmen kerja atau konsultasi proyek?',
       },
       a: {
-        en: 'Recruiters can reach him by email at dckyaff@gmail.com or LinkedIn, while freelance IT, PC build, or website inquiries can be sent directly via WhatsApp at +62 851-6261-2525.',
-        id: 'Untuk rekrutmen kerja silakan kirim email ke dckyaff@gmail.com atau melalui LinkedIn, sedangkan konsultasi proyek layanan lepas dapat langsung dikirim via WhatsApp ke +62 851-6261-2525.',
+        en: 'For job opportunities, feel free to reach me by email at dckyaff@gmail.com or LinkedIn. For freelance IT, custom PC, or website inquiries, send a message directly on WhatsApp at +62 851-6261-2525.',
+        id: 'Untuk rekrutmen kerja silakan kirim email ke dckyaff@gmail.com atau melalui LinkedIn, sedangkan konsultasi layanan IT, rakit PC, maupun pembuatan website dapat langsung dikirim via WhatsApp ke +62 851-6261-2525.',
       },
     },
   ],

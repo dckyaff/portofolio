@@ -1,6 +1,6 @@
-# M Dicky Affandi
+# Muhamad Dicky Affandi (M Dicky Affandi)
 
-> Information Technology Technician with over 9 years of experience in hardware diagnostics, PC/laptop/mobile repair, custom PC builds, MikroTik networking, remote technical support, and lightweight business websites. Based in Boja, Central Java, Indonesia.
+> Information Technology Technician with over 9 years of hands-on experience (since 2016) in hardware diagnostics, PC/laptop/mobile repair, custom PC builds, MikroTik networking, remote technical support, and responsive business websites. Based in Boja, Kendal, Central Java, Indonesia.
 
 - Canonical site: https://dickyaffandi.my.id/
 - CV (PDF): https://dickyaffandi.my.id/CV.pdf
@@ -11,19 +11,19 @@
 
 ## Core Positioning & Experience Timeline (Since 2016)
 - **Feb 2025 - Present:** Information Technology Technician at PT Rehobat (Limbangan, Central Java). Daily workstation support, local servers, company website upkeep (https://rehobat.com), and multi-site hybrid networking.
-- **Jan 2026 - Present:** Freelance IT & digital services for individuals, offices, small businesses, and companies (on-site in Boja, BSB, Mijen, and Semarang–Kendal, plus remote worldwide).
+- **Jan 2026 - Present:** Freelance IT & digital services, Hometech Mart (Boja, Kendal, Central Java; on-site across Boja, BSB, Mijen, Semarang–Kendal, and remote worldwide).
 - **Aug 2022 - Oct 2024:** Logistics administrator at PT Bumi Alam Rejeki (Samarinda, East Kalimantan).
-- **Nov 2019 - Jun 2022:** Information Technology Technician at AvanPay (Yogyakarta). Full-cycle device provisioning, LAN/Wi-Fi, helpdesk, internal web assets, and technical documentation.
-- **May 2017 - Feb 2019:** Hardware and software technician at Cruiser, Semarang Cellular Trade Center (Semarang, Central Java).
+- **Nov 2019 - Jun 2022:** Information Technology Technician at AvanPay (Bantul, Yogyakarta). Full-cycle device provisioning, LAN/Wi-Fi, helpdesk, internal web assets, and technical documentation.
+- **May 2017 - Feb 2019:** Hardware and software technician at Cruiser, Semarang Cellular Trade Center B3 (Semarang, Central Java).
 - **Mar 2016 - Dec 2016:** IT maintenance technician at CV. Sinar Raya for KPPBC TMP A Semarang (Ministry of Finance customs office, Semarang, Central Java).
 
 ## Key Metrics & Verified Credentials
 - **102 Workstations:** Maintained operational uptime across all 102 workstations at KPPBC TMP A Semarang during the 9-month 2016 contract.
-- **EF SET C2 Proficient (82/100):** Verified English proficiency certificate (https://cert.efset.org/en/cLj3jc).
-- **Cisco Networking Academy:** IT Customer Support Basics.
-- **IBM:** Information Technology Fundamentals.
-- **Google for Education:** Gemini Certified Educator (Valid 2025 - 2028).
-- **HP LIFE:** IT for Business Success; Data Science and Analytics.
+- **EF SET C2 Proficient (82/100, Nov 2026):** Verified English proficiency certificate (https://cert.efset.org/en/cLj3jc).
+- **Cisco Networking Academy (Nov 2026):** IT Customer Support Basics.
+- **IBM (Nov 2026):** Information Technology Fundamentals.
+- **Google for Education:** Gemini Certified Educator (Valid Sep 2025 - Sep 2028).
+- **HP LIFE (Nov 2026):** IT for Business Success; Data Science and Analytics.
 
 ## Infrastructure Architecture (PT Rehobat)
 - **Core & WAN:** MikroTik core router managing WAN radio uplink and 4 segmented subnets to isolate cross-unit traffic.
@@ -32,7 +32,7 @@
 
 ## Freelance Services & Live Websites Built
 - **Services:** PC/laptop/gadget diagnostics and repair, custom PC builds, home/small-office LAN/Wi-Fi and MikroTik configuration, responsive business websites (WebP optimization, technical SEO, custom domain, DNS/Cloudflare & SSL setup), and remote troubleshooting via AnyDesk or TeamViewer.
-- **PT. Rehobat (Company profile):** https://rehobat.com
+- **PT Rehobat (Company profile):** https://rehobat.com
 - **Mardi Mulyo Mebel (Product catalog):** https://mardimulyomebel.com/
 - **Kedai Aleka (Cafe landing & menu):** https://kedai-aleka.vercel.app/
 

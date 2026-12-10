@@ -302,7 +302,7 @@ function nowSection() {
           ${item.links
             .map(
               (l) => `
-          <a class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-raised px-3 text-[13px] font-medium leading-5 text-fg transition-colors hover:border-accent/45 hover:text-accent-text" href="${l.href}" target="_blank" rel="noopener noreferrer" aria-label="${l.label} — ${t(item.area)}">
+          <a class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-raised px-3 text-[13px] font-medium leading-5 text-fg transition-colors hover:border-accent/45 hover:text-accent-text" href="${l.href}" target="_blank" rel="noopener noreferrer" aria-label="${l.label}, ${t(item.area)}">
             <span>${l.label}</span>${I.out}
           </a>`
             )
