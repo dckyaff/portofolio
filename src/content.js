@@ -98,7 +98,8 @@ export const ui = {
   },
   clock: { en: 'WIB (UTC+7)', id: 'WIB (UTC+7)' },
   shortcuts: { en: 'Shortcuts', id: 'Pintasan' },
-  introSub: { en: 'IT Infrastructure & Web', id: 'IT Infrastructure & Web' },
+  introSub: { en: 'IT Infrastructure & Web', id: 'Infrastruktur IT & Web' },
+  enterIntro: { en: 'Explore Portfolio', id: 'Jelajahi Portofolio' },
   skipIntro: { en: 'Skip', id: 'Lewati' },
   skipIntroAria: { en: 'Skip intro animation', id: 'Lewati animasi pembuka' },
 }

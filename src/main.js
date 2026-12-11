@@ -32,6 +32,7 @@ const I = {
   expand: icon('<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>'),
   prev: icon('<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>'),
   next: icon('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'),
+  enterArrow: icon('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>', 'intro-enter-ic'),
 }
 
 const navItems = ['services', 'work', 'experience', 'certs', 'skills', 'contact']
@@ -74,17 +75,17 @@ function header() {
 }
 
 function hero() {
-  const rise = firstRender ? 'rise' : ''
+  const hs = (n, cls = '') => (firstRender ? `class="hero-step ${cls}" style="--hs:${n}"` : `class="${cls}"`)
   return `
   <section id="top" class="mx-auto max-w-[1120px] px-6 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-16 lg:pt-20">
     <div class="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
-      <div class="${rise}">
-        <p class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[14px] font-medium leading-[1.65] text-fg2">
+      <div>
+        <p ${hs(0, 'mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[14px] font-medium leading-[1.65] text-fg2')}>
           <span class="flex items-center gap-2"><span class="status-dot size-2 shrink-0 rounded-full bg-accent"></span>${t(ui.status)}</span>
         </p>
-        <h1 class="max-w-[22ch] text-[clamp(2rem,3.8vw,3.05rem)] font-semibold leading-[1.12]">${t(ui.h1)}</h1>
-        <p class="mt-6 max-w-[38rem] text-[16px] leading-[1.65] text-fg2 sm:text-[18px]">${t(ui.sub)}</p>
-        <div class="mt-8 flex flex-wrap gap-3">
+        <h1 ${hs(1, 'max-w-[22ch] text-[clamp(2rem,3.8vw,3.05rem)] font-semibold leading-[1.12]')}>${t(ui.h1)}</h1>
+        <p ${hs(2, 'mt-6 max-w-[38rem] text-[16px] leading-[1.65] text-fg2 sm:text-[18px]')}>${t(ui.sub)}</p>
+        <div ${hs(3, 'mt-8 flex flex-wrap gap-3')}>
           <button id="copy-btn" data-copy class="btn btn-primary" type="button">
             <span class="copy-ic">${I.copy}</span>
             <span class="copy-label">${t(ui.copyEmail)}</span>
@@ -99,27 +100,27 @@ function hero() {
           </a>
         </div>
         <p id="copy-status" class="sr-only" aria-live="polite"></p>
-        <p class="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 font-sans text-[14px] leading-[1.65] text-muted">
+        <p ${hs(4, 'mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 font-sans text-[14px] leading-[1.65] text-muted')}>
           <span class="inline-flex items-center gap-1.5">${I.pin}<span>${t(ui.place)}</span></span><span aria-hidden="true">·</span>
           <span><span id="clock" class="tnum font-mono text-[13px] text-fg2">--:--:--</span> <span class="text-[13px]">${t(ui.clock)}</span></span><span aria-hidden="true">·</span>
           <a class="inline-flex items-center gap-1.5 text-fg2 transition-colors hover:text-fg" href="${profile.linkedin}" target="_blank" rel="noopener noreferrer">${I.linkedin}<span>${t(ui.linkedin)}</span>${I.out}</a>
         </p>
       </div>
 
-      <aside class="spot ${rise} ${firstRender ? 'rise-2' : ''} rounded-2xl border border-line bg-card p-6" aria-label="${t(ui.overview)}">
+      <aside ${hs(2, 'spot rounded-2xl border border-line bg-card p-6')} aria-label="${t(ui.overview)}">
         <p class="mb-4 font-sans text-[13px] font-medium text-muted">${t(ui.overview)}</p>
         <dl class="divide-y divide-line">
           ${ui.scope
             .map(
               (item, i) => `
-          <div class="py-4 ${i === 0 ? 'pt-0' : ''}">
+          <div ${hs(i + 3, `py-4 ${i === 0 ? 'pt-0' : ''}`)}>
             <dt class="text-[15px] font-semibold leading-6 text-fg">${t(item.title)}</dt>
             <dd class="mt-1 text-[14px] leading-[1.6] text-fg2">${t(item.detail)}</dd>
           </div>`
             )
             .join('')}
         </dl>
-        <div class="border-t border-line pt-4">
+        <div ${hs(6, 'border-t border-line pt-4')}>
           <p class="mb-3 font-sans text-[13px] font-medium text-muted">${t(ui.env)}</p>
           <ul class="flex flex-wrap gap-2">
             ${ui.envTags.map((x) => `<li class="rounded-md bg-raised px-2.5 py-1 font-sans text-[13px] font-medium leading-4 text-fg2">${x}</li>`).join('')}
@@ -765,21 +766,30 @@ function markIntroSeen() {
 
 function runIntroIfNeeded() {
   if (reduceMotion || hasSeenIntro()) {
-    root.classList.remove('intro-pending', 'intro-active')
+    root.classList.remove('intro-pending', 'intro-active', 'intro-waiting', 'intro-revealing')
     return
   }
 
-  root.classList.add('intro-active')
+  root.classList.add('intro-active', 'intro-waiting')
   const introEl = document.createElement('div')
   introEl.id = 'intro'
   introEl.className = 'intro-root'
   introEl.setAttribute('role', 'region')
   introEl.setAttribute('aria-label', 'Intro')
   introEl.innerHTML = `
-    <div class="intro-curtain">
+    <div class="intro-shutter intro-shutter--top" aria-hidden="true"></div>
+    <div class="intro-shutter intro-shutter--bottom" aria-hidden="true"></div>
+    <div class="intro-center">
       <div class="intro-meta" aria-hidden="true">
-        <div class="intro-track"><div class="intro-bar"></div></div>
         <p class="intro-sub">${t(ui.introSub)}</p>
+        <div class="intro-track"><div class="intro-bar"></div></div>
+      </div>
+      <div class="intro-cta-wrap">
+        <span class="intro-pulse-ring" aria-hidden="true"></span>
+        <button id="intro-enter" type="button" class="intro-enter">
+          <span>${t(ui.enterIntro)}</span>
+          ${I.enterArrow}
+        </button>
       </div>
       <button id="intro-skip" type="button" class="intro-skip" aria-label="${t(ui.skipIntroAria)}">${t(ui.skipIntro)}</button>
     </div>
@@ -793,61 +803,130 @@ function runIntroIfNeeded() {
   document.body.appendChild(introEl)
   root.classList.remove('intro-pending')
 
+  let readyTimer = 0
+  let autoTimer = 0
   let liftTimer = 0
   let doneTimer = 0
+  let stage2Started = false
   let finished = false
-
-  const escHandler = (e) => {
-    if (e.key === 'Escape') skipIntro()
-  }
-  document.addEventListener('keydown', escHandler)
-
-  const cleanup = () => {
-    clearTimeout(liftTimer)
-    clearTimeout(doneTimer)
-    document.removeEventListener('keydown', escHandler)
-    root.classList.remove('intro-active', 'intro-pending')
-  }
+  let touchStartX = 0
+  let touchStartY = 0
 
   const finishIntro = () => {
     if (finished) return
     finished = true
     markIntroSeen()
-    cleanup()
+    clearAll()
+    root.classList.remove('intro-active', 'intro-pending')
     introEl.remove()
+  }
+
+  const triggerStage2 = () => {
+    if (stage2Started || finished) return
+    stage2Started = true
+    clearTimeout(readyTimer)
+    clearTimeout(autoTimer)
+    window.removeEventListener('wheel', onWheel)
+    introEl.removeEventListener('touchstart', onTouchStart)
+    introEl.removeEventListener('touchmove', onTouchMove)
+
+    introEl.classList.add('is-ready', 'is-rippling')
+
+    liftTimer = setTimeout(() => {
+      if (finished) return
+      root.classList.remove('intro-waiting')
+      root.classList.add('intro-revealing')
+
+      const introBrand = document.getElementById('intro-brand')
+      const target = document.getElementById('header-brand-lockup')
+      if (!introBrand || !target) return finishIntro()
+
+      introBrand.style.animation = 'none'
+      const first = introBrand.getBoundingClientRect()
+      const last = target.getBoundingClientRect()
+      const scale = first.width > 0 ? last.width / first.width : 0.7
+      const dx = last.left - first.left
+      const dy = last.top - first.top + (last.height - first.height * scale) / 2
+
+      void introBrand.offsetWidth
+      introEl.classList.add('is-parting')
+      introBrand.classList.add('is-gliding')
+      introBrand.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`
+    }, 90)
+
+    doneTimer = setTimeout(finishIntro, 850)
   }
 
   const skipIntro = () => {
     if (finished) return
     finished = true
     markIntroSeen()
-    cleanup()
+    clearAll()
+    root.classList.remove('intro-active', 'intro-pending', 'intro-waiting', 'intro-revealing')
+    root.classList.add('intro-skipped')
     introEl.classList.add('is-skipping')
     setTimeout(() => introEl.remove(), 170)
   }
 
+  const onKeyDown = (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      skipIntro()
+    } else if (!stage2Started && (e.key === 'Enter' || e.key === ' ') && document.activeElement?.id !== 'intro-skip') {
+      e.preventDefault()
+      triggerStage2()
+    }
+  }
+  const onWheel = (e) => {
+    e.preventDefault()
+    if (!stage2Started && (Math.abs(e.deltaY) > 4 || Math.abs(e.deltaX) > 4)) {
+      triggerStage2()
+    }
+  }
+  const onTouchStart = (e) => {
+    if (e.target.closest?.('button')) return
+    const t0 = e.touches?.[0]
+    if (t0) {
+      touchStartX = t0.clientX
+      touchStartY = t0.clientY
+    }
+  }
+  const onTouchMove = (e) => {
+    if (e.target.closest?.('button')) return
+    e.preventDefault()
+    const t0 = e.touches?.[0]
+    if (!stage2Started && t0) {
+      const dx = Math.abs(t0.clientX - touchStartX)
+      const dy = Math.abs(t0.clientY - touchStartY)
+      if (dx > 10 || dy > 10) triggerStage2()
+    }
+  }
+
+  function clearAll() {
+    clearTimeout(readyTimer)
+    clearTimeout(autoTimer)
+    clearTimeout(liftTimer)
+    clearTimeout(doneTimer)
+    document.removeEventListener('keydown', onKeyDown)
+    window.removeEventListener('wheel', onWheel)
+    introEl.removeEventListener('touchstart', onTouchStart)
+    introEl.removeEventListener('touchmove', onTouchMove)
+  }
+
+  document.addEventListener('keydown', onKeyDown)
+  window.addEventListener('wheel', onWheel, { passive: false })
+  introEl.addEventListener('touchstart', onTouchStart, { passive: true })
+  introEl.addEventListener('touchmove', onTouchMove, { passive: false })
+
+  document.getElementById('intro-enter')?.addEventListener('click', triggerStage2)
   document.getElementById('intro-skip')?.addEventListener('click', skipIntro)
 
-  liftTimer = setTimeout(() => {
-    if (finished) return
-    const introBrand = document.getElementById('intro-brand')
-    const target = document.getElementById('header-brand-lockup')
-    if (!introBrand || !target) return finishIntro()
-
-    introBrand.style.animation = 'none'
-    const first = introBrand.getBoundingClientRect()
-    const last = target.getBoundingClientRect()
-    const scale = first.width > 0 ? last.width / first.width : 0.7
-    const dx = last.left - first.left
-    const dy = last.top - first.top + (last.height - first.height * scale) / 2
-
-    void introBrand.offsetWidth
-    introEl.classList.add('is-lifting')
-    introBrand.classList.add('is-gliding')
-    introBrand.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`
-  }, 760)
-
-  doneTimer = setTimeout(finishIntro, 1400)
+  readyTimer = setTimeout(() => {
+    if (finished || stage2Started) return
+    introEl.classList.add('is-ready')
+    document.getElementById('intro-enter')?.focus({ preventScroll: true })
+    autoTimer = setTimeout(triggerStage2, 2500)
+  }, 680)
 }
 
 render()

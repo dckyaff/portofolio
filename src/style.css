@@ -258,14 +258,34 @@ h1 {
 .rise-3 {
   animation-delay: 120ms;
 }
+@keyframes hero-cascade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-step {
+  animation: hero-cascade 480ms var(--ease-out) calc(var(--hs, 0) * 55ms) both;
+}
 html.intro-active #header-brand-lockup {
   opacity: 0;
 }
-html.intro-active .rise {
-  animation-delay: 700ms;
+html.intro-waiting .hero-step {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  animation: none;
 }
-html.intro-active .rise-2 {
-  animation-delay: 770ms;
+html.intro-revealing .hero-step {
+  animation: hero-cascade 540ms var(--ease-out) calc(120ms + var(--hs, 0) * 60ms) both;
+}
+html.intro-skipped .hero-step {
+  animation: none;
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -706,14 +726,14 @@ html.intro-active .rise-2 {
     display: none;
   }
 
-  /* Shared-element FLIP intro overlay */
+  /* Two-stage hybrid FLIP + split-shutter intro overlay */
   .intro-root {
     position: fixed;
     inset: 0;
     z-index: 60;
     pointer-events: auto;
   }
-  .intro-root.is-lifting {
+  .intro-root.is-parting {
     pointer-events: none;
   }
   .intro-root.is-skipping {
@@ -721,34 +741,60 @@ html.intro-active .rise-2 {
     pointer-events: none;
     transition: opacity 160ms var(--ease-out);
   }
-  .intro-curtain {
+  .intro-shutter {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50.2%;
+    background-color: #0f1012;
+    will-change: transform;
+    transition: transform 760ms cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  .intro-shutter--top {
+    top: 0;
+    border-bottom: 1px solid rgba(62, 207, 142, 0.16);
+  }
+  .intro-shutter--bottom {
+    bottom: 0;
+    border-top: 1px solid rgba(62, 207, 142, 0.16);
+  }
+  .intro-root.is-parting .intro-shutter--top {
+    transform: translate3d(0, -101%, 0);
+  }
+  .intro-root.is-parting .intro-shutter--bottom {
+    transform: translate3d(0, 101%, 0);
+  }
+  .intro-center {
     position: absolute;
     inset: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background-color: #0f1012;
-    border-bottom: 1px solid rgba(62, 207, 142, 0.2);
-    will-change: transform;
-    transition: transform 640ms cubic-bezier(0.76, 0, 0.24, 1);
-  }
-  .intro-root.is-lifting .intro-curtain {
-    transform: translate3d(0, -100%, 0);
+    padding-top: 30px;
+    pointer-events: none;
   }
   .intro-meta {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 52px;
-    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
   }
-  .intro-root.is-lifting .intro-meta {
+  .intro-root.is-parting .intro-meta {
     opacity: 0;
-    transform: translate3d(0, -8px, 0);
+    transform: translate3d(0, -6px, 0);
+  }
+  .intro-sub {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.03em;
+    color: #939bb0;
+    animation: rise 260ms var(--ease-out) 30ms both;
   }
   .intro-track {
-    width: min(220px, 60vw);
+    margin-top: 14px;
+    width: min(228px, 62vw);
     height: 1px;
     background: rgba(238, 240, 245, 0.12);
     overflow: hidden;
@@ -766,16 +812,99 @@ html.intro-active .rise-2 {
     height: 100%;
     background: #3ecf8e;
     transform-origin: left center;
-    animation: intro-sweep 700ms cubic-bezier(0.65, 0, 0.35, 1) 40ms both;
+    animation: intro-sweep 660ms cubic-bezier(0.65, 0, 0.35, 1) 40ms both;
   }
-  .intro-sub {
-    margin-top: 14px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    line-height: 16px;
-    letter-spacing: 0.03em;
-    color: #939bb0;
-    animation: rise 280ms var(--ease-out) 40ms both;
+  .intro-cta-wrap {
+    position: relative;
+    margin-top: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .intro-enter {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 20px;
+    border-radius: 9999px;
+    border: 1px solid rgba(62, 207, 142, 0.48);
+    background: rgba(22, 25, 30, 0.94);
+    color: #eef0f5;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    pointer-events: none;
+    box-shadow:
+      0 0 24px rgba(62, 207, 142, 0.14),
+      inset 0 1px 0 rgba(238, 240, 245, 0.06);
+    transition:
+      opacity 280ms var(--ease-out),
+      transform 280ms var(--ease-out),
+      background-color 160ms var(--ease-out),
+      border-color 160ms var(--ease-out),
+      box-shadow 160ms var(--ease-out);
+  }
+  .intro-root.is-ready .intro-enter {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+  }
+  .intro-enter:hover {
+    background: rgba(31, 35, 43, 0.98);
+    border-color: rgba(62, 207, 142, 0.85);
+    box-shadow:
+      0 0 30px rgba(62, 207, 142, 0.25),
+      inset 0 1px 0 rgba(238, 240, 245, 0.1);
+  }
+  .intro-enter:focus-visible {
+    outline: 2px solid #3ecf8e;
+    outline-offset: 3px;
+  }
+  .intro-enter-ic {
+    color: #3ecf8e;
+    transition: transform 160ms var(--ease-out);
+  }
+  .intro-enter:hover .intro-enter-ic,
+  .intro-enter:focus-visible .intro-enter-ic {
+    transform: translateX(3px);
+  }
+  .intro-pulse-ring {
+    position: absolute;
+    inset: -1px;
+    border-radius: 9999px;
+    border: 1.5px solid #3ecf8e;
+    opacity: 0;
+    pointer-events: none;
+  }
+  @keyframes intro-ripple-out {
+    0% {
+      opacity: 0.85;
+      transform: scale(1, 1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.36, 1.68);
+    }
+  }
+  .intro-root.is-rippling .intro-pulse-ring {
+    animation: intro-ripple-out 380ms var(--ease-out) forwards;
+  }
+  .intro-root.is-rippling .intro-enter {
+    border-color: #3ecf8e;
+    box-shadow: 0 0 34px rgba(62, 207, 142, 0.36);
+  }
+  .intro-root.is-parting .intro-cta-wrap {
+    opacity: 0;
+    transform: scale(0.96);
+    pointer-events: none;
+    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
   }
   .intro-stage {
     position: fixed;
@@ -783,7 +912,7 @@ html.intro-active .rise-2 {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding-bottom: 38px;
+    padding-bottom: 112px;
     pointer-events: none;
   }
   .intro-brand {
@@ -836,12 +965,12 @@ html.intro-active .rise-2 {
     animation: none;
     color: var(--fg);
     transition:
-      transform 640ms cubic-bezier(0.76, 0, 0.24, 1),
-      color 460ms cubic-bezier(0.76, 0, 0.24, 1) 140ms;
+      transform 760ms cubic-bezier(0.76, 0, 0.24, 1),
+      color 520ms cubic-bezier(0.76, 0, 0.24, 1) 160ms;
   }
   .intro-brand.is-gliding .intro-brand-dot {
     background: var(--accent);
-    transition: background-color 460ms cubic-bezier(0.76, 0, 0.24, 1) 140ms;
+    transition: background-color 520ms cubic-bezier(0.76, 0, 0.24, 1) 160ms;
   }
   .intro-skip {
     position: absolute;
@@ -872,7 +1001,7 @@ html.intro-active .rise-2 {
     outline: 2px solid #3ecf8e;
     outline-offset: 2px;
   }
-  .intro-root.is-lifting .intro-skip {
+  .intro-root.is-parting .intro-skip {
     opacity: 0;
     pointer-events: none;
   }
@@ -881,6 +1010,11 @@ html.intro-active .rise-2 {
 @media (prefers-reduced-motion: reduce) {
   .intro-root {
     display: none !important;
+  }
+  .hero-step {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
   .proof-thumb img {
     transition: none;
