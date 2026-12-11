@@ -34,7 +34,7 @@ export const ui = {
   },
   sub: {
     en: 'Over 9 years of hands-on experience (since 2016) in PC, laptop, and gadget repair, custom builds, software troubleshooting, network setup, and remote technical support.',
-    id: 'Lebih dari 9 tahun pengalaman praktis (sejak 2016) menangani perbaikan PC, laptop, dan gadget, rakit PC, penataan jaringan, troubleshooting sistem, serta dukungan teknis jarak jauh.',
+    id: 'Lebih dari 9 tahun pengalaman praktis (sejak 2016) menangani perbaikan PC, laptop, dan gadget, rakit PC, troubleshooting sistem, penataan jaringan, serta dukungan teknis jarak jauh.',
   },
   copyEmail: { en: 'Copy email', id: 'Salin email' },
   copied: { en: 'Copied', id: 'Tersalin' },
@@ -147,7 +147,7 @@ export const cases = [
         k: 'result',
         v: {
           en: 'Stable connectivity across all 4 network segments without cross-unit traffic bottlenecks, keeping daily office systems and workstations running reliably.',
-          id: 'Konektivitas antar-unit berjalan stabil di seluruh 4 segmen jaringan tanpa saling membebani lalu lintas data, menjaga sistem kantor dan perangkat kerja tetap siap pakai.',
+          id: 'Konektivitas antar-unit berjalan stabil di seluruh 4 segmen jaringan tanpa saling membebani lalu lintas data, menjaga sistem kantor dan perangkat kerja tetap lancar beroperasi.',
         },
       },
       {
@@ -263,8 +263,8 @@ export const skills = [
   {
     title: { en: 'Operations and web', id: 'Operasional dan web' },
     items: {
-      en: ['ERP operations', 'Linux KVM VPS & Cloudflare DNS', 'Inventory and logistics records', 'Technical documentation', 'Website creation & upkeep'],
-      id: ['Operasional ERP', 'Linux KVM VPS & DNS Cloudflare', 'Pencatatan inventaris dan logistik', 'Dokumentasi teknis', 'Pembuatan & pemeliharaan website'],
+      en: ['ERP operations', 'Cloudflare DNS & Web Hosting', 'Inventory and logistics records', 'Technical documentation', 'Website creation & upkeep'],
+      id: ['Operasional ERP', 'Cloudflare DNS & Hosting Web', 'Pencatatan inventaris dan logistik', 'Dokumentasi teknis', 'Pembuatan & pemeliharaan website'],
     },
   },
   {
@@ -322,14 +322,14 @@ export const nowBuilding = {
     {
       area: { en: 'Infrastructure & Edge', id: 'Infrastruktur & Edge' },
       title: {
-        en: 'Linux KVM VPS, Cloudflare Edge',
-        id: 'Server Linux KVM VPS & Cloudflare Edge',
+        en: 'Cloudflare Edge, DNS & Web Deployment',
+        id: 'Cloudflare Edge, DNS & Deployment Web',
       },
       detail: {
-        en: 'Managing Linux KVM VPS instances, Cloudflare Workers and Pages deployments, DNS routing, SSL certificates, and practical IT diagnostic runbooks.',
-        id: 'Mengelola server Linux KVM VPS, deployment Cloudflare Workers dan Pages, konfigurasi DNS, sertifikat SSL, serta dokumentasi diagnostik IT.',
+        en: 'Managing Cloudflare Pages and Vercel deployments, custom domain DNS routing, SSL certificates, and practical IT diagnostic runbooks.',
+        id: 'Mengelola deployment Cloudflare Pages dan Vercel, konfigurasi DNS domain kustom, sertifikat SSL, serta dokumentasi diagnostik IT.',
       },
-      tags: ['Linux KVM VPS', 'Cloudflare DNS & Workers', 'SSL / HTTPS'],
+      tags: ['Cloudflare Pages & DNS', 'Vercel Edge', 'SSL / HTTPS'],
     },
     {
       area: { en: 'Testing & Verification', id: 'Pengujian & Verifikasi' },
@@ -369,8 +369,8 @@ export const services = {
     id: 'Jasa IT, jaringan, dan pembuatan website',
   },
   availability: {
-    en: 'I take on freelance projects for individuals, offices, small businesses, and companies, available on-site across Boja, BSB, Mijen, and the surrounding Semarang–Kendal area, as well as remote worldwide.',
-    id: 'Menerima proyek freelance untuk perorangan, kantor, UMKM, maupun perusahaan. Tersedia layanan on-site untuk area Boja, BSB, Mijen, dan sekitar Semarang–Kendal, serta dukungan jarak jauh (remote) untuk klien dari mana saja.',
+    en: 'I take on freelance projects for individuals, offices, small businesses, and companies, available on-site across Boja, BSB, Mijen, and the surrounding Semarang–Kendal area, or remotely.',
+    id: 'Saya menangani proyek freelance untuk perorangan, kantor, UMKM, hingga perusahaan. Tersedia layanan on-site untuk area Boja, BSB, Mijen, dan sekitar Semarang–Kendal, maupun secara jarak jauh (remote).',
   },
   workflowLabel: { en: 'Project workflow', id: 'Alur pengerjaan' },
   workflow: {
@@ -421,7 +421,7 @@ export const services = {
   websitesHeading: { en: 'Websites built and maintained', id: 'Website yang dibuat dan dikelola' },
   websites: [
     {
-      label: 'rehobat',
+      label: 'rehobat.com',
       href: 'https://rehobat.com',
       src: '/proof/web-rehobat.webp',
       alt: {
@@ -437,7 +437,7 @@ export const services = {
       stack: ['Custom Architecture', 'Linux Server & DNS', 'Bilingual · SEO'],
     },
     {
-      label: 'mardimulyomebel',
+      label: 'mardimulyomebel.com',
       href: 'https://mardimulyomebel.com/',
       src: '/proof/web-mardimulyo.webp',
       alt: {
@@ -447,7 +447,7 @@ export const services = {
       type: { en: 'Product catalog', id: 'Katalog produk' },
       title: 'Mardi Mulyo Mebel',
       detail: {
-        en: 'Furniture and household catalog showcasing carved teak pieces, customer reviews, and direct WhatsApp ordering inquiries.',
+        en: 'Furniture and household catalog showcasing carved teak pieces, customer reviews, and direct WhatsApp ordering.',
         id: 'Website katalog mebel kayu jati ukir dan perabot rumah tangga dengan ulasan pelanggan serta tombol pemesanan via WhatsApp.',
       },
       stack: ['WordPress', 'Domain & SSL', 'WhatsApp Catalog'],
@@ -530,8 +530,8 @@ export const faq = {
         id: 'Apa saja layanan IT dan pembuatan website yang ditangani?',
       },
       a: {
-        en: 'I handle hardware and software diagnostics, PC, laptop, and mobile repair, custom PC builds, MikroTik routing and LAN/Wi-Fi setup, remote troubleshooting via AnyDesk or TeamViewer, and responsive websites for businesses and offices.',
-        id: 'Saya menangani diagnostik hardware dan software, servis PC, laptop, serta gadget, rakit PC sesuai kebutuhan, penataan MikroTik dan LAN/Wi-Fi, dukungan teknis jarak jauh via AnyDesk atau TeamViewer, serta pembuatan website profil usaha dan katalog.',
+        en: 'I handle hardware and software diagnostics, PC, laptop, and mobile repair, custom PC builds, MikroTik routing and LAN/Wi-Fi setup, remote troubleshooting via AnyDesk or TeamViewer, and responsive websites, landing pages, and product catalogs.',
+        id: 'Saya menangani diagnostik hardware dan software, servis PC, laptop, serta gadget, rakit PC sesuai kebutuhan, penataan MikroTik dan LAN/Wi-Fi, dukungan teknis jarak jauh via AnyDesk atau TeamViewer, serta pembuatan website profil usaha, landing page, dan katalog.',
       },
     },
     {
@@ -550,8 +550,8 @@ export const faq = {
         id: 'Apakah tersedia untuk kerja penuh waktu, remote, maupun proyek freelance?',
       },
       a: {
-        en: 'Yes. I am open to full-time, contract, or remote Information Technology Technician roles, as well as freelance projects on-site across Boja, BSB, Mijen, and the surrounding Semarang–Kendal area or remotely.',
-        id: 'Ya. Saya terbuka untuk posisi Information Technology Technician (full-time, kontrak, maupun remote), serta menerima proyek freelance on-site untuk area Boja, BSB, Mijen, dan sekitar Semarang–Kendal maupun dukungan jarak jauh (remote).',
+        en: 'Yes. I am open to full-time, contract, or remote Information Technology Technician roles, as well as freelance projects on-site across Boja, BSB, Mijen, and the surrounding Semarang–Kendal area, or remotely.',
+        id: 'Ya. Saya terbuka untuk posisi Information Technology Technician (full-time, kontrak, maupun remote), serta menerima proyek freelance on-site di area Boja, BSB, Mijen, dan sekitar Semarang–Kendal, maupun secara jarak jauh (remote).',
       },
     },
     {

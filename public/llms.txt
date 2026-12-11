@@ -11,7 +11,7 @@
 
 ## Core Positioning & Experience Timeline (Since 2016)
 - **Feb 2025 - Present:** Information Technology Technician at PT Rehobat (Limbangan, Central Java). Daily workstation support, local servers, company website upkeep (https://rehobat.com), and multi-site hybrid networking.
-- **Jan 2026 - Present:** Freelance IT & digital services, Hometech Mart (Boja, Kendal, Central Java; on-site across Boja, BSB, Mijen, Semarang–Kendal, and remote worldwide).
+- **Jan 2026 - Present:** Freelance IT & digital services, Hometech Mart (Boja, Kendal, Central Java; on-site across Boja, BSB, Mijen, and Semarang–Kendal, or remotely).
 - **Aug 2022 - Oct 2024:** Logistics administrator at PT Bumi Alam Rejeki (Samarinda, East Kalimantan).
 - **Nov 2019 - Jun 2022:** Information Technology Technician at AvanPay (Bantul, Yogyakarta). Full-cycle device provisioning, LAN/Wi-Fi, helpdesk, internal web assets, and technical documentation.
 - **May 2017 - Feb 2019:** Hardware and software technician at Cruiser, Semarang Cellular Trade Center B3 (Semarang, Central Java).
@@ -38,6 +38,6 @@
 
 ## Currently Building
 - AI & Web Workflows: structured AI-assisted development workflows, utility scripts, and repeatable static web release pipelines.
-- Linux KVM VPS, Cloudflare Edge: managing Linux KVM VPS instances, Cloudflare Workers/Pages deployments, DNS routing, SSL certificates, and IT diagnostic runbooks.
+- Cloudflare Edge, DNS & Web Deployment: managing Cloudflare Pages and Vercel deployments, custom domain DNS routing, SSL certificates, and practical IT diagnostic runbooks.
 - Browser QA: programmatic Chrome inspection via Chrome DevTools Protocol (CDP) for desktop/mobile layout, console cleanliness, and technical SEO verification.
 - Celah Biner: IT educational motion content & troubleshooting guides (https://www.youtube.com/@celahbiner, https://www.instagram.com/celahbiner/, https://www.tiktok.com/@celahbiner).
