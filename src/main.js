@@ -49,9 +49,11 @@ function header() {
   return `
   <header class="site-header sticky top-0 z-30 border-b border-line">
     <div class="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-3 px-4 sm:h-[68px] sm:px-8">
-      <a href="#top" class="brand-link inline-flex min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5 -ml-2 transition-colors hover:bg-raised">
-        <span class="status-dot size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-        <span class="brand-name truncate text-[15px] leading-none sm:text-[16px]">${profile.name}</span>
+      <a href="#top" class="brand-link inline-flex min-w-0 items-center rounded-lg px-2 py-1.5 -ml-2 transition-colors hover:bg-raised">
+        <span id="header-brand-lockup" class="inline-flex min-w-0 items-center gap-2.5">
+          <span class="status-dot size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+          <span class="brand-name truncate text-[15px] leading-none sm:text-[16px]">${profile.name}</span>
+        </span>
       </a>
       <nav class="nav-rail hidden lg:inline-flex" aria-label="Primary">
         ${navItems.map((k) => `<a class="nav-pill" data-nav="${k}" href="#${k}" ${currentSection === k ? 'aria-current="true"' : ''}>${t(ui.nav[k])}</a>`).join('')}
@@ -728,8 +730,8 @@ document.addEventListener('pointerover', (e) => {
 })
 
 document.addEventListener('keydown', (e) => {
-  if (lightbox.open) {
-    if (proofIdx >= 0 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+  if (document.getElementById('intro') || lightbox.open) {
+    if (lightbox.open && proofIdx >= 0 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
       e.preventDefault()
       stepProof(e.key === 'ArrowLeft' ? -1 : 1)
     }
@@ -747,5 +749,107 @@ document.addEventListener('keydown', (e) => {
   }
 })
 
+const INTRO_KEY = 'intro_seen'
+function hasSeenIntro() {
+  try {
+    return sessionStorage.getItem(INTRO_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+function markIntroSeen() {
+  try {
+    sessionStorage.setItem(INTRO_KEY, '1')
+  } catch {}
+}
+
+function runIntroIfNeeded() {
+  if (reduceMotion || hasSeenIntro()) {
+    root.classList.remove('intro-pending', 'intro-active')
+    return
+  }
+
+  root.classList.add('intro-active')
+  const introEl = document.createElement('div')
+  introEl.id = 'intro'
+  introEl.className = 'intro-root'
+  introEl.setAttribute('role', 'region')
+  introEl.setAttribute('aria-label', 'Intro')
+  introEl.innerHTML = `
+    <div class="intro-curtain">
+      <div class="intro-meta" aria-hidden="true">
+        <div class="intro-track"><div class="intro-bar"></div></div>
+        <p class="intro-sub">${t(ui.introSub)}</p>
+      </div>
+      <button id="intro-skip" type="button" class="intro-skip" aria-label="${t(ui.skipIntroAria)}">${t(ui.skipIntro)}</button>
+    </div>
+    <div class="intro-stage" aria-hidden="true">
+      <div id="intro-brand" class="intro-brand">
+        <span class="intro-brand-dot status-dot"></span>
+        <span class="intro-brand-text">${profile.name}</span>
+      </div>
+    </div>
+  `
+  document.body.appendChild(introEl)
+  root.classList.remove('intro-pending')
+
+  let liftTimer = 0
+  let doneTimer = 0
+  let finished = false
+
+  const escHandler = (e) => {
+    if (e.key === 'Escape') skipIntro()
+  }
+  document.addEventListener('keydown', escHandler)
+
+  const cleanup = () => {
+    clearTimeout(liftTimer)
+    clearTimeout(doneTimer)
+    document.removeEventListener('keydown', escHandler)
+    root.classList.remove('intro-active', 'intro-pending')
+  }
+
+  const finishIntro = () => {
+    if (finished) return
+    finished = true
+    markIntroSeen()
+    cleanup()
+    introEl.remove()
+  }
+
+  const skipIntro = () => {
+    if (finished) return
+    finished = true
+    markIntroSeen()
+    cleanup()
+    introEl.classList.add('is-skipping')
+    setTimeout(() => introEl.remove(), 170)
+  }
+
+  document.getElementById('intro-skip')?.addEventListener('click', skipIntro)
+
+  liftTimer = setTimeout(() => {
+    if (finished) return
+    const introBrand = document.getElementById('intro-brand')
+    const target = document.getElementById('header-brand-lockup')
+    if (!introBrand || !target) return finishIntro()
+
+    introBrand.style.animation = 'none'
+    const first = introBrand.getBoundingClientRect()
+    const last = target.getBoundingClientRect()
+    const scale = first.width > 0 ? last.width / first.width : 0.7
+    const dx = last.left - first.left
+    const dy = last.top - first.top + (last.height - first.height * scale) / 2
+
+    void introBrand.offsetWidth
+    introEl.classList.add('is-lifting')
+    introBrand.classList.add('is-gliding')
+    introBrand.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`
+  }, 760)
+
+  doneTimer = setTimeout(finishIntro, 1400)
+}
+
 render()
+runIntroIfNeeded()
 initFluid(document.getElementById('fluid-bg'))

@@ -200,6 +200,10 @@
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
         var l = localStorage.getItem('lang');
         if (l === 'id' || l === 'en') document.documentElement.lang = l;
+        var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!rm && !sessionStorage.getItem('intro_seen')) {
+          document.documentElement.classList.add('intro-pending');
+        }
       } catch (e) {}
     </script>
     <style>
@@ -211,6 +215,10 @@
       html[data-theme='light'] {
         background-color: #f6f7f9;
         color: #111827;
+      }
+      html.intro-pending,
+      html.intro-pending body {
+        background-color: #0f1012;
       }
       body {
         margin: 0;
