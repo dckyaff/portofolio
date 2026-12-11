@@ -34,7 +34,7 @@
 - **Services:** PC/laptop/gadget diagnostics and repair, custom PC builds, home/small-office LAN/Wi-Fi and MikroTik configuration, responsive business websites (WebP optimization, technical SEO, custom domain, DNS/Cloudflare & SSL setup), and remote troubleshooting via AnyDesk or TeamViewer.
 - **PT Rehobat (Company profile):** https://rehobat.com
 - **Mardi Mulyo Mebel (Product catalog):** https://mardimulyomebel.com/
-- **Kedai Aleka (Cafe landing & menu):** https://kedai-aleka.vercel.app/
+- **Kedai Aleka (Cafe landing & menu):** https://kedaialeka.my.id/
 
 ## Currently Building
 - AI & Web Workflows: structured AI-assisted development workflows, utility scripts, and repeatable static web release pipelines.

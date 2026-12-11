@@ -453,20 +453,20 @@ export const services = {
       stack: ['WordPress', 'Domain & SSL', 'WhatsApp Catalog'],
     },
     {
-      label: 'kedaialeka',
-      href: 'https://kedai-aleka.vercel.app/',
+      label: 'kedaialeka.my.id',
+      href: 'https://kedaialeka.my.id/',
       src: '/proof/web-kedaialeka.webp',
       alt: {
-        en: 'Kedai Aleka cafe landing page and menu preview',
-        id: 'Pratinjau website profil dan menu Kedai Aleka',
+        en: 'Kedai Aleka cafe website preview on kedaialeka.my.id',
+        id: 'Pratinjau website Kedai Aleka di kedaialeka.my.id',
       },
       type: { en: 'Cafe landing & menu', id: 'Profil kedai & menu' },
       title: 'Kedai Aleka',
       detail: {
-        en: 'Cafe and eatery website featuring a categorized menu, signature picks, opening hours, and direct WhatsApp ordering.',
-        id: 'Website kedai kopi dan makan dengan daftar menu terkategori, menu andalan, jam buka, serta pemesanan langsung via WhatsApp.',
+        en: 'Cafe and eatery website deployed at kedaialeka.my.id featuring a categorized menu, signature picks, opening hours, and direct WhatsApp ordering.',
+        id: 'Website kedai kopi dan makan di kedaialeka.my.id dengan daftar menu terkategori, menu andalan, jam buka, serta pemesanan langsung via WhatsApp.',
       },
-      stack: ['Static Web', 'Edge Deploy', 'Menu & WhatsApp'],
+      stack: ['Custom Domain', 'DNS · SSL & Edge', 'Menu & WhatsApp'],
     },
   ],
   proof: [
